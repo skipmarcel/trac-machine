@@ -40,7 +40,9 @@ const spots = (labels = {}, pos = {}) =>
   intro / embed / heroOnly: heading above the hero, an interactive HTML frame below it, and stopping after those
 */
 // Selected work sections, in page order. A section with no cases is hidden.
+// cases: lists slugs to repeat here from their own section (a featured spot); they open the same case and aren't in ← → twice.
 export const sections = [
+  { id: 'featured', name: 'Featured', blurb: 'Motion graphics and a design template system for CLEAResult.', cases: ['clearesult'] },
   { id: 'web', name: 'Web', blurb: 'Sites designed and built end to end.' },
   { id: 'apps', name: 'Apps', blurb: 'Product and interface design.' },
   { id: 'print', name: 'Print', blurb: 'Books, labels and printed goods.' },

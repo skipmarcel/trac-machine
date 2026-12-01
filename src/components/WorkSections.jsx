@@ -10,8 +10,10 @@ const SLIDE = 650;   // keep in step with .track__pane in global.css
 const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const wait = () => (reduceMotion() ? 0 : SLIDE);
 
-const LIVE = sections.filter((s) => projects.some((p) => p.section === s.id));   // empty sections (Apps, for now) stay hidden
-const ORDER = LIVE.flatMap((s) => projects.filter((p) => p.section === s.id));   // reading order, for ← → in the case view
+// A section lists its own cases, or (with `cases`) repeats cases from other sections as a featured spot.
+const casesIn = (s) => (s.cases ? s.cases.map((slug) => projects.find((p) => p.slug === slug)).filter(Boolean) : projects.filter((p) => p.section === s.id));
+const LIVE = sections.filter((s) => casesIn(s).length);   // empty sections stay hidden
+const ORDER = LIVE.filter((s) => !s.cases).flatMap(casesIn);   // reading order, for ← → in the case view (each case once)
 const indexOf = (slug) => ORDER.findIndex((p) => p.slug === slug);
 const sectionName = (id) => sections.find((s) => s.id === id).name;
 const thumbOf = (p) => p.thumb || p.hero.src;
@@ -19,8 +21,9 @@ const rowHeadline = (p) => p.headline || (p.intro && p.intro.heading) || p.title
 const caseInUrl = () => new URLSearchParams(location.search).get('case');
 const caseUrl = (slug) => location.pathname + '?case=' + encodeURIComponent(slug);
 
-function Row({ p, open, onToggle, onView }) {
-  const id = p.slug, thumb = thumbOf(p), reel = p.heroOnly && p.hero.video;
+// id: the row's key, the case slug, or section-slug for a featured repeat, so ids stay unique on the page.
+function Row({ p, id, open, onToggle, onView }) {
+  const thumb = thumbOf(p), reel = p.heroOnly && p.hero.video;
   const focus = p.rowFocus ? { objectPosition: p.rowFocus } : undefined;   // which part of the image the crop keeps
   return (
     <div className={'wrow' + (open ? ' is-open' : '')}>
@@ -64,6 +67,7 @@ const WorkSections = forwardRef(function WorkSections({ scrollTo, onSwap }, ref)
   const pushed = useRef(false);    // whether the case on screen has its own history entry to go back through
   const pending = useRef(null);    // where to land once the browser's back step comes through
   const focusNext = useRef(null);  // what gets focus once the slide has finished
+  const fromRow = useRef(null);    // the row a case was opened from (a case can have a featured row and its own)
   const live = useRef({ view, cur });
   live.current = { view, cur };
 
@@ -94,10 +98,13 @@ const WorkSections = forwardRef(function WorkSections({ scrollTo, onSwap }, ref)
     const from = ORDER[live.current.cur].slug;
     setOpen({});
     setSnap(true);
-    focusNext.current = to ? null : () => document.getElementById('row-' + from);
+    // land on the row the case was opened from, if it's still the case on screen; otherwise its own row
+    const rowId = fromRow.current && fromRow.current.slug === from ? fromRow.current.id : 'row-' + from;
+    fromRow.current = null;
+    focusNext.current = to ? null : () => document.getElementById(rowId);
     go('list', null, () => {
       setTimeout(() => setSnap(false), wait());
-      const target = document.getElementById(to || 'row-' + from);
+      const target = document.getElementById(to || rowId);
       if (!target) return;
       // A target below the track (About, Contact) only settles once the case pane has collapsed, so scroll after the slide.
       if (track.current.contains(target)) scrollTo(target, to ? 0 : 16);
@@ -175,11 +182,14 @@ const WorkSections = forwardRef(function WorkSections({ scrollTo, onSwap }, ref)
                 <p>{s.blurb}</p>
               </div>
               <div className="wsec__rows">
-                {projects.filter((p) => p.section === s.id).map((p) => (
-                  <Row key={p.slug} p={p} open={!!open[p.slug]}
-                    onToggle={() => setOpen((o) => ({ ...o, [p.slug]: !o[p.slug] }))}
-                    onView={() => openCase(indexOf(p.slug))} />
-                ))}
+                {casesIn(s).map((p) => {
+                  const id = s.cases ? s.id + '-' + p.slug : p.slug;
+                  return (
+                    <Row key={id} p={p} id={id} open={!!open[id]}
+                      onToggle={() => setOpen((o) => ({ ...o, [id]: !o[id] }))}
+                      onView={() => { fromRow.current = { id: 'row-' + id, slug: p.slug }; openCase(indexOf(p.slug)); }} />
+                  );
+                })}
               </div>
             </div>
           ))}
