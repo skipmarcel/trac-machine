@@ -1,5 +1,4 @@
 import { useEffect, useLayoutEffect, useRef } from 'react';
-import { RESUME } from '../config.js';
 
 const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -132,13 +131,7 @@ export default function Hero({ isMobile }) {
 
       <div className="intro">
         <div className="intro__lead">
-          <p className="intro__lede" data-reveal="up" data-delay="700">Graphic, Web, &amp; Print design by Tyler Russell Adams</p>
-        </div>
-        <div className="intro__col" data-reveal="up" data-delay="800">
-          <div className="btn-row">
-            <a href="#work" className="btn btn--primary" data-btn="1">View work <span data-ico="">→</span></a>
-            <a href={RESUME} target="_blank" rel="noopener noreferrer" className="btn btn--secondary" data-btn="2">Resume</a>
-          </div>
+          <p className="intro__lede" data-reveal="up" data-delay="700">Design &amp; software engineering by Tyler&nbsp;Russell&nbsp;Adams</p>
         </div>
       </div>
     </section>
