@@ -300,8 +300,8 @@ img, video { display: block; max-width: 100%; }
 .about__fig img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 55% 35%; filter: grayscale(1) contrast(1.05); border-radius: var(--rad); transition: filter 1s ease; }
 .about__fig img:hover { filter: grayscale(0); }
 .about__fig figcaption { font-family: var(--mono); font-size: 13px; color: var(--muted); margin-top: 8px; }
-.about__text { display: flex; flex-direction: column; gap: 24px; max-width: 640px; }
-.about__lede { margin: 0; font-size: clamp(24px, 2.4vw, 34px); line-height: 1.2; letter-spacing: -.02em; text-wrap: pretty; }
+.about__text { display: flex; flex-direction: column; gap: 14px; max-width: 640px; }
+.about__lede { margin: 0 0 10px; font-size: clamp(24px, 2.4vw, 34px); line-height: 1.2; letter-spacing: -.02em; text-wrap: pretty; }   /* first paragraph, set larger as an intro */
 .about__body { margin: 0; line-height: 1.55; color: var(--body); text-wrap: pretty; }
 
 /* ---------- Contact ---------- */
