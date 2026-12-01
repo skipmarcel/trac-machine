@@ -121,7 +121,7 @@ img, video { display: block; max-width: 100%; }
 /* pulled up into the photo fade, directly under the title */
 .intro { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 24px clamp(12px, 4vw, 64px); margin-top: calc(-20svh + 4px); padding: var(--gap2) 0 var(--sec-pad); }
 @media (max-width: 720px) { .intro { margin-top: calc(-7svh + 4px); } }   /* matches the mobile stage padding-bottom */
-.intro__lede { margin: 0; font-size: clamp(24px, 2.4vw, 36px); line-height: 1.15; letter-spacing: -.02em; font-weight: 450; text-wrap: pretty; max-width: 22ch; }
+.intro__lede { margin: 0; font-size: clamp(24px, 2.4vw, 36px); line-height: 1.15; letter-spacing: -.02em; font-weight: 450; text-wrap: pretty; max-width: 30ch; }   /* wide enough for "Design & software engineering" on one line; the line breaks before "by" */
 .intro__lead { display: flex; flex-direction: column; gap: var(--gap2); align-items: flex-start; }
 
 /* ---------- Buttons ---------- */

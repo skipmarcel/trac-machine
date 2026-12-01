@@ -2,6 +2,7 @@
 export const EMAIL = 'skipmarcel@gmail.com';
 export const LINKEDIN = 'https://www.linkedin.com/in/tyler-adams-coding-sailor/';
 export const INSTAGRAM = 'https://www.instagram.com/tracmachine/';
+export const GITHUB = 'https://github.com/skipmarcel';
 export const MOBILE_QUERY = '(max-width: 720px)';
 
 // Rendered as data-ix-* attributes on the root element. tm-interact.js reads them.
