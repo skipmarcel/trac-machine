@@ -3,6 +3,8 @@ export const EMAIL = 'skipmarcel@gmail.com';
 export const LINKEDIN = 'https://www.linkedin.com/in/tyler-adams-coding-sailor/';
 export const INSTAGRAM = 'https://www.instagram.com/tracmachine/';
 export const GITHUB = 'https://github.com/skipmarcel';
+// Formspree form for the Contact card: the ID at the end of the form's endpoint, https://formspree.io/f/<ID>
+export const FORMSPREE_ID = 'xaeorqzv';
 export const MOBILE_QUERY = '(max-width: 720px)';
 
 // Rendered as data-ix-* attributes on the root element. tm-interact.js reads them.
