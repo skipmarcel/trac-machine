@@ -141,7 +141,7 @@ img, video { display: block; max-width: 100%; }
 .work { background: var(--surf); padding: clamp(32px, 5vw, 64px) var(--gutter); display: flex; flex-direction: column; gap: 48px; }
 .work__head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: -16px; }   /* no rule of its own: the first section's top rule sits right below */
 .h2 { margin: 0; font-size: clamp(28px, 3vw, 44px); font-weight: 500; letter-spacing: -.03em; }
-.work .h2 { font-size: clamp(40px, 5.6vw, 84px); font-weight: 550; font-stretch: 88%; letter-spacing: -.05em; line-height: .92; }   /* a step above the section names */
+.work .h2 { font-size: clamp(34px, 3.8vw, 58px); font-weight: 550; font-stretch: 88%; letter-spacing: -.05em; line-height: .92; }   /* about 1.2x the section names (.wsec__name h3) at every width */
 /* a section: name + blurb on the left, its case rows on the right (stacked on mobile) */
 .wsec { display: flex; flex-wrap: wrap; gap: 12px 24px; border-top: 1px solid var(--ink); padding-top: 14px; scroll-margin-top: 24px; }
 .wsec__name { flex: 1 1 200px; display: flex; flex-direction: column; gap: 8px; }
