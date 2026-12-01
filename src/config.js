@@ -1,6 +1,5 @@
 // Site-wide links and the motion settings read by src/lib/tm-interact.js.
 export const EMAIL = 'skipmarcel@gmail.com';
-export const RESUME = '/assets/tyler-adams-resume.pdf';
 export const LINKEDIN = 'https://www.linkedin.com/in/tyler-adams-coding-sailor/';
 export const INSTAGRAM = 'https://www.instagram.com/tracmachine/';
 export const MOBILE_QUERY = '(max-width: 720px)';

@@ -19,11 +19,11 @@ npm run preview   # serve the build locally
 
 ```
 index.html                 fonts (Nunito, Spline Sans Mono), meta, favicon
-public/assets/             images, videos, resume PDF (served at /assets/...)
+public/assets/             images and videos (served at /assets/...)
 src/
   main.jsx                 entry: global CSS + motion scripts + <App/>
   App.jsx                  page shell, smooth anchor scrolling, motion re-scans
-  config.js                email / resume / social links, motion settings
+  config.js                email / social links, motion settings
   data/projects.jsx        ALL case-study content (edit copy here)
   components/
     Header.jsx             desktop grid nav + hamburger menu (≤720px); frosted while over the photo
@@ -48,7 +48,7 @@ src/
 - **Per-case layout tweaks:** `.case--<slug>` in `global.css` (e.g. `.case--toro-bravo`).
 - **Design notes (bar under each hero image):** `spots({ 1: 'Label' })` on a project sets the numbered notes; `.case__notes` / `.note` in `global.css` style the bar. The x/y positions are left over from the old on-image hotspots and are no longer used. Cases 04 and 07 still use the default placeholder labels.
 - **Colours, spacing, radius:** CSS variables at the top of `global.css`. A gray "Mist" theme is noted there.
-- **Email / resume / socials:** `src/config.js`.
+- **Email / socials:** `src/config.js`.
 - **Hero photo framing:** `.hero-photo__img` in `global.css`: `background-size` (zoom) and `background-position` (`right -34vw top 14%`; a more negative right value pushes the bike further right). The photo fade is `.hero-photo__fade`.
 - **Hero title:** colour `--hero-ink`, size `--hero-scale`, blur-in timing and final opacity (.82) in `play()` in `Hero.jsx`.
 - **Nav over the photo:** `.header` in `global.css` mixes white → ink text and clear → solid background by `--hdr-t`, which `App.jsx` sets on scroll from the photo's fade curve (`FADE`, same stops as the `.hero-photo` mask).

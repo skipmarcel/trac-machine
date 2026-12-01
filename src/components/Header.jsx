@@ -1,5 +1,3 @@
-import { RESUME } from '../config.js';
-
 const LINKS = [['#work', 'Work'], ['#about', 'About'], ['#contact', 'Contact']];
 const WWT = '/work-with-trac/';
 
@@ -20,7 +18,6 @@ export default function Header({ isMobile, menuOpen, setMenuOpen, overHero, home
           <nav className="mobile-nav">
             {LINKS.map(([href, label]) => <a key={href} href={base + href}>{label} <span>→</span></a>)}
             <a href={WWT}>Work With TRAC <span>→</span></a>
-            <a href={RESUME} target="_blank" rel="noopener noreferrer" className="accent" onClick={() => setMenuOpen(false)}>Resume <span>→</span></a>
           </nav>
         )}
       </header>
@@ -33,7 +30,6 @@ export default function Header({ isMobile, menuOpen, setMenuOpen, overHero, home
         <nav className="header__links">
           {LINKS.map(([href, label]) => <a key={href} href={base + href} data-nav="">{label}</a>)}
           <a href={WWT} data-nav="">Work With TRAC</a>
-          <a href={RESUME} target="_blank" rel="noopener noreferrer" data-nav="" className="accent">Resume →</a>
         </nav>
       </div>
     </header>
