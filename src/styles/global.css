@@ -278,6 +278,7 @@ img, video { display: block; max-width: 100%; }
 @media (min-width: 721px) {
   /* Mountain View Heritage: time lapse stacked above the phones, like mobile, in a centred column */
   .case--mountain-view-heritage .case__d2, .case--mountain-view-heritage .case__phones { grid-column: 2 / span 4; }
+  .case--sliptender .case__d2, .case--sliptender .case__phones { grid-column: 2 / span 4; }   /* SlipTender: same stacked video + phones */
 }
 .case__label { font-family: var(--mono); font-size: 13px; line-height: 1.35; color: var(--muted); }
 .media--empty { background: var(--surf); display: grid; place-items: center; font-family: var(--mono); font-size: 12px; color: var(--muted); text-align: center; padding: 12px; }
