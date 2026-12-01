@@ -8,8 +8,10 @@ export default function About() {
           <figcaption>Tyler Russell Adams</figcaption>
         </figure>
         <div className="about__text">
-          <p className="about__lede" data-reveal="up">I'm Tyler, a designer and tattoo artist. I design identities, printed matter, illustration and websites, from first sketch to final file.</p>
-          <p className="about__body" data-reveal="up" data-delay="100">For 14 years I owned and ran a tattoo shop, where my role changed every day: people manager, head of HR, brand designer, web designer, accountant and head of marketing, to name a few. I recently sold the business and am bringing that range into design and technology, building on years in the Adobe Creative Suite, web design and a recent focus on coding. I do my best work where visual art meets technical execution, and I’m looking forward to being part of a team again, at a company I’m proud to work for.</p>
+          <p className="about__lede" data-reveal="up">I'm a freelance designer and software engineer with a background that spans graphic design, web development, and business ownership. I enjoy working at the intersection of visual design and technology, bringing creative ideas to life through thoughtful design and functional, well-built software.</p>
+          <p className="about__body" data-reveal="up" data-delay="80">With over a decade of entrepreneurship behind me, including owning and operating my own tattoo shop, I've developed a strong foundation in business management, client relationships, creative problem-solving, and project ownership. Running a business taught me how to wear a lot of hats, manage competing priorities, and take a project from an initial idea through execution.</p>
+          <p className="about__body" data-reveal="up" data-delay="160">My work combines visual communication and technical problem-solving, from branding and digital design to frontend development and full-stack applications. I'm always interested in exploring new tools, technologies, and ways to build better digital experiences.</p>
+          <p className="about__body" data-reveal="up" data-delay="240">I enjoy creating things, solving problems, and working with people who value good ideas, thoughtful design, and solid execution.</p>
         </div>
       </div>
     </section>
