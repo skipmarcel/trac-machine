@@ -131,7 +131,7 @@ export default function Hero({ isMobile }) {
 
       <div className="intro">
         <div className="intro__lead">
-          <p className="intro__lede" data-reveal="up" data-delay="700">Design &amp; software engineering by Tyler&nbsp;Russell&nbsp;Adams</p>
+          <p className="intro__lede" data-reveal="up" data-delay="700">Design &amp; software engineering<br />by Tyler&nbsp;Russell&nbsp;Adams</p>
         </div>
       </div>
     </section>

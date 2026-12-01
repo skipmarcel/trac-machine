@@ -1,4 +1,4 @@
-import { EMAIL, LINKEDIN, INSTAGRAM } from '../config.js';
+import { EMAIL, LINKEDIN, GITHUB, INSTAGRAM } from '../config.js';
 
 const ext = { target: '_blank', rel: 'noopener noreferrer' };
 
@@ -14,6 +14,7 @@ export default function Contact() {
           <a href={`mailto:${EMAIL}`} className="contact__email">{EMAIL}</a>
           <div className="btn-row">
             <a href={LINKEDIN} {...ext} className="chip" data-btn="1">LinkedIn</a>
+            <a href={GITHUB} {...ext} className="chip" data-btn="1">GitHub</a>
             <a href={INSTAGRAM} {...ext} className="chip" data-btn="1">Instagram</a>
           </div>
         </div>
