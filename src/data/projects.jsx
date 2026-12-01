@@ -89,6 +89,29 @@ export const projects = [
     custom: PTCaseStudy,
   },
   {
+    n: 'ST', title: 'SlipTender', disc: 'Product design', year: '2026',
+    slug: 'sliptender', section: 'apps',
+    summary: 'Slip-fee billing for marinas. SlipTender bills slip tenants, takes their payments, adds late fees and shows who’s behind, beside the system a marina already uses.',   // open row in Selected work
+    thumb: '/assets/st/sliptender-thumb.jpg',   // row thumbnail
+    rowAspect: '1 / 1', rowFocus: '50% 18%',   // the open row shows the whole square image; the small thumbnail keeps the anchor and dashboard
+    headline: 'Slip fees, collected on time.',
+    context: (
+      <><L href="https://www.sliptender.com/">SlipTender</L> is slip-fee billing for marinas. It bills slip tenants, takes their payments, adds the marina’s late fees and shows who’s behind, and it works beside whatever system the marina already uses. I designed and built it, from the anchor logo to the marina dashboard, the tenant pay page and the public site.</>
+    ),
+    approach: 'Approach: tenants pay from a private link with no password, by bank or card, and their payments go straight to the marina’s own Stripe account, so slip fees never pass through SlipTender. Staff bring tenants in from a spreadsheet, preview the month’s bills, then bill every slip at once. Built with Next.js, Prisma and Stripe Connect.',
+    hero: {
+      src: '/assets/st/sliptender-thumb.jpg',
+      site: { src: 'https://www.sliptender.com/', title: 'SlipTender public page' },
+    },
+    d2: { video: '/assets/st/sliptender-walkthrough.mp4', fit: 'contain', bg: 'var(--ink)', caption: 'Product walkthrough' },
+    phones: [
+      { src: '/assets/st/st-phone-1.jpg', alt: 'SlipTender home page on an iPhone' },
+      { src: '/assets/st/st-phone-2.jpg', alt: 'SlipTender features on an iPhone' },
+      { src: '/assets/st/st-phone-3.jpg', alt: 'SlipTender demo request form on an iPhone' },
+    ],
+    spots: spots({ 1: 'Anchor logo and brand', 2: 'Tenant pay page, no password', 3: 'Payments through Stripe Connect' }),
+  },
+  {
     n: 'PL', title: 'PurpleLine', disc: 'Product design', year: '2026',
     slug: 'purpleline', section: 'apps',
     summary: 'A digital consent and release form for tattoo shops, running on a dedicated iPad at the front desk. It never touches the client’s phone and keeps working when the Wi-Fi drops. The case ends with a working kiosk you can click through.',   // open row in Selected work
