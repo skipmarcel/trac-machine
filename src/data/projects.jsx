@@ -119,6 +119,8 @@ export const projects = [
     n: 'PL', title: 'PurpleLine', disc: 'Product design', year: '2026',
     slug: 'purpleline', section: 'apps',
     summary: 'A digital consent and release form for tattoo shops, running on a dedicated iPad at the front desk. It never touches the client’s phone and keeps working when the Wi-Fi drops. The case ends with a working kiosk you can click through.',   // open row in Selected work
+    thumb: '/assets/pl/pl-logo-thumb.svg',   // row thumbnail: the purple hands logo on white
+    rowSrc: '/assets/pl/pl-thumb.jpg',   // the open row keeps the screen
     hero: { src: '/assets/pl/pl-thumb.jpg' },
     rowAspect: '1200 / 834',   // show the whole screen in the open row, not a 16:10 crop
     spots: [],
