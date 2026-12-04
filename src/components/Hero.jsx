@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef } from 'react';
+import HeroDither from './HeroDither';
 
 const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -86,6 +87,7 @@ export default function Hero({ isMobile }) {
 
   return (
     <section id="top" className="hero">
+      <HeroDither />
       <div className="hero__stage">
         <div className="hero__trac"><TracGrow /></div>
         <svg aria-hidden="true" width="0" height="0" style={{ position: 'absolute' }}>

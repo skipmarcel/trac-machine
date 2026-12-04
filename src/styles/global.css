@@ -64,7 +64,7 @@ img, video { display: block; max-width: 100%; }
 
 /* ---------- Hero ---------- */
 /* solid grey band (the same grey as Selected work) with the TRAC MACHINE title and the intro line */
-.hero { position: relative; z-index: 1; padding: clamp(48px, 9vh, 112px) var(--gutter) 0; background: var(--ink); color: var(--hero-text); border-bottom: 1px solid var(--ink); }   /* near-black band; its bottom edge meets Selected work's grey
+.hero { position: relative; z-index: 1; padding: clamp(48px, 9vh, 112px) var(--gutter) 0; background: var(--ink); color: var(--hero-text); }   /* near-black band; its bottom edge meets Selected work's grey
 /* the T.R.A.C line above the title and the intro line beside it share one small size */
 .hero { --hero-small: clamp(15px, 1.4vw, 20px); --hero-text: color-mix(in srgb, var(--bg) 40%, #fff); }   /* near-pure white, from the page colour */
 .hero__trac { font-family: var(--mono); font-size: var(--hero-small); margin-bottom: var(--gap2); white-space: pre; }
@@ -86,7 +86,7 @@ img, video { display: block; max-width: 100%; }
 .hero__line--2 { padding-bottom: .04em; }
 .hero__line span { display: inline-block; }
 
-.hero__stage { padding-bottom: clamp(24px, 3vw, 40px); }
+.hero__stage { position: relative; z-index: 1; padding-bottom: calc(clamp(24px, 3vw, 40px) + 260px); }   /* sits above the HeroDither dot canvas; extra room for its dots to grow into grey */
 .hero__row { display: flex; flex-wrap: wrap; align-items: last baseline; gap: 10px clamp(20px, 3vw, 44px); }
 .intro__lede { margin: 0; font-size: var(--hero-small); line-height: 1.4; font-weight: 450; text-wrap: pretty; }   /* one line where it fits; on narrow phones it wraps, keeping the name together */
 
@@ -104,7 +104,7 @@ img, video { display: block; max-width: 100%; }
 .track { display: grid; overflow-x: clip; margin-bottom: var(--sec-pad); }
 .track__pane { grid-area: 1 / 1; min-width: 0; transition: transform 650ms cubic-bezier(.65, 0, .35, 1), opacity 650ms ease; }   /* 650ms = SLIDE in WorkSections.jsx */
 /* full-width gray band */
-.work { background: var(--surf); padding: clamp(32px, 5vw, 64px) var(--gutter); display: flex; flex-direction: column; }
+.work { background: var(--surf); padding: 0 var(--gutter) clamp(32px, 5vw, 64px); display: flex; flex-direction: column; }
 .work__head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 32px; }   /* no rule of its own: the first section's top rule sits right below */
 .h2 { margin: 0; font-size: clamp(28px, 3vw, 44px); font-weight: 500; letter-spacing: -.03em; }
 .work .h2 { font-size: clamp(24px, 2.6vw, 38px); font-weight: 550; font-stretch: 88%; letter-spacing: -.05em; line-height: .92; text-transform: uppercase; }   /* same size as the section names (.wsec__name h3) */
