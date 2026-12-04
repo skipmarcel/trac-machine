@@ -87,7 +87,7 @@ img, video { display: block; max-width: 100%; }
 .hero__line span { display: inline-block; }
 
 .hero { background: linear-gradient(var(--ink) calc(100% - 4px), var(--surf) 0); }   /* bottom 4px already grey: on high-density phones the canvas's last pixel row blends and let a thin black line show above Selected work */
-.hero__stage { position: relative; z-index: 1; padding-bottom: calc(clamp(24px, 3vw, 40px) + 260px); }   /* sits above the HeroDither dot canvas; extra room for its dots to grow into grey */
+.hero__stage { position: relative; z-index: 1; padding-bottom: calc(clamp(24px, 3vw, 40px) + 180px); }   /* sits above the HeroDither dot canvas; extra room for its dots to grow into grey */
 .hero__row { display: flex; flex-wrap: wrap; align-items: last baseline; gap: 10px clamp(20px, 3vw, 44px); }
 .intro__lede { margin: 0; font-size: var(--hero-small); line-height: 1.4; font-weight: 450; text-wrap: pretty; }   /* one line where it fits; on narrow phones it wraps, keeping the name together */
 
@@ -106,7 +106,7 @@ img, video { display: block; max-width: 100%; }
 .track__pane { grid-area: 1 / 1; min-width: 0; transition: transform 650ms cubic-bezier(.65, 0, .35, 1), opacity 650ms ease; }   /* 650ms = SLIDE in WorkSections.jsx */
 /* full-width gray band */
 .work { background: var(--surf); padding: 0 var(--gutter) clamp(32px, 5vw, 64px); display: flex; flex-direction: column; }
-.work__head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 32px; }   /* no rule of its own: the first section's top rule sits right below */
+.work__head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 20px; }   /* no rule of its own: the first section's top rule sits right below */
 .h2 { margin: 0; font-size: clamp(28px, 3vw, 44px); font-weight: 500; letter-spacing: -.03em; }
 .work .h2 { font-size: clamp(24px, 2.6vw, 38px); font-weight: 550; font-stretch: 88%; letter-spacing: -.05em; line-height: .92; text-transform: uppercase; }   /* same size as the section names (.wsec__name h3) */
 /* a section: name + blurb on the left, its case rows on the right (stacked on mobile) */
