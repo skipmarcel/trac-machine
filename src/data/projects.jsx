@@ -57,6 +57,8 @@ export const projects = [
     n: '01', title: 'Forrester Karr Woodworking', disc: 'Web design', year: '2026',
     slug: 'forrester-karr', section: 'web',
     summary: 'A showcase site for Forrester Karr, a woodworker focused on fine cabinetry. An animated FK mark opens the site, eight commissions sit in a numbered gallery, and all text and photos are managed in Sanity so Forrester can update his work himself.',   // open row in Selected work
+    thumb: '/assets/fk/fk-logo-thumb.jpg',   // row thumbnail: the FK Woodworking logo on black
+    rowSrc: '/assets/fk/fk-hero-beams.jpg',   // the open row keeps the beams photo
     hero: { src: '/assets/fk/fk-hero-beams.jpg' },
     spots: [],
     custom: FKCaseStudy,
@@ -70,8 +72,10 @@ export const projects = [
       <><L href="https://www.mountainviewheritage.com/">Mountain View Heritage</L> is a small, family-run farm in Oregon City, OR focused on nose-to-tail practices and whole-hog butchery. They focus primarily on providing educational workshops around how to raise and process heritage breed pigs. This is an ongoing project for me. We’re working together to create a logo, online presence, and a look that suits the feel of their business.</>
     ),
     approach: 'Approach: the home page opens on four crossfading clips from the farm kitchen, with the hand-drawn logo I made for them set beside the headline. The class calendar updates daily from PCC’s schedule, and a small shop and event-payment page sell hats, stickers and private events. The site is built in React.',
+    thumb: C + 'mvh-kitchen-crew-thumb.jpg',   // row thumbnail: the crew photo without the logo and tagline
+    rowSrc: C + 'mvh-kitchen-crew.jpg',   // the open row keeps the photo with the logo
     hero: {
-      src: C + 'mvh-kitchen-crew.jpg',   // row thumbnail; the case itself opens on the live site
+      src: C + 'mvh-kitchen-crew.jpg',   // the case itself opens on the live site
       site: { src: 'https://www.mountainviewheritage.com/', title: 'Mountain View Heritage home page' },
     },
     feature: { src: C + 'mvh-kitchen-crew.jpg', alt: 'The Mountain View Heritage crew in leather aprons behind a charcuterie board, with the hand-drawn logo', aspect: '924 / 578' },
@@ -130,6 +134,8 @@ export const projects = [
     n: 'TT', title: 'TuneIn', disc: 'Full-stack web app', year: '2026',
     slug: 'tunein', section: 'apps',
     summary: 'A “name that tune” game built on Spotify in React and TypeScript, with forgiving answer matching and a shared leaderboard that scores every game on the server. The case covers the screens, the architecture and the API.',   // open row in Selected work
+    thumb: '/assets/tt/tt-logo-thumb.jpg',   // row thumbnail: the TuneIn title over the game's spirograph (no tagline)
+    rowSrc: '/assets/tt/tt-thumb.jpg',   // the open row keeps the desktop screen
     hero: { src: '/assets/tt/tt-thumb.jpg' },
     rowAspect: '1440 / 900',   // the whole desktop screen in the open row
     spots: [],
@@ -156,6 +162,8 @@ export const projects = [
   {
     n: '05', title: 'Joyful Noise Table Wine', disc: 'Packaging', year: '2025',
     slug: 'joyful-noise', section: 'print',
+    thumb: C + 'joyful-noise-thumb.jpg',   // row thumbnail: the bottles lined up on the bar
+    rowSrc: C + 'tm-case03-hero.webp',   // the open row keeps the label artwork
     rowAspect: '1200 / 960',   // the whole label in the open row
     summary: 'Approach: the label began as a hand-painted watercolor, echoing the bold lines and limited palette of late 20th-century American traditional tattoo flash.',   // open row in Selected work
     headline: 'From skin to table wine.',
@@ -171,6 +179,8 @@ export const projects = [
   {
     n: '09', title: 'Elixer Race Team', disc: 'Print', year: '2024',
     slug: 'elixer', section: 'print',
+    thumb: C + 'elixer-thumb.jpg',   // row thumbnail: the C 9.2 Elixer logo over the boat, centred
+    rowSrc: C + 'tm-case07-hero.jpg',   // the open row keeps the hero photo
     rowAspect: '3207 / 2505',   // the whole photo in the open row
     summary: 'The logo and supporting artwork were printed on t-shirts, beer koozies and hats.',   // open row in Selected work
     headline: 'A first-in-class crew deserves a first-in-class look.',
@@ -192,6 +202,8 @@ export const projects = [
       <><L href="https://www.seaworthypdx.com/">Seaworthy</L> started in January of 2010 as a side project. An opportunity to escape a corporate job that had their designer, Marisa Howard, drowning in boredom. Seaworthy has grown from a hobby to a full-blown jewelry production facility, employing skilled artisans and honoring a history of US manufactured jewelry.</>
     ),
     approach: 'Approach: a redesign of the Seaworthy logo, refining the mark while keeping its maritime heritage, then carrying the new identity through type and colour decisions from a business card to a website.',
+    thumb: C + 'seaworthy-thumb.jpg',   // row thumbnail: the cowgirl-and-fish logo centred on its green
+    rowSrc: C + 'd1-case-hero.png',   // the open row keeps the hero image
     hero: { src: C + 'd1-case-hero.png', aspect: '3 / 2' },
     d2: { src: C + 'd1-case-2.webp' },
     d3: { src: C + 'd1-case-3.webp' },
