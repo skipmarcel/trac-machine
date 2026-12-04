@@ -66,44 +66,15 @@ const Letters = ({ text, cRef }) => [...text].map((ch, i) =>
     : <span key={i} data-l="">{ch}</span>
 );
 
-// Full-bleed BSA photo behind the header + title. Rendered by App before <Header/>.
-export function HeroPhoto() {
-  const ref = useRef(null);
-  // Layout effects (here and for the title) start the animations before the first paint, so nothing flashes in its end state.
-  useLayoutEffect(() => {
-    if (reduceMotion() || !ref.current) return;
-    ref.current.animate([{ opacity: 0, transform: 'scale(1.06)' }, { opacity: 1, transform: 'none' }],
-      { duration: 1800, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'both' });
-  }, []);
-  return (
-    <div className="hero-photo" aria-hidden="true">
-      <div ref={ref} className="hero-photo__img" />
-      <div className="hero-photo__shade" />
-    </div>
-  );
-}
-
 export default function Hero({ isMobile }) {
   const h1Ref = useRef(null);
   const c1Ref = useRef(null), c2Ref = useRef(null);
 
-  // Indent "MACHINE" so its C sits directly under the C of "TRAC".
-  useLayoutEffect(() => {
-    const align = () => {
-      const a = c1Ref.current, b = c2Ref.current; if (!a || !b) return;
-      const line = b.parentElement; line.style.paddingLeft = '0px';
-      line.style.paddingLeft = Math.max(0, a.getBoundingClientRect().left - b.getBoundingClientRect().left) + 'px';
-    };
-    align(); document.fonts && document.fonts.ready.then(align);
-    addEventListener('resize', align);
-    return () => removeEventListener('resize', align);
-  }, [isMobile]);
-
-  // Slow blur-in of the whole title; settles slightly transparent (.82) over the photo.
+  // Slow blur-in of the whole title.
   const play = () => {
     if (reduceMotion() || !h1Ref.current) return;
     h1Ref.current.querySelectorAll('[data-l]').forEach((l) => l.animate(
-      [{ opacity: 0, filter: 'blur(28px)' }, { opacity: 0.55, filter: 'blur(10px)', offset: 0.1 }, { opacity: 0.82, filter: 'blur(0)' }],
+      [{ opacity: 0, filter: 'blur(28px)' }, { opacity: 0.6, filter: 'blur(10px)', offset: 0.1 }, { opacity: 1, filter: 'blur(0)' }],
       { duration: 4800, easing: 'cubic-bezier(.33,0,.2,1)', fill: 'both' }
     ));
   };
@@ -123,15 +94,13 @@ export default function Hero({ isMobile }) {
             <feColorMatrix values={matrix} />
           </filter>
         </svg>
-        <h1 ref={h1Ref} className="hero__title" onClick={play} aria-label="Trac Machine">
-          <div className="hero__line" data-parallax="-0.05" data-pxgroup="hero"><Letters text="TRAC" cRef={c1Ref} /></div>
-          <div className="hero__line hero__line--2" data-parallax="0.04" data-pxgroup="hero"><Letters text="MACHINE" cRef={c2Ref} /></div>
-        </h1>
-      </div>
-
-      <div className="intro">
-        <div className="intro__lead">
-          <p className="intro__lede" data-reveal="up" data-delay="700">Design &amp; software engineering<br />by Tyler&nbsp;Russell&nbsp;Adams</p>
+        {/* the intro line sits beside the title on its baseline (the bottom of the letters), and drops below it when there's no room */}
+        <div className="hero__row">
+          <h1 ref={h1Ref} className="hero__title" onClick={play} aria-label="Trac Machine">
+            <div className="hero__line" data-parallax="-0.05" data-pxgroup="hero"><Letters text="TRAC" cRef={c1Ref} /></div>
+            <div className="hero__line hero__line--2" data-parallax="-0.05" data-pxgroup="hero"><Letters text="MACHINE" cRef={c2Ref} /></div>
+          </h1>
+          <p className="intro__lede" data-reveal="up" data-delay="700">Design &amp; software engineering by Tyler&nbsp;Russell&nbsp;Adams</p>
         </div>
       </div>
     </section>

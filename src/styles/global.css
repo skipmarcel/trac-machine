@@ -9,8 +9,6 @@
   --surf: #e2e2de;
   --soft: rgba(20, 20, 19, .22);
   --bg-glass: rgba(237, 237, 234, .9);
-  --hero-ink: #d9d6cf;                 /* hero title colour over the photo */
-  --hero-scale: .85;
   --acc: #e0561f;
 
   --sans: Nunito, Helvetica, sans-serif;
@@ -43,15 +41,7 @@ img, video { display: block; max-width: 100%; }
 .inline-link { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 
 /* ---------- Header ---------- */
-/* --hdr-t (0–1, set on scroll in App.jsx) follows the photo fade: clear bar over the photo → solid bar past it.
-   --hdr-ink flips the text white → ink as that backdrop turns light. */
-.header {
-  position: sticky; top: 0; z-index: 50; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid var(--ink); transition: border-color .4s;
-  color: color-mix(in srgb, var(--ink) calc(var(--hdr-ink, 1) * 100%), #fff);
-  background: color-mix(in srgb, var(--bg) calc(var(--hdr-t, 1) * 90%), transparent);
-}
-.header.is-open { --hdr-t: 1; --hdr-ink: 1; }   /* mobile menu open: always solid */
-.header.is-clear { border-bottom-color: transparent; }
+.header { position: sticky; top: 0; z-index: 50; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid var(--ink); color: var(--ink); background: var(--bg-glass); }
 .header a { text-decoration: none; }
 .header__grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); padding: 11px var(--gutter); align-items: baseline; gap: 0 12px; }
 .header__brand { font-weight: 600; letter-spacing: -.01em; grid-column: span 2; white-space: nowrap; }
@@ -72,57 +62,33 @@ img, video { display: block; max-width: 100%; }
 .mobile-nav a:last-child { border-bottom: 0; }
 .mobile-nav a span { font-size: 18px; }
 
-/* ---------- Hero photo band ---------- */
-.hero-photo {
-  position: absolute; top: 0; left: 0; right: 0; height: 100svh; z-index: 1; overflow: hidden; background: #141413;
-  /* fades the whole band out over its bottom ~45%, so the page colour shows through. Masking the band itself (not an overlay)
-     keeps Safari from drawing a hard edge when the animated photo layer is composited above a masked sibling */
-  --m: linear-gradient(to bottom, #000 55%, rgba(0,0,0,.97) 62%, rgba(0,0,0,.88) 69%, rgba(0,0,0,.72) 76%, rgba(0,0,0,.5) 83%, rgba(0,0,0,.26) 90%, rgba(0,0,0,.08) 96%, transparent 100%);
-  -webkit-mask-image: var(--m); mask-image: var(--m);
-}
-.hero-photo__img {
-  position: absolute; inset: 0;
-  background: url(/assets/bsa-hero.jpg) no-repeat;
-  background-size: max(200%, 160svh) auto;      /* zoom: shows roughly the top-right half of the photo */
-  background-position: right -34vw top 14%;     /* framing: headlamp sits right of the title */
-}
-.hero-photo__shade { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(10,10,9,.5) 0, rgba(10,10,9,0) 160px), linear-gradient(to top, rgba(10,10,9,0) 8%, rgba(10,10,9,.35) 32%, rgba(10,10,9,0) 65%); }
-
 /* ---------- Hero ---------- */
-.hero { position: relative; z-index: 1; padding: clamp(40px, 8vh, 96px) var(--gutter) 0; }
-/* fills the photo band and sits the title near its bottom; 50px ≈ header height */
-.hero__stage { min-height: calc(100svh - 50px - clamp(40px, 8vh, 96px)); display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: 20svh; color: var(--hero-ink); }
-@media (max-width: 720px) {
-  /* shorter band on phones so the title isn't sat under a tall strip of photo; reframed like desktop: headlamp upper right, tank lower left */
-  /* band height: 66% of the screen, capped by width so taller phones (16, Pro Max) don't get extra photo above the title */
-  .site { --band: min(66svh, 118vw); }
-  .hero-photo { height: var(--band); }
-  .hero-photo__img { background-size: auto 112%; background-position: 78% 30%; }
-  .hero__stage { min-height: calc(var(--band) - 53px - clamp(40px, 40vh, 96px)); padding-bottom: 7svh; }
-}
-.hero__trac { font-family: var(--mono); font-size: 13px; color: rgba(255, 255, 255, .75); margin-bottom: var(--gap2); white-space: pre; }
+/* solid grey band (the same grey as Selected work) with the TRAC MACHINE title and the intro line */
+.hero { position: relative; z-index: 1; padding: clamp(48px, 9vh, 112px) var(--gutter) 0; background: var(--ink); color: var(--hero-text); border-bottom: 1px solid var(--ink); }   /* near-black band; its bottom edge meets Selected work's grey
+/* the T.R.A.C line above the title and the intro line beside it share one small size */
+.hero { --hero-small: clamp(15px, 1.4vw, 20px); --hero-text: color-mix(in srgb, var(--bg) 40%, #fff); }   /* near-pure white, from the page colour */
+.hero__trac { font-family: var(--mono); font-size: var(--hero-small); margin-bottom: var(--gap2); white-space: pre; }
+.hero .accent { color: inherit; }   /* the T.R.A.C initials are white too, like the rest of the band */
 /* desktop: sized from the title's font size so the full "Tyler Russell Adams' Concept" ends where "TRAC" ends (.1472 = measured ratio) */
 /* version 2 (grow): word tails start collapsed; Hero.jsx TracGrow animates their width */
 .trac-grow__rest { position: relative; display: inline-block; overflow: hidden; vertical-align: bottom; white-space: pre; width: 1ch; }   /* closed = one dot wide */
 .trac-grow > span:last-child .trac-grow__rest { width: 0; }   /* CONCEPT has no dot */
 .trac-grow__txt { display: inline-block; opacity: 0; }
 .trac-grow__dot { position: absolute; left: 0; top: 0; }   /* sits on top of the closed tail */
-@media (min-width: 721px) { .hero__trac { font-size: calc(clamp(88px, 21.5vw, 420px) * var(--hero-scale) * .1472); } }
 .hero__title {
   margin: 0; cursor: pointer; filter: url(#tm-round);
   font-weight: 550; font-stretch: 88%; line-height: .8; letter-spacing: -.055em;
-  font-size: calc(clamp(88px, 21.5vw, 420px) * var(--hero-scale));
+  font-size: clamp(44px, 6.4vw, 104px);
+  display: flex; flex-wrap: nowrap; gap: 0 .24em;   /* TRAC and MACHINE side by side on one line */
 }
-@media (max-width: 720px) { .hero__title { font-size: calc(22.5vw * var(--hero-scale)); } }
+@media (max-width: 720px) { .hero__title { font-size: min(11vw, 46px); } }   /* 46px meets the desktop size at 721px, so there is no jump */
 .hero__line { overflow: hidden; display: flex; padding-bottom: .04em; }
-.hero__line--2 { padding-bottom: .06em; margin-top: -.112em; }
+.hero__line--2 { padding-bottom: .04em; }
 .hero__line span { display: inline-block; }
 
-/* pulled up into the photo fade, directly under the title */
-.intro { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 24px clamp(12px, 4vw, 64px); margin-top: calc(-20svh + 4px); padding: var(--gap2) 0 var(--sec-pad); }
-@media (max-width: 720px) { .intro { margin-top: calc(-7svh + 4px); } }   /* matches the mobile stage padding-bottom */
-.intro__lede { margin: 0; font-size: clamp(24px, 2.4vw, 36px); line-height: 1.15; letter-spacing: -.02em; font-weight: 450; text-wrap: pretty; max-width: 30ch; }   /* wide enough for "Design & software engineering" on one line; the line breaks before "by" */
-.intro__lead { display: flex; flex-direction: column; gap: var(--gap2); align-items: flex-start; }
+.hero__stage { padding-bottom: clamp(24px, 3vw, 40px); }
+.hero__row { display: flex; flex-wrap: wrap; align-items: last baseline; gap: 10px clamp(20px, 3vw, 44px); }
+.intro__lede { margin: 0; font-size: var(--hero-small); line-height: 1.4; font-weight: 450; text-wrap: pretty; }   /* one line where it fits; on narrow phones it wraps, keeping the name together */
 
 /* ---------- Buttons ---------- */
 .btn-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
@@ -138,18 +104,20 @@ img, video { display: block; max-width: 100%; }
 .track { display: grid; overflow-x: clip; margin-bottom: var(--sec-pad); }
 .track__pane { grid-area: 1 / 1; min-width: 0; transition: transform 650ms cubic-bezier(.65, 0, .35, 1), opacity 650ms ease; }   /* 650ms = SLIDE in WorkSections.jsx */
 /* full-width gray band */
-.work { background: var(--surf); padding: clamp(32px, 5vw, 64px) var(--gutter); display: flex; flex-direction: column; gap: 48px; }
-.work__head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: -16px; }   /* no rule of its own: the first section's top rule sits right below */
+.work { background: var(--surf); padding: clamp(32px, 5vw, 64px) var(--gutter); display: flex; flex-direction: column; }
+.work__head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 32px; }   /* no rule of its own: the first section's top rule sits right below */
 .h2 { margin: 0; font-size: clamp(28px, 3vw, 44px); font-weight: 500; letter-spacing: -.03em; }
-.work .h2 { font-size: clamp(34px, 3.8vw, 58px); font-weight: 550; font-stretch: 88%; letter-spacing: -.05em; line-height: .92; }   /* about 1.2x the section names (.wsec__name h3) at every width */
+.work .h2 { font-size: clamp(24px, 2.6vw, 38px); font-weight: 550; font-stretch: 88%; letter-spacing: -.05em; line-height: .92; text-transform: uppercase; }   /* same size as the section names (.wsec__name h3) */
 /* a section: name + blurb on the left, its case rows on the right (stacked on mobile) */
-.wsec { display: flex; flex-wrap: wrap; gap: 12px 24px; border-top: 1px solid var(--ink); padding-top: 14px; scroll-margin-top: 24px; }
+/* each section has the same space above and below its content: 24px + the rows' own 10px around their thumbnails */
+.wsec { display: flex; flex-wrap: wrap; gap: 12px 24px; border-top: 1px solid var(--ink); padding: 24px 0; scroll-margin-top: 24px; }
 .wsec__name { flex: 1 1 200px; display: flex; flex-direction: column; gap: 8px; }
-.wsec__name h3 { margin: 0; font-size: clamp(28px, 3.2vw, 48px); font-weight: 550; font-stretch: 88%; letter-spacing: -.045em; line-height: .92; }
+.wsec__name h3 { margin: 0; font-size: clamp(24px, 2.6vw, 38px); font-weight: 550; font-stretch: 88%; letter-spacing: -.045em; line-height: .92; }
 .wsec__name p { margin: 0; font-size: 15px; line-height: 1.4; color: var(--body); max-width: 28ch; }
 .wsec__rows { flex: 999 1 460px; min-width: 0; }
 /* case row: thumbnail · title + discipline · round arrow; opens a panel underneath */
 .wrow { border-bottom: 1px solid var(--soft); }
+.wrow:last-child { border-bottom: 0; }   /* no rule under a section's last row: the next section's rule follows */
 .wrow__btn { width: 100%; display: grid; grid-template-columns: 150px minmax(0, 1fr) 36px; gap: 16px; align-items: center; padding: 10px 0; border: 0; background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer; transition: padding .4s var(--ease); }
 .wrow__btn:hover { padding-left: 12px; }
 .wrow__thumb { position: relative; width: 100%; aspect-ratio: 3 / 2; border-radius: 6px; overflow: hidden; background: var(--ink); }
@@ -176,6 +144,7 @@ img, video { display: block; max-width: 100%; }
 .work.is-snap .wrow__panel, .work.is-snap .wrow__clip, .work.is-snap .wrow__inner, .work.is-snap .wrow__ico { transition: none; }
 @media (max-width: 720px) {
   .wrow__btn { grid-template-columns: 96px minmax(0, 1fr) 36px; gap: 12px; }
+  .wsec { padding-bottom: 14px; }   /* stacked: the last row's own 10px padding makes up the rest, matching the top */
 }
 @media (prefers-reduced-motion: reduce) {
   .track__pane, .wrow__btn, .wrow__ico, .wrow__panel, .wrow__clip, .wrow__inner { transition: none; }
