@@ -86,6 +86,7 @@ img, video { display: block; max-width: 100%; }
 .hero__line--2 { padding-bottom: .04em; }
 .hero__line span { display: inline-block; }
 
+.hero { background: linear-gradient(var(--ink) calc(100% - 4px), var(--surf) 0); }   /* bottom 4px already grey: on high-density phones the canvas's last pixel row blends and let a thin black line show above Selected work */
 .hero__stage { position: relative; z-index: 1; padding-bottom: calc(clamp(24px, 3vw, 40px) + 260px); }   /* sits above the HeroDither dot canvas; extra room for its dots to grow into grey */
 .hero__row { display: flex; flex-wrap: wrap; align-items: last baseline; gap: 10px clamp(20px, 3vw, 44px); }
 .intro__lede { margin: 0; font-size: var(--hero-small); line-height: 1.4; font-weight: 450; text-wrap: pretty; }   /* one line where it fits; on narrow phones it wraps, keeping the name together */
