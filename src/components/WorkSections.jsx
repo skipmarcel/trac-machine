@@ -1,6 +1,7 @@
 import { forwardRef, useEffect, useImperativeHandle, useLayoutEffect, useRef, useState } from 'react';
 import CaseStudy from './CaseStudy.jsx';
 import { sections, projects } from '../data/projects.jsx';
+import { linkBrands } from '../lib/brandLinks.jsx';
 
 // Selected work: cases grouped into sections, as rows that open and close. "View case" slides the list out to the
 // left and the full case in from the right; "← Selected work", Esc, a nav link or the browser back button slide back.
@@ -44,8 +45,8 @@ function Row({ p, id, open, onToggle, onView }) {
                 : thumb && <img src={thumb} alt="" loading="lazy" style={focus} />}
             </div>
             <div className="wrow__body">
-              <h4 className="wrow__head">{rowHeadline(p)}</h4>
-              {p.summary && <p className="wrow__text">{p.summary}</p>}
+              <h4 className="wrow__head">{linkBrands(rowHeadline(p))}</h4>
+              {p.summary && <p className="wrow__text">{linkBrands(p.summary)}</p>}
               <button type="button" className="wrow__view" onClick={onView}>View case <span aria-hidden="true">→</span></button>
             </div>
           </div>
@@ -179,7 +180,7 @@ const WorkSections = forwardRef(function WorkSections({ scrollTo, onSwap }, ref)
             <div key={s.id} id={s.id} className="wsec">
               <div className="wsec__name">
                 <h3>{s.name}</h3>
-                <p>{s.blurb}</p>
+                <p>{linkBrands(s.blurb)}</p>
               </div>
               <div className="wsec__rows">
                 {casesIn(s).map((p) => {

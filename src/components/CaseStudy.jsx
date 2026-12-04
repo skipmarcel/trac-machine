@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef, useState } from 'react';
+import { linkBrands } from '../lib/brandLinks.jsx';
 
 function Fill({ src, video, fit = 'cover' }) {
   return (
@@ -86,7 +87,7 @@ export default function CaseStudy({ p }) {
   return (
     <>
       <div className="case__hdr">
-        <span className="case__title">{p.title}</span>{p.disc && <span className="accent">{p.disc}</span>}
+        <span className="case__title">{linkBrands(p.title)}</span>{p.disc && <span className="accent">{p.disc}</span>}
       </div>
 
       {/* key remounts the case so reveal animations replay on every switch */}
@@ -96,8 +97,8 @@ export default function CaseStudy({ p }) {
       <div key={p.slug} className={'case__grid case--' + p.slug}>
         {p.intro && (
           <div className="case__intro" data-reveal="up">
-            <h3>{p.intro.heading}</h3>
-            {p.intro.text && <p>{p.intro.text}</p>}
+            <h3>{linkBrands(p.intro.heading)}</h3>
+            {p.intro.text && <p>{linkBrands(p.intro.text)}</p>}
           </div>
         )}
         {p.hero.site ? <SiteFrame item={p.hero.site} notes={p.spots.length > 0} /> : (
@@ -111,8 +112,8 @@ export default function CaseStudy({ p }) {
 
         {p.embed && p.embed.heading && (
           <div className="case__intro case__intro--embed" data-reveal="up">
-            <h3>{p.embed.heading}</h3>
-            {p.embed.text && <p>{p.embed.text}</p>}
+            <h3>{linkBrands(p.embed.heading)}</h3>
+            {p.embed.text && <p>{linkBrands(p.embed.text)}</p>}
           </div>
         )}
         {p.embed && (
