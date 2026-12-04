@@ -35,6 +35,7 @@ const spots = (labels = {}, pos = {}) =>
   section: 'web' | 'apps' | 'print' | 'brand' | 'campaign' (see sections above); n is only a React key
   summary: short text in the open row (row headline is headline, else intro.heading, else title)
   thumb: row thumbnail and open-row image (defaults to hero.src)
+  rowSrc: optional open-row image when it should differ from the thumbnail (defaults to thumb)
   rowAspect: shape of the open-row image, e.g. '1200 / 834', so a screen design isn't cropped (defaults to 16:10)
   rowFocus: which part of the row images the crop keeps, as CSS object-position (e.g. '50% 94%' = near the bottom)
   intro / embed / heroOnly: heading above the hero, an interactive HTML frame below it, and stopping after those
@@ -94,8 +95,9 @@ export const projects = [
     n: 'ST', title: 'SlipTender', disc: 'Product design', year: '2026',
     slug: 'sliptender', section: 'apps',
     summary: 'Slip-fee billing for marinas. SlipTender bills slip tenants, takes their payments, adds late fees and shows who’s behind, beside the system a marina already uses.',   // open row in Selected work
-    thumb: '/assets/st/sliptender-thumb.jpg',   // row thumbnail
-    rowAspect: '1 / 1', rowFocus: '50% 18%',   // the open row shows the whole square image; the small thumbnail keeps the anchor and dashboard
+    thumb: '/assets/st/sliptender-logo-thumb.svg',   // row thumbnail: the anchor logo on SlipTender navy
+    rowSrc: '/assets/st/sliptender-thumb.jpg',   // the open row keeps the logo-and-dashboard image
+    rowAspect: '1 / 1',   // the open row shows the whole square image
     headline: 'Slip fees, collected on time.',
     context: (
       <><L href="https://www.sliptender.com/">SlipTender</L> is slip-fee billing for marinas. It bills slip tenants, takes their payments, adds the marina’s late fees and shows who’s behind, and it works beside whatever system the marina already uses. I designed and built it, from the anchor logo to the marina dashboard, the tenant pay page and the public site.</>
