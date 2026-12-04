@@ -42,7 +42,7 @@ function Row({ p, id, open, onToggle, onView }) {
             <div className="wrow__media" style={p.rowAspect ? { aspectRatio: p.rowAspect, background: 'transparent' } : undefined}>
               {/* the reel only loads once its row is opened */}
               {reel ? (open && <video src={p.hero.video} autoPlay muted loop playsInline preload="metadata" disablePictureInPicture />)
-                : thumb && <img src={thumb} alt="" loading="lazy" style={focus} />}
+                : (p.rowSrc || thumb) && <img src={p.rowSrc || thumb} alt="" loading="lazy" style={focus} />}
             </div>
             <div className="wrow__body">
               <h4 className="wrow__head">{linkBrands(rowHeadline(p))}</h4>
