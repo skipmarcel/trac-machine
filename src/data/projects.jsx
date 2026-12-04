@@ -228,7 +228,8 @@ export const projects = [
     n: 'CR', title: 'CLEAResult', disc: 'Motion graphics',
     slug: 'clearesult', section: 'campaign',
     summary: 'Tech used: Adobe Media Encoder, Adobe Illustrator, Adobe Photoshop, Claude Design and Claude Code.',   // open row in Selected work
-    thumb: C + 'cr-thumb.jpg',   // still frame from the reel, for the row thumbnail
+    thumb: C + 'cr-thumb-logo.jpg',   // the white CLEAResult® wordmark on the reel's red, for the row thumbnail
+    rowAspect: '16 / 9',   // the reel's own shape, so the open row shows the whole frame instead of a 16:10 crop
     heroOnly: true,   // the case is just the hero media and the deck (no notes bar, text or detail images)
     hero: { video: A + 'cr-data-story_1.mp4', aspect: '16 / 9' },
     embed: {
