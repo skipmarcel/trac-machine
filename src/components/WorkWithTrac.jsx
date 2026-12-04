@@ -66,7 +66,7 @@ export default function WorkWithTrac() {
   return (
     <div ref={rootRef} className="site" {...MOTION}
       data-acc="#e0561f" data-ink="#141413" data-bg="#ededea" data-surf="#e2e2de">
-      <Header isMobile={isMobile} menuOpen={menuOpen} setMenuOpen={setMenuOpen} overHero={false} home={false} />
+      <Header isMobile={isMobile} menuOpen={menuOpen} setMenuOpen={setMenuOpen} home={false} />
       <main id="top" className="section wwt">
         <div className="wwt__head">
           <span className="wwt__label">Payments</span>

@@ -170,8 +170,8 @@ const WorkSections = forwardRef(function WorkSections({ scrollTo, onSwap }, ref)
   return (
     <div id="work-track" ref={track} className="track">
       <div className="track__pane" {...pane(!inCase, '-104%')}>
-        {/* data-sec stays on an inner element: the motion script sets its own transform on it */}
-        <section id="work" className={'work' + (snap ? ' is-snap' : '')} data-sec="">
+        {/* no data-sec here: Selected work joins the hero band, so it doesn't scale in on scroll */}
+        <section id="work" className={'work' + (snap ? ' is-snap' : '')}>
           <div className="work__head">
             <h2 className="h2" data-head="">Selected work</h2>
           </div>

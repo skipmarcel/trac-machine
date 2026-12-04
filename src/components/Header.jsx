@@ -1,13 +1,12 @@
 const LINKS = [['#work', 'Work'], ['#about', 'About'], ['#contact', 'Contact']];
 const WWT = '/work-with-trac/';
 
-// overHero: header is over the photo (.is-clear, no bottom rule). Text/background colour fade with --hdr-t (set in App.jsx).
 // home: on the portfolio page the section links are in-page anchors; elsewhere they point back to /.
-export default function Header({ isMobile, menuOpen, setMenuOpen, overHero, home = true }) {
+export default function Header({ isMobile, menuOpen, setMenuOpen, home = true }) {
   const base = home ? '' : '/';
   if (isMobile) {
     return (
-      <header className={'header' + (menuOpen ? ' is-open' : overHero ? ' is-clear' : '')}>
+      <header className={'header' + (menuOpen ? ' is-open' : '')}>
         <div className="header__bar">
           <a href={base + '#top'} className="header__brand">TRAC MACHINE</a>
           <button className="menu-btn" aria-expanded={menuOpen} aria-label={menuOpen ? 'Close menu' : 'Open menu'} onClick={() => setMenuOpen(!menuOpen)}>
@@ -24,7 +23,7 @@ export default function Header({ isMobile, menuOpen, setMenuOpen, overHero, home
     );
   }
   return (
-    <header className={'header' + (overHero ? ' is-clear' : '')}>
+    <header className="header">
       <div className="header__grid">
         <a href={base + '#top'} className="header__brand">TRAC MACHINE</a>
         <nav className="header__links">

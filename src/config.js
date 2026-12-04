@@ -23,5 +23,5 @@ export const MOTION = {
   'data-ix-bg': 'Grid draw-in',
   'data-ix-demo': 'Hotspots',        // pulses the case-study hotspots
   'data-ix-copy': '0',               // 1 = clicking an email copies it instead of opening mail
-  'data-ix-ctwin': '1',              // hovering either C in the hero turns both orange
+  'data-ix-ctwin': '0',              // 1 = hovering either C in the hero turns both orange
 };
