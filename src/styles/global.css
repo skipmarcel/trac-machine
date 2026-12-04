@@ -109,7 +109,7 @@ img, video { display: block; max-width: 100%; }
 .work__head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 32px; }   /* no rule of its own: the first section's top rule sits right below */
 @media (max-width: 720px) {   /* mobile: less room above and below the Selected work heading */
   .hero { padding-top: clamp(24px, 4vh, 40px); }   /* less room above the T.R.A.C line */
-  .hero__stage { padding-bottom: calc(clamp(24px, 3vw, 40px) + 180px); }
+  .hero__stage { padding-bottom: calc(clamp(24px, 3vw, 40px) + 120px); }
   .work__head { margin-bottom: 20px; }
 }
 .h2 { margin: 0; font-size: clamp(28px, 3vw, 44px); font-weight: 500; letter-spacing: -.03em; }
