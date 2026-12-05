@@ -46,6 +46,7 @@ img, video { display: block; max-width: 100%; }
 .header__grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); padding: 11px var(--gutter); align-items: baseline; gap: 0 12px; }
 .header__brand { font-weight: 600; letter-spacing: -.01em; grid-column: span 2; white-space: nowrap; }
 .header__links { grid-column: 3 / -1; display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 4px 28px; }
+.header__gh { display: inline-flex; align-self: center; }   /* the GitHub mark, last in the nav; turns the accent colour on hover like the other links */
 .header__bar { display: flex; justify-content: space-between; align-items: center; padding: 4px 16px; }
 .menu-btn { display: inline-flex; align-items: center; justify-content: flex-end; min-height: 44px; min-width: 44px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
 /* hamburger: three bars that fold into an X while the menu is open */
