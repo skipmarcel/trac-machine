@@ -105,7 +105,7 @@ img, video { display: block; max-width: 100%; }
 .track { display: grid; overflow-x: clip; margin-bottom: var(--sec-pad); }
 .track__pane { grid-area: 1 / 1; min-width: 0; transition: transform 650ms cubic-bezier(.65, 0, .35, 1), opacity 650ms ease; }   /* 650ms = SLIDE in WorkSections.jsx */
 /* full-width gray band */
-.work { background: var(--surf); padding: 0 var(--gutter) clamp(32px, 5vw, 64px); display: flex; flex-direction: column; }
+.work { background: var(--surf); padding: 0 var(--gutter); display: flex; flex-direction: column; }   /* no bottom padding: the last section keeps the same space under its last row as the others have before the next rule */
 .work__head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 32px; }   /* no rule of its own: the first section's top rule sits right below */
 @media (max-width: 720px) {   /* mobile: less room above and below the Selected work heading */
   .hero { padding-top: clamp(24px, 4vh, 40px); }   /* less room above the T.R.A.C line */
@@ -270,13 +270,21 @@ img, video { display: block; max-width: 100%; }
 .note__n { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--bg); color: var(--ink); font-size: 12px; }
 
 /* ---------- About ---------- */
-.about { border-top: 1px solid var(--ink); padding-top: 16px; display: flex; flex-direction: column; gap: var(--gap2); align-items: flex-start; }
-.about__fig { margin: 0; width: min(300px, 100%); }
+.section--about { padding-bottom: calc(var(--sec-pad) / 2); }   /* half the usual gap before the Contact card */
+.about { border-top: 1px solid var(--ink); padding-top: 16px; display: grid; grid-template-columns: 300px minmax(0, 640px); gap: var(--gap2) clamp(24px, 4vw, 56px); align-items: start; }   /* photo on the left, bio to its right */
+.about .label { grid-column: 1 / -1; }
+.about__fig { margin: 0; width: 100%; }
+@media (max-width: 720px) {   /* stacked: photo above the bio */
+  .about { grid-template-columns: minmax(0, 1fr); }
+  .about__fig { width: min(300px, 100%); }
+}
 .about__fig img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 55% 35%; filter: grayscale(1) contrast(1.05); border-radius: var(--rad); transition: filter 1s ease; }
 .about__fig img:hover { filter: grayscale(0); }
-.about__fig figcaption { font-family: var(--mono); font-size: 13px; color: var(--muted); margin-top: 8px; }
-.about__text { display: flex; flex-direction: column; gap: 14px; max-width: 640px; }
-.about__lede { margin: 0 0 10px; font-size: clamp(24px, 2.4vw, 34px); line-height: 1.2; letter-spacing: -.02em; text-wrap: pretty; }   /* first paragraph, set larger as an intro */
+@media (min-width: 721px) {   /* side by side: the photo spans the full height of the bio */
+  .about__fig { position: relative; align-self: stretch; }
+  .about__fig img { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; }
+}
+.about__text { display: flex; flex-direction: column; gap: 14px; }
 .about__body { margin: 0; line-height: 1.55; color: var(--body); text-wrap: pretty; }
 
 /* ---------- Contact ---------- */
@@ -301,7 +309,7 @@ img, video { display: block; max-width: 100%; }
 .cform__error { margin: 0; color: var(--acc); }
 .cform__done { margin: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; font-size: clamp(20px, 2vw, 28px); letter-spacing: -.02em; line-height: 1.25; }
 .cform__again { padding: 0; border: 0; background: none; color: inherit; font: inherit; font-size: 16px; text-decoration: underline; cursor: pointer; opacity: .8; }
-.contact__links > .btn-row { margin-top: 10px; }
+.contact__head > .btn-row { margin-top: 10px; }   /* social links under Let's talk */
 .chip { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; padding: 11px 16px; border-radius: var(--rad); border: 1px solid currentColor; color: var(--bg); }
 
 /* ---------- Work With TRAC (payments page) ---------- */

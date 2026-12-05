@@ -66,15 +66,15 @@ export default function Contact() {
       <div className="contact__card">
         <div className="contact__head">
           <span className="contact__label">Contact</span>
-          <h2 className="contact__title" data-head="">Let's talk.</h2>
-        </div>
-        <div className="contact__links">
-          <ContactForm />
+          <h2 className="contact__title" data-head="">Let's talk</h2>
           <div className="btn-row">
             <a href={LINKEDIN} {...ext} className="chip" data-btn="1">LinkedIn</a>
             <a href={GITHUB} {...ext} className="chip" data-btn="1">GitHub</a>
             <a href={INSTAGRAM} {...ext} className="chip" data-btn="1">Instagram</a>
           </div>
+        </div>
+        <div className="contact__links">
+          <ContactForm />
         </div>
       </div>
     </footer>
