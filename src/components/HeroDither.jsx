@@ -25,6 +25,8 @@ const DEFAULTS = {
   fadeIn: 1200, // ms to fade the effect in when the cursor starts moving
   fadeOut: 2200, // ms to fade it out when the cursor stops or leaves
   idleDelay: 450, // ms of no movement before it starts fading out
+  spring: 1.8, // how quickly the hill chases the cursor, in Hz (higher = snappier); 0 = locked to the cursor
+  bounce: 0.573, // overshoot when the cursor stops: 0 = glides in with no overshoot, 0.6+ = springy
   color: null, // dot color (any CSS color); null = the page's light grey (next section's background)
   carry: 0.6, // how much of the cursor effect carries into the grey fade (0–1)
   fade: true, // below the title, dots grow into the next section's grey until solid
@@ -53,7 +55,9 @@ export default function HeroDither({ className, style, ...options }) {
     let dpr = 1;
     let raf = 0;
     let onScreen = true;
-    let head = null;
+    let head = null; // where the hill is drawn: springs toward the pointer
+    let vel = { x: 0, y: 0 }; // the hill's velocity, so it carries momentum past a stopped cursor
+    let pointer = null; // where the cursor actually is
     let lastMove = -Infinity;
     let lastFrame = 0;
     let presence = 0; // 0 = effect hidden, 1 = fully shown
@@ -103,6 +107,34 @@ export default function HeroDither({ className, style, ...options }) {
       // Ease the whole effect in while the cursor moves, out when it rests or leaves.
       const dt = lastFrame ? Math.min(100, now - lastFrame) : 16;
       lastFrame = now;
+
+      // The hill hangs on a spring behind the cursor: it trails while the cursor moves, and when the
+      // cursor stops it carries on a little in the same direction, then springs back. The trail follows the hill.
+      if (!pointer) {
+        head = null;
+        vel = { x: 0, y: 0 };
+      } else if (!head || o.spring <= 0) {
+        head = { x: pointer.x, y: pointer.y };
+        vel = { x: 0, y: 0 };
+      } else {
+        const w = 2 * Math.PI * o.spring; // natural frequency
+        const z = Math.max(0.05, 1 - o.bounce); // damping ratio: below 1 overshoots
+        for (let left = dt; left > 0; left -= 8) {
+          // small fixed steps keep the spring stable when a frame runs long
+          const h = Math.min(8, left) / 1000;
+          vel.x += (w * w * (pointer.x - head.x) - 2 * z * w * vel.x) * h;
+          vel.y += (w * w * (pointer.y - head.y) - 2 * z * w * vel.y) * h;
+          head.x += vel.x * h;
+          head.y += vel.y * h;
+        }
+      }
+      if (head) {
+        const last = trail[trail.length - 1];
+        if (!last || Math.hypot(head.x - last.x, head.y - last.y) > 14 || now - last.t > 60) {
+          if (!last || Math.hypot(head.x - last.x, head.y - last.y) > 0.5) trail.push({ x: head.x, y: head.y, t: now });
+          if (trail.length > 24) trail.shift();
+        }
+      }
       const target = head && now - lastMove < o.idleDelay ? 1 : 0;
       const dur = Math.max(1, target > presence ? o.fadeIn : o.fadeOut);
       presence += (target - presence) * (1 - Math.exp((-3 * dt) / dur));
@@ -270,18 +302,12 @@ export default function HeroDither({ className, style, ...options }) {
       const r = host.getBoundingClientRect();
       const x = e.clientX - r.left;
       const y = e.clientY - r.top;
-      const t = performance.now();
-      const last = trail[trail.length - 1];
-      if (!last || Math.hypot(x - last.x, y - last.y) > 14 || t - last.t > 60) {
-        trail.push({ x, y, t });
-        if (trail.length > 24) trail.shift();
-      }
-      head = { x, y };
-      lastMove = t;
+      pointer = { x, y }; // the draw loop eases the hill toward it and lays the trail
+      lastMove = performance.now();
       kick();
     };
     const onLeave = () => {
-      head = null;
+      pointer = null;
       kick();
     };
 
