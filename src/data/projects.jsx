@@ -36,6 +36,8 @@ const spots = (labels = {}, pos = {}) =>
   summary: short text in the open row (row headline is headline, else intro.heading, else title)
   thumb: row thumbnail and open-row image (defaults to hero.src)
   rowSrc: optional open-row image when it should differ from the thumbnail (defaults to thumb)
+  url: optional live site; adds a "Visit <domain> ↗" link to the case title line and the open row
+  urlLabel: optional text for that link in place of "Visit <domain>" (e.g. 'Play TuneIn')
   rowAspect: shape of the open-row image, e.g. '1200 / 834', so a screen design isn't cropped (defaults to 16:10)
   rowFocus: which part of the row images the crop keeps, as CSS object-position (e.g. '50% 94%' = near the bottom)
   intro / embed / heroOnly: heading above the hero, an interactive HTML frame below it, and stopping after those
@@ -55,6 +57,7 @@ export const sections = [
 export const projects = [
   {
     n: '01', title: 'Forrester Karr Woodworking', disc: 'Web design', year: '2026',
+    url: 'https://www.forresterkarr.com/',   // live site: "Visit …" link in the case title line and the open row
     slug: 'forrester-karr', section: 'web',
     summary: 'A showcase site for Forrester Karr, a woodworker focused on fine cabinetry. An animated FK mark opens the site, eight commissions sit in a numbered gallery, and all text and photos are managed in Sanity so Forrester can update his work himself.',   // open row in Selected work
     thumb: '/assets/fk/fk-logo-thumb.jpg',   // row thumbnail: the FK Woodworking logo on black
@@ -65,6 +68,7 @@ export const projects = [
   },
   {
     n: '02', title: 'Mountain View Heritage', disc: 'Web design', year: '2026',
+    url: 'https://www.mountainviewheritage.com/',   // live site: "Visit …" link in the case title line and the open row
     slug: 'mountain-view-heritage', section: 'web',
     summary: 'Mountain View Heritage is a small, family-run farm in Oregon City, OR focused on nose-to-tail practices and whole-hog butchery. We’re working together to create a logo, online presence, and a look that suits the feel of their business.',   // open row in Selected work
     headline: 'Whole hog, whole brand.',
@@ -89,6 +93,7 @@ export const projects = [
   },
   {
     n: '03', title: 'Psychic Tiger', disc: 'Web design', year: '2026',
+    url: 'https://www.psychictiger.com/',   // live site: "Visit …" link in the case title line and the open row
     slug: 'psychic-tiger', section: 'web',
     summary: 'A website for Psychic Tiger, Jordan Burns’s personal training practice in Portland. A line-drawn logo of twin tiger heads and the wordmark draws itself from the centre outward over a crossfading photo hero.',   // open row in Selected work
     hero: { src: '/assets/pt/jordan-117.jpg' },
@@ -97,6 +102,7 @@ export const projects = [
   },
   {
     n: 'ST', title: 'SlipTender', disc: 'Product design', year: '2026',
+    url: 'https://www.sliptender.com/',   // live site: "Visit …" link in the case title line and the open row
     slug: 'sliptender', section: 'apps',
     summary: 'Slip-fee billing for marinas. SlipTender bills slip tenants, takes their payments, adds late fees and shows who’s behind, beside the system a marina already uses.',   // open row in Selected work
     thumb: '/assets/st/sliptender-logo-thumb.svg',   // row thumbnail: the anchor logo on SlipTender navy
@@ -121,6 +127,7 @@ export const projects = [
   },
   {
     n: 'PL', title: 'PurpleLine', disc: 'Product design', year: '2026',
+    url: 'https://www.purplelineco.com/',   // live site: "Visit …" link in the case title line and the open row
     slug: 'purpleline', section: 'apps',
     summary: 'A digital consent and release form for tattoo shops, running on a dedicated iPad at the front desk. It never touches the client’s phone and keeps working when the Wi-Fi drops. The case ends with a working kiosk you can click through.',   // open row in Selected work
     thumb: '/assets/pl/pl-logo-thumb.svg',   // row thumbnail: the purple hands logo on white
@@ -132,6 +139,7 @@ export const projects = [
   },
   {
     n: 'TT', title: 'TuneIn', disc: 'Full-stack web app', year: '2026',
+    url: 'https://name-that-tune-2.vercel.app/', urlLabel: 'Play TuneIn',   // the live game, in the case title line and the open row
     slug: 'tunein', section: 'apps',
     summary: 'A “name that tune” game built on Spotify in React and TypeScript, with forgiving answer matching and a shared leaderboard that scores every game on the server. The case covers the screens, the architecture and the API.',   // open row in Selected work
     thumb: '/assets/tt/tt-logo-thumb.jpg',   // row thumbnail: the TuneIn title over the game's spirograph (no tagline)

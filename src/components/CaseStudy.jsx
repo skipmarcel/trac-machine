@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import { linkBrands } from '../lib/brandLinks.jsx';
+import { visitLabel, ext } from '../lib/siteLink.js';
 
 function Fill({ src, video, fit = 'cover' }) {
   return (
@@ -88,6 +89,7 @@ export default function CaseStudy({ p }) {
     <>
       <div className="case__hdr">
         <span className="case__title">{linkBrands(p.title)}</span>{p.disc && <span className="accent">{p.disc}</span>}
+        {p.url && <a className="case__visit" href={p.url} {...ext}>{visitLabel(p)} <span aria-hidden="true">↗</span></a>}
       </div>
 
       {/* key remounts the case so reveal animations replay on every switch */}

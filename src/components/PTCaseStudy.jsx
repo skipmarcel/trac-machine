@@ -97,6 +97,10 @@ export default function PTCaseStudy() {
         <Phone width={297} height={619} pad={11} radius={50} innerRadius={40} island={{ top: 9, w: 86, h: 25 }}
           src={SITE + '/'} title="Psychic Tiger, iPhone view" frameW={393} frameH={852} frameScale={.7023}
           style={{ position: 'absolute', left: 836, top: 470, boxShadow: '0 34px 80px rgba(60,45,25,.3), inset 0 0 0 2px #3a3a3a' }} />
+        <a href={SITE} target="_blank" rel="noopener noreferrer"
+          style={{ position: 'absolute', left: 80, top: 1126, fontFamily: mono, fontSize: 16, letterSpacing: '.08em', textTransform: 'uppercase', color: ACCENT, textDecoration: 'none' }}>
+          Visit psychictiger.com ↗
+        </a>
       </Panel>
 
       <Panel scale={scale} label="02 Mobile">

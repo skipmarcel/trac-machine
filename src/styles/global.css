@@ -147,6 +147,7 @@ img, video { display: block; max-width: 100%; }
 .wrow__text { margin: 0; line-height: 1.55; color: var(--body); text-wrap: pretty; }
 .wrow__view { display: inline-flex; align-items: center; gap: 10px; font: inherit; font-size: 16px; font-weight: 500; padding: 10px 16px; border-radius: var(--rad); border: 1px solid var(--ink); background: transparent; color: var(--ink); cursor: pointer; transition: background .25s, color .25s, border-color .25s; }
 .wrow__view:hover { background: var(--ink); color: var(--bg); }
+a.wrow__view { text-decoration: none; }   /* the Visit link matches the View case button */
 /* on the way back from a case every row folds shut at once, without animating */
 .work.is-snap .wrow__panel, .work.is-snap .wrow__clip, .work.is-snap .wrow__inner, .work.is-snap .wrow__ico { transition: none; }
 @media (max-width: 720px) {
@@ -160,6 +161,9 @@ img, video { display: block; max-width: 100%; }
 /* ---------- Case study ---------- */
 .case__hdr { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 12px; border-top: 1px solid var(--ink); padding-top: 16px; margin-bottom: var(--gap2); font-family: var(--mono); font-size: clamp(16px, 1.4vw, 20px); }
 .case__title { font-weight: 700; }
+.case__visit { grid-column: -2 / -1; justify-self: end; color: var(--acc); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }   /* live-site link at the right end of the title line */
+.case__visit:hover { color: var(--ink); }
+@media (max-width: 720px) { .case__visit { grid-column: 1 / -1; justify-self: start; } }   /* its own line under the title */
 /* case view: sticky bar under the site header, and the footer under the case */
 .case { padding-top: 0; }
 .case__bar { position: sticky; top: var(--hdr-h, 45px); z-index: 5; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; padding: 10px 0; margin-bottom: var(--gap3); background: var(--bg-glass); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid var(--ink); }
@@ -311,6 +315,7 @@ img, video { display: block; max-width: 100%; }
 .cform__done { margin: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; font-size: clamp(20px, 2vw, 28px); letter-spacing: -.02em; line-height: 1.25; }
 .cform__again { padding: 0; border: 0; background: none; color: inherit; font: inherit; font-size: 16px; text-decoration: underline; cursor: pointer; opacity: .8; }
 .contact__head > .btn-row { margin-top: 10px; }   /* social links under Let's talk */
+.contact__email { align-self: flex-start; font-size: clamp(17px, 1.5vw, 20px); color: var(--bg); text-decoration: underline; text-underline-offset: 4px; overflow-wrap: anywhere; }   /* email under the social links; accent on hover */
 .chip { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; padding: 11px 16px; border-radius: var(--rad); border: 1px solid currentColor; color: var(--bg); }
 
 /* ---------- Work With TRAC (payments page) ---------- */

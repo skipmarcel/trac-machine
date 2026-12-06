@@ -1,10 +1,10 @@
 import { useState } from 'react';
-import { FORMSPREE_ID, LINKEDIN, GITHUB, INSTAGRAM } from '../config.js';
+import { FORMSPREE_ID, EMAIL, LINKEDIN, GITHUB, INSTAGRAM } from '../config.js';
 
 const ext = { target: '_blank', rel: 'noopener noreferrer' };
 
 // Contact form, sent through Formspree (form ID in src/config.js). Formspree emails each message to the account's
-// address, so no email address appears on the page.
+// address. The address itself is shown as a plain mailto link under the social links.
 function ContactForm() {
   const [state, setState] = useState('idle');   // idle | sending | sent | error
   const [error, setError] = useState('');
@@ -72,6 +72,7 @@ export default function Contact() {
             <a href={GITHUB} {...ext} className="chip" data-btn="1">GitHub</a>
             <a href={INSTAGRAM} {...ext} className="chip" data-btn="1">Instagram</a>
           </div>
+          <a href={'mailto:' + EMAIL} className="contact__email">{EMAIL}</a>
         </div>
         <div className="contact__links">
           <ContactForm />
