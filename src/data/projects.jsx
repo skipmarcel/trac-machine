@@ -101,6 +101,31 @@ export const projects = [
     custom: PTCaseStudy,
   },
   {
+    n: '04', title: 'Paul Trammell', disc: 'Web design', year: '2026',
+    url: 'https://www.paultrammell.com/',   // live site: "Visit …" link in the case title line and the open row
+    slug: 'paul-trammell', section: 'web',
+    summary: 'A new site for Paul Trammell, an author, sailor and podcaster who lives aboard his boat Windflower. Two interview podcasts, a shelf of books and his voyage log now live in one place, and Paul edits it all himself in Sanity.',   // open row in Selected work
+    headline: 'Stories from the open water.',
+    context: (
+      <><L href="https://www.paultrammell.com/">Paul Trammell</L> writes novels, hosts two long-running interview podcasts, Offshore Sailing and Cruising and Dream Chasers and Eccentrics, and lives aboard Windflower, a 1972 Cartwright 40, sailing the Caribbean. His old site had grown piece by piece over the years, and I redesigned and rebuilt it from scratch.</>
+    ),
+    approach: 'Approach: nearly 500 episodes get their own pages with show notes, transcripts, topic filters and search, and new episodes publish themselves from his podcast feeds every hour. His books, the Windflower log and a photo guide to Bahamas fish and coral are edited by Paul in Sanity, and the site rebuilds when he hits publish. The site is built in React and hosted on Vercel.',
+    thumb: C + 'ptr-logo-thumb.jpg',   // row thumbnail: Paul's logo on navy
+    rowSrc: C + 'ptr-site.jpg',   // open row: the site on desktop and phone
+    hero: {
+      src: C + 'ptr-site.jpg',   // the case itself opens on the live site
+      site: { src: 'https://www.paultrammell.com/', title: 'Paul Trammell home page' },
+    },
+    feature: { src: C + 'ptr-site.jpg', alt: 'The Windflower page on desktop beside the home page on a phone', aspect: '1600 / 1000' },
+    d2: { src: C + 'ptr-episodes.jpg', caption: 'Episodes publish themselves from the podcast feed' },
+    phones: [
+      { src: C + 'ptr-phone-1.jpg', alt: 'Home page on an iPhone' },
+      { src: C + 'ptr-phone-2.jpg', alt: 'Offshore Sailing podcast page on an iPhone' },
+      { src: C + 'ptr-phone-3.jpg', alt: 'Books page on an iPhone' },
+    ],
+    spots: spots({ 1: 'Self-updating podcast feeds', 2: 'Edited by Paul in Sanity', 3: 'Designed for desktop + phone' }),
+  },
+  {
     n: 'ST', title: 'SlipTender', disc: 'Product design', year: '2026',
     url: 'https://www.sliptender.com/',   // live site: "Visit …" link in the case title line and the open row
     slug: 'sliptender', section: 'apps',
