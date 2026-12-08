@@ -1,5 +1,5 @@
-// Tiny client for Upstash Redis over its REST API (no extra packages). Used by the analytics drain and the
-// private visits page. Needs the env vars Vercel adds when you connect an Upstash Redis database to the
+// Tiny client for Upstash Redis over its REST API (no extra packages). Used by /api/hit (records each visit)
+// and the private visits page. Needs the env vars Vercel adds when you connect an Upstash Redis database to the
 // project (Storage tab): KV_REST_API_URL + KV_REST_API_TOKEN (custom prefix "KV"), STORAGE_REST_API_URL +
 // STORAGE_REST_API_TOKEN (prefix "STORAGE"), or UPSTASH_REDIS_REST_URL + UPSTASH_REDIS_REST_TOKEN.
 // Files starting with "_" in /api are helpers, not routes.
@@ -23,8 +23,8 @@ export async function pipeline(commands) {
 
 // Keys
 export const K = {
-  regions: 'visits:regions', // hash: "US-OR" → page views
-  cities: 'visits:cities', // hash: "Portland|OR|US" → page views
-  recent: 'visits:recent', // list: newest page views first, as JSON
+  regions: 'loc:regions', // hash: "US-OR" → page views
+  cities: 'loc:cities', // hash: "Portland|OR|US" → page views
+  recent: 'loc:recent', // list: newest page views first, as JSON
 };
 export const RECENT_MAX = 1000;

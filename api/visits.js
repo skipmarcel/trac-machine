@@ -1,6 +1,6 @@
 // Vercel serverless function: GET /api/visits?key=<VISITS_KEY>
 // A private page listing where visitors came from: states/regions, cities, and the latest page views,
-// collected by /api/analytics-drain. Needs VISITS_KEY in the project's environment variables; without the
+// recorded by /api/hit. Needs VISITS_KEY in the project's environment variables; without the
 // right key it answers 404, so the page stays hidden.
 import { pipeline, storeReady, K } from './_store.js';
 
@@ -45,7 +45,7 @@ export async function GET(request) {
   td:last-child, th:last-child { text-align: right; } .recent td:last-child { text-align: left; color: #666; }
 </style></head><body>
 <h1>Visits by location</h1>
-<p>Page views on the live site, from the Vercel Analytics drain. Locations are approximate (from the visitor's network).</p>
+<p>Page and case views on the live site. Locations are approximate (from the visitor's network).</p>
 <h2>States and regions</h2>${table(['Region', 'Page views'], regionRows)}
 <h2>Cities</h2>${table(['City', 'Region', 'Country', 'Page views'], cityRows)}
 <h2>Latest 100 page views</h2><div class="recent">${table(['When (Pacific)', 'Page', 'Location', 'Came from'], recentRows)}</div>
