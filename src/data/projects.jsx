@@ -4,6 +4,7 @@ import FKCaseStudy from '../components/FKCaseStudy.jsx';
 import PTCaseStudy from '../components/PTCaseStudy.jsx';
 import PLCaseStudy from '../components/PLCaseStudy.jsx';
 import TTCaseStudy from '../components/TTCaseStudy.jsx';
+import BKCaseStudy from '../components/BKCaseStudy.jsx';
 
 const A = '/assets/';
 const C = '/assets/case/';
@@ -173,6 +174,18 @@ export const projects = [
     rowAspect: '1440 / 900',   // the whole desktop screen in the open row
     spots: [],
     custom: TTCaseStudy,
+  },
+  {
+    n: 'BK', title: 'Bakery', disc: '.NET web API', year: '2026',
+    url: 'https://bakery-api.wittyhill-30e79673.eastus2.azurecontainerapps.io/', urlLabel: 'Try the storefront',   // the live storefront, in the case title line and the open row
+    slug: 'bakery', section: 'apps',
+    summary: 'An ASP.NET Core Web API for a small bakery, with a storefront on top. It syncs products from a PIM/DAM, calls a separate .NET microservice to make change, and deploys to Azure on every merge. Rebuilt in 2026, with Claude Code as an AI pair programmer, from two C# console projects I wrote in coding school. The case covers the screens, the architecture and the API.',   // open row in Selected work
+    thumb: '/assets/bk/bk-logo-thumb.jpg',   // row thumbnail: the Bakery wordmark over a scatter of pastries
+    rowSrc: '/assets/bk/bk-thumb.jpg',   // the open row shows the desktop storefront
+    hero: { src: '/assets/bk/bk-thumb.jpg' },
+    rowAspect: '1440 / 900',   // the whole desktop screen in the open row
+    spots: [],
+    custom: BKCaseStudy,
   },
   {
     n: '04', title: 'Toro Bravo Cookbook', disc: 'Print', year: '2013',
