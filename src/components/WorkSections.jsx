@@ -3,6 +3,7 @@ import CaseStudy from './CaseStudy.jsx';
 import { sections, projects } from '../data/projects.jsx';
 import { linkBrands } from '../lib/brandLinks.jsx';
 import { visitLabel, ext } from '../lib/siteLink.js';
+import { trackCaseView } from '../lib/analytics.js';
 
 // Selected work: cases grouped into sections, as rows that open and close. "View case" slides the list out to the
 // left and the full case in from the right; "← Selected work", Esc, a nav link or the browser back button slide back.
@@ -94,6 +95,7 @@ const WorkSections = forwardRef(function WorkSections({ scrollTo, onSwap }, ref)
   const step = (d) => {
     const i = (live.current.cur + d + ORDER.length) % ORDER.length;
     history.replaceState({ case: ORDER[i].slug }, '', caseUrl(ORDER[i].slug));
+    trackCaseView(ORDER[i].slug);   // replaceState isn't seen by Vercel Analytics, so count the new case here
     setCur(i);
     requestAnimationFrame(() => scrollTo(track.current));
   };
