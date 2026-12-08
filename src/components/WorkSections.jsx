@@ -88,6 +88,7 @@ const WorkSections = forwardRef(function WorkSections({ scrollTo, onSwap }, ref)
 
   const openCase = (i, push = true) => {
     if (push) { history.pushState({ case: ORDER[i].slug }, '', caseUrl(ORDER[i].slug)); pushed.current = true; }
+    trackCaseView(ORDER[i].slug);   // Vercel Analytics ignores ?case= changes on its own, so report every case opened
     focusNext.current = () => backBtn.current;
     go('case', i, () => scrollTo(track.current));
   };
@@ -95,7 +96,7 @@ const WorkSections = forwardRef(function WorkSections({ scrollTo, onSwap }, ref)
   const step = (d) => {
     const i = (live.current.cur + d + ORDER.length) % ORDER.length;
     history.replaceState({ case: ORDER[i].slug }, '', caseUrl(ORDER[i].slug));
-    trackCaseView(ORDER[i].slug);   // replaceState isn't seen by Vercel Analytics, so count the new case here
+    trackCaseView(ORDER[i].slug);   // the ← → arrows switch cases too
     setCur(i);
     requestAnimationFrame(() => scrollTo(track.current));
   };
