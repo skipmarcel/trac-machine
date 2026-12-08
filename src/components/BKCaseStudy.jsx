@@ -239,10 +239,10 @@ export default function BKCaseStudy() {
           <OverviewText mobile />
         </section>
       ) : null}
-      <Panel scale={scale} label={isMobile ? 'Bakery storefront' : '01 Overview'} height={isMobile ? 690 : 1210}>
+      <Panel scale={scale} label={isMobile ? 'Bakery storefront' : '01 Overview'} height={isMobile ? 690 : 1290}>
         {!isMobile && <div style={top}><OverviewText /></div>}
-        <Browser width={880} src="bk-desktop.webp" alt="The Bakery storefront on desktop: a grid of breads and pastries beside a cart where both deals have been applied" style={{ position: 'absolute', left: 80, top: isMobile ? 40 : 560 }} />
-        <Phone src="bk-phone-menu.webp" alt="The storefront on a phone, with the order total pinned to the bottom" width={260} style={{ position: 'absolute', left: 860, top: isMobile ? 90 : 610 }} />
+        <Browser width={880} src="bk-desktop.webp" alt="The Bakery storefront on desktop: a grid of breads and pastries beside a cart where both deals have been applied" style={{ position: 'absolute', left: 80, top: isMobile ? 40 : 640 }} />
+        <Phone src="bk-phone-menu.webp" alt="The storefront on a phone, with the order total pinned to the bottom" width={260} style={{ position: 'absolute', left: 860, top: isMobile ? 90 : 690 }} />
       </Panel>
 
       <Panel scale={scale} label="02 Checkout" height={1150}>
