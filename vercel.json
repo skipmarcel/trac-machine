@@ -1,0 +1,8 @@
+{
+  "headers": [
+    {
+      "source": "/assets/resume/(.*)",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    }
+  ]
+}
