@@ -27,7 +27,7 @@ export function trackCaseView(slug) {
 // them (see /api/visits). Paths match the Analytics ones: "/", "/case/<slug>", "/work-with-trac/".
 export function logVisit(path) {
   if (import.meta.env.DEV) return;   // only on the deployed site
-  const body = JSON.stringify({ path, ref: document.referrer || '' });
+  const body = JSON.stringify({ path, ref: document.referrer || '', wd: navigator.webdriver === true, sw: screen.width });
   if (!(navigator.sendBeacon && navigator.sendBeacon('/api/hit', body))) {
     fetch('/api/hit', { method: 'POST', body, keepalive: true }).catch(() => {});
   }

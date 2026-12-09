@@ -1,8 +1,9 @@
-// Vercel serverless function: POST /api/hit  { path, ref }
+// Vercel serverless function: POST /api/hit  { path, ref, wd, sw }
 // The site sends one of these for each page or case view (src/lib/analytics.js → logVisit). Vercel adds the
 // visitor's approximate location to every request as headers, which this saves to Upstash Redis for /api/visits:
 // x-vercel-ip-country (e.g. US), x-vercel-ip-country-region (e.g. OR), x-vercel-ip-city (URL-encoded).
 import { pipeline, storeReady, K, RECENT_MAX } from './_store.js';
+import { flagOf } from './_visitor.js';
 
 const PATH = /^\/(case\/[a-z0-9-]{1,60}|work-with-trac\/?)?$/;   // only this site's own pages
 const clean = (v, max = 80) => (typeof v === 'string' ? v.replace(/[|\n\r]/g, ' ').trim().slice(0, max) : '');
@@ -31,9 +32,19 @@ export async function POST(request) {
   const region = clean(header(request, 'x-vercel-ip-country-region'), 16);
   const city = clean(header(request, 'x-vercel-ip-city'));
 
-  const cmds = [['HINCRBY', K.regions, region ? `${country}-${region}` : country, '1']];
-  if (city) cmds.push(['HINCRBY', K.cities, `${city}|${region}|${country}`, '1']);
-  cmds.push(['LPUSH', K.recent, JSON.stringify({ t: Date.now(), path, city, region, country, ref: clean(ref, 200) })]);
+  // Browser details, so the visits page can tell people from bots and link scanners.
+  const ua = (request.headers.get('user-agent') || '').slice(0, 300);
+  const wd = body.wd === true;   // navigator.webdriver: the browser is being driven by automation
+  const sw = Number.isFinite(body.sw) ? Math.round(body.sw) : 0;   // screen width in CSS pixels
+
+  const visit = { t: Date.now(), path, city, region, country, ref: clean(ref, 200), ua, wd, sw };
+  const cmds = [];
+  // The location totals count only likely people; every visit still goes in the recent list.
+  if (!flagOf(visit)) {
+    cmds.push(['HINCRBY', K.regions, region ? `${country}-${region}` : country, '1']);
+    if (city) cmds.push(['HINCRBY', K.cities, `${city}|${region}|${country}`, '1']);
+  }
+  cmds.push(['LPUSH', K.recent, JSON.stringify(visit)]);
   cmds.push(['LTRIM', K.recent, '0', String(RECENT_MAX - 1)]);
   await pipeline(cmds);
   return new Response(null, { status: 204 });
