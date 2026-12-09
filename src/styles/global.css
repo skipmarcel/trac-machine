@@ -132,6 +132,9 @@ img, video { display: block; max-width: 100%; }
 .wrow__txt { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
 .wrow__title { font-size: clamp(18px, 1.8vw, 26px); font-weight: 500; letter-spacing: -.02em; line-height: 1.1; }
 .wrow__disc { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+/* the tools behind an app, as small outlined tags under the discipline */
+.wrow__tech { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.wrow__tech span { font-family: var(--mono); font-size: 12px; line-height: 1; padding: 5px 8px; border-radius: 4px; border: 1px solid var(--soft); color: var(--body); }
 .wrow__ico { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--ink) 35%, transparent); font-size: 17px; line-height: 1; transition: transform .45s var(--ease), background .25s, color .25s, border-color .25s; }
 .wrow.is-open .wrow__ico { transform: rotate(180deg); background: var(--ink); border-color: var(--ink); color: var(--bg); }
 /* the panel folds open by animating its grid row 0fr → 1fr; once closed it's hidden so its links leave the tab order */
@@ -152,6 +155,8 @@ a.wrow__view { text-decoration: none; }   /* the Visit link matches the View cas
 .work.is-snap .wrow__panel, .work.is-snap .wrow__clip, .work.is-snap .wrow__inner, .work.is-snap .wrow__ico { transition: none; }
 @media (max-width: 720px) {
   .wrow__btn { grid-template-columns: 96px minmax(0, 1fr) 36px; gap: 12px; }
+  .wrow__tech { gap: 4px; }
+  .wrow__tech span { font-size: 11px; padding: 4px 6px; }
   .wsec { padding-bottom: 14px; }   /* stacked: the last row's own 10px padding makes up the rest, matching the top */
 }
 @media (prefers-reduced-motion: reduce) {

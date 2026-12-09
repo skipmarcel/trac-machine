@@ -35,6 +35,7 @@ function Row({ p, id, open, onToggle, onView }) {
         <span className="wrow__txt">
           <span className="wrow__title">{p.title}</span>
           <span className="wrow__disc">{p.disc}</span>
+          {p.tech && <span className="wrow__tech">{p.tech.map((t) => <span key={t}>{t}</span>)}</span>}
         </span>
         <span className="wrow__ico" aria-hidden="true">↓</span>
       </button>

@@ -37,6 +37,7 @@ const spots = (labels = {}, pos = {}) =>
   summary: short text in the open row (row headline is headline, else intro.heading, else title)
   thumb: row thumbnail and open-row image (defaults to hero.src)
   rowSrc: optional open-row image when it should differ from the thumbnail (defaults to thumb)
+  tech: optional list of tools, shown as small tags under the row title, e.g. ['React', 'TypeScript']
   url: optional live site; adds a "Visit <domain> ↗" link to the case title line and the open row
   urlLabel: optional text for that link in place of "Visit <domain>" (e.g. 'Play TuneIn')
   rowAspect: shape of the open-row image, e.g. '1200 / 834', so a screen design isn't cropped (defaults to 16:10)
@@ -48,7 +49,7 @@ const spots = (labels = {}, pos = {}) =>
 export const sections = [
   { id: 'featured', name: 'Featured', blurb: 'Motion graphics and a design template system for CLEAResult.', cases: ['clearesult'] },
   { id: 'web', name: 'Web', blurb: 'Sites designed and built end to end.' },
-  { id: 'apps', name: 'Apps', blurb: 'Product and interface design.' },
+  { id: 'apps', name: 'Product and Code', blurb: 'Apps I designed and built, with the tech behind each.' },
   { id: 'print', name: 'Print', blurb: 'Books, labels and printed goods.' },
   { id: 'brand', name: 'Brand', blurb: 'Identities, marks and type.' },
   { id: 'campaign', name: 'Campaign', blurb: 'One look across motion, print and social.' },
@@ -130,6 +131,7 @@ export const projects = [
     n: 'ST', title: 'SlipTender', disc: 'Product design', year: '2026',
     url: 'https://www.sliptender.com/',   // live site: "Visit …" link in the case title line and the open row
     slug: 'sliptender', section: 'apps',
+    tech: ['Next.js', 'Prisma', 'Stripe Connect'],   // tags under the row title in Selected work
     summary: 'Slip-fee billing for marinas. SlipTender bills slip tenants, takes their payments, adds late fees and shows who’s behind, beside the system a marina already uses.',   // open row in Selected work
     thumb: '/assets/st/sliptender-logo-thumb.svg',   // row thumbnail: the anchor logo on SlipTender navy
     rowSrc: '/assets/st/sliptender-thumb.jpg',   // the open row keeps the logo-and-dashboard image
@@ -155,6 +157,7 @@ export const projects = [
     n: 'PL', title: 'PurpleLine', disc: 'Product design', year: '2026',
     url: 'https://www.purplelineco.com/',   // live site: "Visit …" link in the case title line and the open row
     slug: 'purpleline', section: 'apps',
+    tech: ['React', 'Next.js', 'Vercel'],   // tags under the row title in Selected work
     summary: 'A digital consent and release form for tattoo shops, running on a dedicated iPad at the front desk. It never touches the client’s phone and keeps working when the Wi-Fi drops. The case ends with a working kiosk you can click through.',   // open row in Selected work
     thumb: '/assets/pl/pl-logo-thumb.svg',   // row thumbnail: the purple hands logo on white
     rowSrc: '/assets/pl/pl-thumb.jpg',   // the open row keeps the screen
@@ -167,6 +170,7 @@ export const projects = [
     n: 'TT', title: 'TuneIn', disc: 'Full-stack web app', year: '2026',
     url: 'https://name-that-tune-2.vercel.app/', urlLabel: 'Play TuneIn',   // the live game, in the case title line and the open row
     slug: 'tunein', section: 'apps',
+    tech: ['React', 'TypeScript', 'Vite', 'Upstash Redis', 'Spotify API'],   // tags under the row title in Selected work
     summary: 'A “name that tune” game built on Spotify in React and TypeScript, with forgiving answer matching and a shared leaderboard that scores every game on the server. The case covers the screens, the architecture and the API.',   // open row in Selected work
     thumb: '/assets/tt/tt-logo-thumb.jpg',   // row thumbnail: the TuneIn title over the game's spirograph (no tagline)
     rowSrc: '/assets/tt/tt-thumb.jpg',   // the open row keeps the desktop screen
@@ -179,6 +183,7 @@ export const projects = [
     n: 'BK', title: 'Bakery', disc: '.NET web API', year: '2026',
     url: 'https://bakery-api.wittyhill-30e79673.eastus2.azurecontainerapps.io/', urlLabel: 'Try the storefront',   // the live storefront, in the case title line and the open row
     slug: 'bakery', section: 'apps',
+    tech: ['C#', 'ASP.NET Core', 'EF Core', 'Docker', 'Azure'],   // tags under the row title in Selected work
     summary: 'An ASP.NET Core Web API for a small bakery, with a storefront on top. It syncs products from a PIM/DAM, calls a separate .NET microservice to make change, and deploys to Azure on every merge. Rebuilt in 2026, with Claude Code as an AI pair programmer, from two C# console projects I wrote in coding school. The case covers the screens, the architecture and the API.',   // open row in Selected work
     thumb: '/assets/bk/bk-logo-thumb.jpg',   // row thumbnail: the Bakery wordmark over a scatter of pastries
     rowSrc: '/assets/bk/bk-thumb.jpg',   // the open row shows the desktop storefront
