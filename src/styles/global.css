@@ -104,7 +104,7 @@ img, video { display: block; max-width: 100%; }
 /* Selected work and the case view share one track: both panes sit in the same grid cell and slide past each other.
    overflow-x: clip (not hidden) so the case view's sticky bar still sticks. */
 .track { display: grid; overflow-x: clip; margin-bottom: var(--sec-pad); }
-.track__pane { grid-area: 1 / 1; min-width: 0; transition: transform 650ms cubic-bezier(.65, 0, .35, 1), opacity 650ms ease; }   /* 650ms = SLIDE in WorkSections.jsx */
+.track__pane { grid-area: 1 / 1; min-width: 0; }   /* the slide itself is animated by Motion in WorkSections.jsx */
 /* full-width gray band */
 .work { background: var(--surf); padding: 0 var(--gutter); display: flex; flex-direction: column; }   /* no bottom padding: the last section keeps the same space under its last row as the others have before the next rule */
 .work__head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 32px; }   /* no rule of its own: the first section's top rule sits right below */
@@ -160,7 +160,7 @@ a.wrow__view { text-decoration: none; }   /* the Visit link matches the View cas
   .wsec { padding-bottom: 14px; }   /* stacked: the last row's own 10px padding makes up the rest, matching the top */
 }
 @media (prefers-reduced-motion: reduce) {
-  .track__pane, .wrow__btn, .wrow__ico, .wrow__panel, .wrow__clip, .wrow__inner { transition: none; }
+  .wrow__btn, .wrow__ico, .wrow__panel, .wrow__clip, .wrow__inner { transition: none; }
 }
 
 /* ---------- Case study ---------- */
@@ -189,6 +189,7 @@ a.wrow__view { text-decoration: none; }   /* the Visit link matches the View cas
 .case__next-txt { display: flex; flex-direction: column; }
 .case__next-txt span:first-child { font-family: var(--mono); font-size: 12px; color: var(--muted); }
 .case__next-txt span:last-child { font-size: 18px; font-weight: 500; letter-spacing: -.02em; }
+.case__body { position: relative; }   /* while ← → slide, the incoming case paints over the outgoing one */
 .case .case__hdr { border-top: 0; padding-top: 0; }   /* the sticky bar's rule is right above it */
 /* phones: one-row bar (back pill and arrows); the case title just below says where you are */
 @media (max-width: 720px) { .case__crumb { display: none; } }

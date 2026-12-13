@@ -1,4 +1,6 @@
 import { forwardRef, useEffect, useImperativeHandle, useLayoutEffect, useRef, useState } from 'react';
+import { AnimatePresence, LazyMotion, m } from 'motion/react';   // the slim setup; its animation features load separately, just after the page
+const motionFeatures = () => import('../lib/motionFeatures.js').then((r) => r.default);
 import CaseStudy from './CaseStudy.jsx';
 import { sections, projects } from '../data/projects.jsx';
 import { linkBrands } from '../lib/brandLinks.jsx';
@@ -9,9 +11,24 @@ import { trackCaseView } from '../lib/analytics.js';
 // left and the full case in from the right; "← Selected work", Esc, a nav link or the browser back button slide back.
 // A case gets its own history entry (?case=slug), so a shared link opens straight into it.
 
-const SLIDE = 650;   // keep in step with .track__pane in global.css
+// The slide is animated with Motion (motion.dev): a spring that pushes the case in over the list, the list drifting
+// part of the way left as it fades (a parallax "push"), and the reverse on the way back.
+const SLIDE = 650;   // ms until the spring has visibly settled; the hidden pane collapses after this
 const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const wait = () => (reduceMotion() ? 0 : SLIDE);
+const SPRING = { type: 'spring', visualDuration: 0.55, bounce: 0.12 };
+// ← → between cases: the next case springs in from the side you're heading to while the current one drifts out the
+// other way and fades, the same push as opening a case. custom = the direction, +1 for next, -1 for previous.
+const CASE_STEP = {
+  enter: (d) => ({ x: d > 0 ? '104%' : '-104%', opacity: 0 }),
+  center: { x: 0, opacity: 1 },
+  // the outgoing case fades quickly, so the two never sit half-transparent on top of each other
+  exit: (d) => ({ x: d > 0 ? '-28%' : '28%', opacity: 0, transition: reduceMotion() ? { duration: 0 } : { default: SPRING, opacity: { duration: 0.18, ease: 'easeOut' } } }),
+};
+const PANE_MOTION = {
+  list: { hidden: { x: '-28%', opacity: 0 }, opacity: { duration: 0.4, ease: 'easeOut' } },
+  case: { hidden: { x: '104%', opacity: 0 }, opacity: { duration: 0.3, ease: 'easeOut' } },
+};
 
 // A section lists its own cases, or (with `cases`) repeats cases from other sections as a featured spot.
 const casesIn = (s) => (s.cases ? s.cases.map((slug) => projects.find((p) => p.slug === slug)).filter(Boolean) : projects.filter((p) => p.section === s.id));
@@ -70,6 +87,7 @@ const WorkSections = forwardRef(function WorkSections({ scrollTo, onSwap }, ref)
   const [cur, setCur] = useState(Math.max(start, 0));
   const [settled, setSettled] = useState(true);   // false while the panes slide; both stay visible until it ends
   const [snap, setSnap] = useState(false);        // folds rows away without animating (on the way back)
+  const [dir, setDir] = useState(1);              // which way the last ← → went, for the case-to-case slide
   const track = useRef(null), backBtn = useRef(null), timer = useRef(0);
   const pushed = useRef(false);    // whether the case on screen has its own history entry to go back through
   const pending = useRef(null);    // where to land once the browser's back step comes through
@@ -98,6 +116,7 @@ const WorkSections = forwardRef(function WorkSections({ scrollTo, onSwap }, ref)
     const i = (live.current.cur + d + ORDER.length) % ORDER.length;
     history.replaceState({ case: ORDER[i].slug }, '', caseUrl(ORDER[i].slug));
     trackCaseView(ORDER[i].slug);   // the ← → arrows switch cases too
+    setDir(d);
     setCur(i);
     requestAnimationFrame(() => scrollTo(track.current));
   };
@@ -168,17 +187,22 @@ const WorkSections = forwardRef(function WorkSections({ scrollTo, onSwap }, ref)
 
   const inCase = view === 'case';
   const k = ORDER[cur], prev = ORDER[(cur - 1 + ORDER.length) % ORDER.length], next = ORDER[(cur + 1) % ORDER.length];
-  const pane = (shown, offset) => {
+  const pane = (shown, which) => {
     const gone = !shown && settled;   // after the slide the hidden pane collapses, so the page height fits the one in view
+    const pm = PANE_MOTION[which];
     return {
       'aria-hidden': !shown,
-      style: { transform: shown ? 'none' : `translateX(${offset})`, opacity: shown ? 1 : 0, ...(gone && { height: 0, overflow: 'hidden', visibility: 'hidden' }) },
+      initial: false,   // no animation on first render (a case link opens straight into the case)
+      animate: shown ? { x: 0, opacity: 1 } : pm.hidden,
+      transition: reduceMotion() ? { duration: 0 } : { default: SPRING, opacity: pm.opacity },
+      style: gone ? { height: 0, overflow: 'hidden', visibility: 'hidden' } : undefined,
     };
   };
 
   return (
+    <LazyMotion features={motionFeatures} strict>
     <div id="work-track" ref={track} className="track">
-      <div className="track__pane" {...pane(!inCase, '-104%')}>
+      <m.div className="track__pane" {...pane(!inCase, 'list')}>
         {/* no data-sec here: Selected work joins the hero band, so it doesn't scale in on scroll */}
         <section id="work" className={'work' + (snap ? ' is-snap' : '')}>
           <div className="work__head">
@@ -203,9 +227,9 @@ const WorkSections = forwardRef(function WorkSections({ scrollTo, onSwap }, ref)
             </div>
           ))}
         </section>
-      </div>
+      </m.div>
 
-      <div className="track__pane" {...pane(inCase, '104%')}>
+      <m.div className="track__pane" {...pane(inCase, 'case')}>
         <article className="section case" aria-label={k.title}>
           <div className="case__bar">
             <button type="button" ref={backBtn} className="case__back" onClick={() => requestBack()}>
@@ -219,7 +243,16 @@ const WorkSections = forwardRef(function WorkSections({ scrollTo, onSwap }, ref)
           </div>
 
           {/* only mounted while it's showing, so a hidden case doesn't load its videos and live sites */}
-          {(inCase || !settled) && <div data-sec=""><CaseStudy key={k.slug} p={k} /></div>}
+          {/* ← → slide the next case in (popLayout lifts the outgoing one out of the flow while it leaves); the first
+              case shown doesn't slide here, since the whole pane is already sliding in */}
+          {(inCase || !settled) && (
+            <AnimatePresence initial={false} mode="popLayout" custom={dir}>
+              <m.div key={k.slug} className="case__body" custom={dir} variants={CASE_STEP} initial="enter" animate="center" exit="exit"
+                transition={reduceMotion() ? { duration: 0 } : { default: SPRING, opacity: { duration: 0.3, delay: 0.08, ease: 'easeOut' } }}>
+                <div data-sec=""><CaseStudy p={k} /></div>
+              </m.div>
+            </AnimatePresence>
+          )}
 
           <div className="case__foot">
             <button type="button" className="case__backlink" onClick={() => requestBack()}><span aria-hidden="true">←</span> Back to Selected work</button>
@@ -229,8 +262,9 @@ const WorkSections = forwardRef(function WorkSections({ scrollTo, onSwap }, ref)
             </button>
           </div>
         </article>
-      </div>
+      </m.div>
     </div>
+    </LazyMotion>
   );
 });
 
