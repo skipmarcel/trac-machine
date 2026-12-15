@@ -1,9 +1,10 @@
 // Vercel serverless function: GET /api/visits?key=<VISITS_KEY>
 // A private page listing where visitors came from: states/regions, cities, and the latest page views,
 // recorded by /api/hit. Needs VISITS_KEY in the project's environment variables; without the
-// right key it answers 404, so the page stays hidden.
+// right key it answers 404, so the page stays hidden. Opening it also marks the browser as Tyler's (OWNER_COOKIE),
+// so that browser's visits to the site stop being recorded.
 import { pipeline, storeReady, K } from './_store.js';
-import { browserOf, flagOf } from './_visitor.js';
+import { browserOf, flagOf, OWNER_COOKIE } from './_visitor.js';
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 // HGETALL comes back as [field, value, field, value, …]
@@ -61,10 +62,11 @@ export async function GET(request) {
 <h1>Visits by location</h1>
 <p>Page and case views on the live site. Locations are approximate (from the visitor's network).</p>
 <p>The location totals count only likely people (from Dec 8, 2026 on; earlier totals include some bots). Greyed rows below are likely bots or link scanners: <b>Bot</b> means the browser said it was automated, <b>Data center</b> means the visit came from a town known for server farms.</p>
+<p>Visits from this browser aren’t recorded, because you’ve opened this page in it. To leave out your phone or another browser, open this page there once.</p>
 <h2>States and regions</h2>${table(['Region', 'Page views'], regionRows)}
 <h2>Cities</h2>${table(['City', 'Region', 'Country', 'Page views'], cityRows)}
 <h2>Latest 100 page views</h2><p>${people} of ${visits.length} look like people.</p>
 <div class="recent">${table(['When (Pacific)', 'Page', 'Location', 'Visitor', 'Came from'], recentRows)}</div>
 </body></html>`;
-  return new Response(html, { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' } });
+  return new Response(html, { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'Set-Cookie': OWNER_COOKIE } });
 }

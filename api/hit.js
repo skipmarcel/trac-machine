@@ -3,7 +3,7 @@
 // visitor's approximate location to every request as headers, which this saves to Upstash Redis for /api/visits:
 // x-vercel-ip-country (e.g. US), x-vercel-ip-country-region (e.g. OR), x-vercel-ip-city (URL-encoded).
 import { pipeline, storeReady, K, RECENT_MAX } from './_store.js';
-import { flagOf } from './_visitor.js';
+import { flagOf, isOwner } from './_visitor.js';
 
 const PATH = /^\/(case\/[a-z0-9-]{1,60}|work-with-trac\/?)?$/;   // only this site's own pages
 const clean = (v, max = 80) => (typeof v === 'string' ? v.replace(/[|\n\r]/g, ' ').trim().slice(0, max) : '');
@@ -15,6 +15,8 @@ const header = (request, name) => {
 export async function POST(request) {
   // Only the live site counts (not preview deployments or local runs).
   if (process.env.VERCEL_ENV !== 'production' || !storeReady()) return new Response(null, { status: 204 });
+
+  if (isOwner(request)) return new Response(null, { status: 204 });   // Tyler's own browser: not counted
 
   let body;
   try { body = JSON.parse(await request.text()); } catch { return new Response(null, { status: 400 }); }

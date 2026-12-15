@@ -21,6 +21,12 @@ const DATA_CENTER_TOWNS = new Set([
   'Pryor|OK', // Google
 ]);
 
+// Tyler's own browsers. Opening /api/visits with the right key leaves this cookie in that browser, and /api/hit
+// skips any visit that carries it. Scripts on the page can't read it, and it's only sent to /api.
+// 400 days is the longest browsers allow; every look at the visits page starts it again.
+export const OWNER_COOKIE = 'tm_owner=1; Path=/api; Max-Age=34560000; HttpOnly; Secure; SameSite=Lax';
+export const isOwner = (request) => /(^|;\s*)tm_owner=1(;|$)/.test(request.headers.get('cookie') || '');
+
 export function browserOf(ua = '') {
   if (!ua) return '';
   const browser = /Edg(e|A|iOS)?\//.test(ua) ? 'Edge'
