@@ -1,109 +1,13 @@
-import { useEffect, useLayoutEffect, useRef } from 'react';
-import HeroDither from './HeroDither';
+import TracBars from './TracBars.jsx';
 
-const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-// "T.R.A.C" → "TYLER RUSSELL ADAMS' CONCEPT" above the title. Each word grows out of its orange initial,
-// left to right, one word after another; holds, then folds back and loops.
-const GROW = [['T', 'YLER '], ['R', 'USSELL '], ['A', "DAMS' "], ['C', 'ONCEPT']];
-const GROW_MS = { start: 1200, word: 1100, stagger: 450, hold: 3800, back: 1300, backStagger: 380, rest: 2200 };
-
-function TracGrow() {
-  const ref = useRef(null);
-  useEffect(() => {
-    const root = ref.current; if (!root) return;
-    // Each word's tail is a clipping box. Closed, it's exactly as wide as its dot (0 for the last word), and the
-    // dot sits on top of it; open, it's as wide as the text. Its width only ever moves between those two values,
-    // so the letters after it glide into place and never overshoot.
-    const rests = [...root.querySelectorAll('.trac-grow__rest')];
-    const txts = rests.map((r) => r.querySelector('.trac-grow__txt')), dots = rests.map((r) => r.querySelector('.trac-grow__dot'));
-    // monospace font: every character (and the dot) is exactly 1ch wide, so widths stay right at any font size
-    const full = GROW.map(([, rest]) => rest.length + 'ch'), shut = dots.map((d) => (d ? '1ch' : '0ch'));
-    if (reduceMotion()) { rests.forEach((r, i) => { r.style.width = full[i]; }); txts.forEach((t) => { t.style.opacity = 1; }); dots.forEach((d) => d && (d.style.opacity = 0)); return; }
-    const E = 'cubic-bezier(.65,0,.35,1)', EB = 'cubic-bezier(.4,0,.2,1)';   // grow / fold-back easing
-    let dead = false, timer, anims = [];
-    const run = (open) => {
-      if (dead) return;
-      anims.forEach((a) => a.cancel());   // safe: every animation uses fill 'both', so words waiting their turn hold their start state
-      const n = rests.length, t = open ? GROW_MS.word : GROW_MS.back, gap = open ? GROW_MS.stagger : GROW_MS.backStagger;
-      anims = rests.flatMap((r, i) => {
-        const delay = (open ? i : n - 1 - i) * gap;   // grows left→right, folds right→left
-        const w = [{ width: shut[i] }, { width: full[i] }];
-        const out = [];
-        if (open) {
-          out.push(r.animate(w, { duration: t, delay, easing: E, fill: 'both' }));
-          out.push(txts[i].animate([{ opacity: 0 }, { opacity: 1 }], { duration: t * .3, delay, easing: E, fill: 'both' }));
-          if (dots[i]) out.push(dots[i].animate([{ opacity: 1 }, { opacity: 0 }], { duration: t * .25, delay, easing: E, fill: 'both' }));
-        } else {
-          // fold: the tail slides shut, its letters fade over the last stretch, and the dot fades back in on top
-          out.push(r.animate(w.slice().reverse(), { duration: t, delay, easing: EB, fill: 'both' }));
-          out.push(txts[i].animate([{ opacity: 1 }, { opacity: 0 }], { duration: t * .45, delay: delay + t * .55, easing: EB, fill: 'both' }));
-          if (dots[i]) out.push(dots[i].animate([{ opacity: 0 }, { opacity: 1 }], { duration: t * .35, delay: delay + t * .65, easing: EB, fill: 'both' }));
-        }
-        return out;
-      });
-      const total = t + (n - 1) * gap;
-      timer = setTimeout(() => run(!open), total + (open ? GROW_MS.hold : GROW_MS.rest));
-    };
-    timer = setTimeout(() => run(true), GROW_MS.start);
-    return () => { dead = true; clearTimeout(timer); anims.forEach((a) => a.cancel()); };
-  }, []);
-  return (
-    <span ref={ref} className="trac-grow" aria-label="Tyler Russell Adams' Concept">
-      {GROW.map(([init, rest], i) => (
-        <span key={init} aria-hidden="true"><span className="accent">{init}</span>
-          <span className="trac-grow__rest">
-            {i < GROW.length - 1 && <span className="trac-grow__dot accent">.</span>}
-            <span className="trac-grow__txt">{rest}</span>
-          </span></span>
-      ))}
-    </span>
-  );
-}
-
-const Letters = ({ text, cRef }) => [...text].map((ch, i) =>
-  ch === 'C'
-    ? <span key={i} data-l="" data-c="" ref={cRef}>{ch}</span>
-    : <span key={i} data-l="">{ch}</span>
-);
-
+// The TRAC bars (logo on one side, full name on the other; hidden from screen readers), then the tagline and what I do.
 export default function Hero({ isMobile }) {
-  const h1Ref = useRef(null);
-  const c1Ref = useRef(null), c2Ref = useRef(null);
-
-  // Slow blur-in of the whole title.
-  const play = () => {
-    if (reduceMotion() || !h1Ref.current) return;
-    h1Ref.current.querySelectorAll('[data-l]').forEach((l) => l.animate(
-      [{ opacity: 0, filter: 'blur(28px)' }, { opacity: 0.6, filter: 'blur(10px)', offset: 0.1 }, { opacity: 1, filter: 'blur(0)' }],
-      { duration: 4800, easing: 'cubic-bezier(.33,0,.2,1)', fill: 'both' }
-    ));
-  };
-  useLayoutEffect(play, []);
-
-  // Gooey rounding filter on the title (blur + alpha threshold softens the corners).
-  const rnd = 2 * (isMobile ? 0.55 : 1), k = 3 + 18 / rnd;
-  const matrix = `1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 ${k.toFixed(2)} ${(-k * 0.48 + 0.02).toFixed(2)}`;
-
   return (
     <section id="top" className="hero">
-      <HeroDither />
-      <div className="hero__stage">
-        <div className="hero__trac"><TracGrow /></div>
-        <svg aria-hidden="true" width="0" height="0" style={{ position: 'absolute' }}>
-          <filter id="tm-round" colorInterpolationFilters="sRGB" x="-5%" y="-5%" width="110%" height="110%">
-            <feGaussianBlur in="SourceGraphic" stdDeviation={rnd} />
-            <feColorMatrix values={matrix} />
-          </filter>
-        </svg>
-        {/* the intro line sits beside the title on its baseline (the bottom of the letters), and drops below it when there's no room */}
-        <div className="hero__row">
-          <h1 ref={h1Ref} className="hero__title" onClick={play} aria-label="Trac Machine">
-            <div className="hero__line" data-parallax="-0.05" data-pxgroup="hero"><Letters text="TRAC" cRef={c1Ref} /></div>
-            <div className="hero__line hero__line--2" data-parallax="-0.05" data-pxgroup="hero"><Letters text="MACHINE" cRef={c2Ref} /></div>
-          </h1>
-          <p className="intro__lede" data-reveal="up" data-delay="700">Design &amp; software engineering by Tyler&nbsp;Russell&nbsp;Adams</p>
-        </div>
+      <TracBars isMobile={isMobile} />
+      <div className="hero__intro" data-reveal="up" data-delay="200">
+        <h1 className="hero__title">design - build - repeat</h1>
+        <p className="hero__lede">Frontend designer and developer. Websites and web apps, from logo to working&nbsp;code.</p>
       </div>
     </section>
   );

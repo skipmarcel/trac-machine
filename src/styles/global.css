@@ -64,33 +64,30 @@ img, video { display: block; max-width: 100%; }
 .mobile-nav a span { font-size: 18px; }
 
 /* ---------- Hero ---------- */
-/* solid grey band (the same grey as Selected work) with the TRAC MACHINE title and the intro line */
-.hero { position: relative; z-index: 1; padding: clamp(48px, 9vh, 112px) var(--gutter) 0; background: var(--ink); color: var(--hero-text); }   /* near-black band; its bottom edge meets Selected work's grey
-/* the T.R.A.C line above the title and the intro line beside it share one small size */
-.hero { --hero-small: clamp(15px, 1.4vw, 20px); --hero-text: color-mix(in srgb, var(--bg) 40%, #fff); }   /* near-pure white, from the page colour */
-.hero__trac { font-family: var(--mono); font-size: var(--hero-small); margin-bottom: var(--gap2); white-space: pre; }
-.hero .accent { color: inherit; }   /* the T.R.A.C initials are white too, like the rest of the band */
-/* desktop: sized from the title's font size so the full "Tyler Russell Adams' Concept" ends where "TRAC" ends (.1472 = measured ratio) */
-/* version 2 (grow): word tails start collapsed; Hero.jsx TracGrow animates their width */
-.trac-grow__rest { position: relative; display: inline-block; overflow: hidden; vertical-align: bottom; white-space: pre; width: 1ch; }   /* closed = one dot wide */
-.trac-grow > span:last-child .trac-grow__rest { width: 0; }   /* CONCEPT has no dot */
-.trac-grow__txt { display: inline-block; opacity: 0; }
-.trac-grow__dot { position: absolute; left: 0; top: 0; }   /* sits on top of the closed tail */
-.hero__title {
-  margin: 0; cursor: pointer; filter: url(#tm-round);
-  font-weight: 550; font-stretch: 88%; line-height: .8; letter-spacing: -.055em;
-  font-size: clamp(44px, 6.4vw, 104px);
-  display: flex; flex-wrap: nowrap; gap: 0 .24em;   /* TRAC and MACHINE side by side on one line */
-}
-@media (max-width: 720px) { .hero__title { font-size: min(11vw, 46px); } }   /* 46px meets the desktop size at 721px, so there is no jump */
-.hero__line { overflow: hidden; display: flex; padding-bottom: .04em; }
-.hero__line--2 { padding-bottom: .04em; }
-.hero__line span { display: inline-block; }
+/* the page's light grey, with the TRAC bars (TracBars.jsx) and the intro line. Selected work's darker grey starts right below. */
+.hero { position: relative; z-index: 1; padding: clamp(28px, 5vh, 64px) var(--gutter) clamp(32px, 5vh, 64px); }
+.hero__intro { margin-top: clamp(16px, 3vh, 32px); text-align: center; }
+.hero__title { margin: 0; font-size: clamp(26px, 2.8vw, 40px); font-weight: 550; line-height: 1.1; letter-spacing: -.03em; text-wrap: balance; }
+.hero__lede { margin: 10px 0 0; font-size: clamp(16px, 1.4vw, 20px); line-height: 1.4; color: var(--body); text-wrap: balance; }
 
-.hero { background: linear-gradient(var(--ink) calc(100% - 4px), var(--surf) 0); }   /* bottom 4px already grey: on high-density phones the canvas's last pixel row blends and let a thin black line show above Selected work */
-.hero__stage { position: relative; z-index: 1; padding-bottom: calc(clamp(24px, 3vw, 40px) + 260px); }   /* sits above the HeroDither dot canvas; extra room for its dots to grow into grey */
-.hero__row { display: flex; flex-wrap: wrap; align-items: last baseline; gap: 10px clamp(20px, 3vw, 44px); }
-.intro__lede { margin: 0; font-size: var(--hero-small); line-height: 1.4; font-weight: 450; text-wrap: pretty; }   /* one line where it fits; on narrow phones it wraps, keeping the name together */
+/* the bars. --w (one bar's width) is set in whole pixels by TracBars.jsx before the first paint */
+.bars { --w: 0px; --d: calc(var(--w) * .28); --row: calc(var(--w) * var(--n)); --tall: calc(var(--row) * var(--ratio));   /* --d: a bar's thin edge */
+  perspective: calc(var(--row) * 1.5); perspective-origin: calc(var(--row) / 2) calc(var(--tall) / 2);
+  position: relative; color: var(--ink); cursor: pointer; }
+.bars__art { position: absolute; }
+/* the dark room behind them: as wide as the closed bars and a touch shorter, so it only shows through the gaps */
+.bars::before { content: ""; position: absolute; left: 1px; top: calc(var(--w) * .07 + 1px); width: calc(var(--row) - 2px); height: calc(var(--tall) - var(--w) * .14 - 2px); background: var(--ink); }
+/* one shared 3D space, so each bar hides its neighbour's edge. Set back half a bar's depth, so closed faces sit at exactly full size (sharp) */
+.bars__row { display: flex; width: var(--row); height: var(--tall); transform: translateZ(calc(var(--d) / -2)); transform-style: preserve-3d; }
+.bar, .bar__turn { flex: none; width: var(--w); height: 100%; transform-style: preserve-3d; }
+.bar__face { position: absolute; inset: 0; background: var(--bg); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.bar__face--logo, .bar__face--name { inset: 0 -1px; }   /* 1px wider than the bar each side, to cover the seams (a whole pixel keeps the lettering sharp) */
+.bar__face svg { display: block; width: 100%; height: 100%; }
+.bar__face--logo { transform: translateZ(calc(var(--d) / 2)); }
+.bar__face--name { transform: rotateY(180deg) translateZ(calc(var(--d) / 2)); }
+.bar__edge { left: 50%; right: auto; width: calc(var(--d) - 2px); margin-left: calc(var(--d) / -2 + 1px); background: color-mix(in srgb, var(--ink) 16%, var(--bg)); }
+.bar__edge--right { transform: rotateY(90deg) translateZ(calc(var(--w) / 2 - 1px)); }
+.bar__edge--left { transform: rotateY(-90deg) translateZ(calc(var(--w) / 2 - 1px)); }
 
 /* ---------- Buttons ---------- */
 .btn-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
@@ -106,11 +103,9 @@ img, video { display: block; max-width: 100%; }
 .track { display: grid; overflow-x: clip; margin-bottom: var(--sec-pad); }
 .track__pane { grid-area: 1 / 1; min-width: 0; }   /* the slide itself is animated by Motion in WorkSections.jsx */
 /* full-width gray band */
-.work { background: var(--surf); padding: 0 var(--gutter); display: flex; flex-direction: column; }   /* no bottom padding: the last section keeps the same space under its last row as the others have before the next rule */
+.work { background: var(--surf); padding: clamp(28px, 4vh, 44px) var(--gutter) 0; display: flex; flex-direction: column; }   /* no bottom padding: the last section keeps the same space under its last row as the others have before the next rule */
 .work__head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 32px; }   /* no rule of its own: the first section's top rule sits right below */
 @media (max-width: 720px) {   /* mobile: less room above and below the Selected work heading */
-  .hero { padding-top: clamp(24px, 4vh, 40px); }   /* less room above the T.R.A.C line */
-  .hero__stage { padding-bottom: calc(clamp(24px, 3vw, 40px) + 120px); }
   .work__head { margin-bottom: 20px; }
 }
 .h2 { margin: 0; font-size: clamp(28px, 3vw, 44px); font-weight: 500; letter-spacing: -.03em; }

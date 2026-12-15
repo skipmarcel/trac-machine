@@ -28,7 +28,9 @@ src/
   components/
     Header.jsx             desktop grid nav + hamburger menu (≤720px)
     WorkWithTrac.jsx       payments page (/work-with-trac/)
-    Hero.jsx               grey hero band: TRAC/MACHINE blur-in title + intro line
+    Hero.jsx               the TRAC bars + intro line
+    TracBars.jsx           the bars: logo on one side, full name on the other (GSAP); timings at the top
+    tracLogos.js           the two logos as outlines
     WorkSections.jsx       "Selected work": sections of open/close rows, the slide to a case, sticky bar, history (?case=slug)
     CaseStudy.jsx          one case: hero media + design-notes bar, copy, detail images (+ optional label / second tall box)
     About.jsx              portrait + bio
@@ -49,7 +51,7 @@ src/
 - **Design notes (bar under each hero image):** `spots({ 1: 'Label' })` on a project sets the numbered notes; `.case__notes` / `.note` in `global.css` style the bar. The x/y positions are left over from the old on-image hotspots and are no longer used. Cases 04 and 07 still use the default placeholder labels.
 - **Colours, spacing, radius:** CSS variables at the top of `global.css`. A gray "Mist" theme is noted there.
 - **Email / socials:** `src/config.js`.
-- **Hero:** the grey band is `.hero` in `global.css`; the title size is `.hero__title` (`clamp(56px, 9vw, 150px)`, 15vw on phones) and its blur-in timing is `play()` in `Hero.jsx`.
+- **Hero:** the bars' timings, count and cursor reach are the constants at the top of `TracBars.jsx`; their look is `.bars` / `.bar` in `global.css`.
 - **Extra case image (e.g. Toro Bravo pattern):** `pattern: { src, alt, aspect, caption }` in `projects.jsx`. Shows under the headline on desktop and under the d2 image on mobile (`.case__pattern` in `global.css`).
 - **Graphic under the Approach text (e.g. Seaworthy fish logo):** `art: { src, alt }` in `projects.jsx`; size via `.case__art` in `global.css`.
 - **Motion:** switch effects with the `MOTION` values in `src/config.js` (options listed inline).
