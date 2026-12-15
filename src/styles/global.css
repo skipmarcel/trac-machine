@@ -64,8 +64,8 @@ img, video { display: block; max-width: 100%; }
 .mobile-nav a span { font-size: 18px; }
 
 /* ---------- Hero ---------- */
-/* the page's light grey, with the TRAC bars (TracBars.jsx) and the intro line. Selected work's darker grey starts right below. */
-.hero { position: relative; z-index: 1; padding: clamp(28px, 5vh, 64px) var(--gutter) clamp(32px, 5vh, 64px); }
+/* the same grey as Selected work, so the two run together, with the TRAC bars (TracBars.jsx) and the intro. The closed bars match it. */
+.hero { background: var(--surf); position: relative; z-index: 1; padding: clamp(28px, 5vh, 64px) var(--gutter) clamp(16px, 2.5vh, 32px); }
 .hero__intro { margin-top: clamp(16px, 3vh, 32px); text-align: center; }
 .hero__title { margin: 0; font-size: clamp(26px, 2.8vw, 40px); font-weight: 550; line-height: 1.1; letter-spacing: -.03em; text-wrap: balance; }
 .hero__lede { margin: 10px 0 0; font-size: clamp(16px, 1.4vw, 20px); line-height: 1.4; color: var(--body); text-wrap: balance; }
@@ -80,12 +80,12 @@ img, video { display: block; max-width: 100%; }
 /* one shared 3D space, so each bar hides its neighbour's edge. Set back half a bar's depth, so closed faces sit at exactly full size (sharp) */
 .bars__row { display: flex; width: var(--row); height: var(--tall); transform: translateZ(calc(var(--d) / -2)); transform-style: preserve-3d; }
 .bar, .bar__turn { flex: none; width: var(--w); height: 100%; transform-style: preserve-3d; }
-.bar__face { position: absolute; inset: 0; background: var(--bg); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.bar__face { position: absolute; inset: 0; background: var(--surf); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 .bar__face--logo, .bar__face--name { inset: 0 -1px; }   /* 1px wider than the bar each side, to cover the seams (a whole pixel keeps the lettering sharp) */
 .bar__face svg { display: block; width: 100%; height: 100%; }
 .bar__face--logo { transform: translateZ(calc(var(--d) / 2)); }
 .bar__face--name { transform: rotateY(180deg) translateZ(calc(var(--d) / 2)); }
-.bar__edge { left: 50%; right: auto; width: calc(var(--d) - 2px); margin-left: calc(var(--d) / -2 + 1px); background: color-mix(in srgb, var(--ink) 16%, var(--bg)); }
+.bar__edge { left: 50%; right: auto; width: calc(var(--d) - 2px); margin-left: calc(var(--d) / -2 + 1px); background: color-mix(in srgb, var(--ink) 16%, var(--surf)); }
 .bar__edge--right { transform: rotateY(90deg) translateZ(calc(var(--w) / 2 - 1px)); }
 .bar__edge--left { transform: rotateY(-90deg) translateZ(calc(var(--w) / 2 - 1px)); }
 
