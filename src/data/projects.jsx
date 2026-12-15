@@ -47,7 +47,7 @@ const spots = (labels = {}, pos = {}) =>
 // Selected work sections, in page order. A section with no cases is hidden.
 // cases: lists slugs to repeat here from their own section (a featured spot); they open the same case and aren't in ← → twice.
 export const sections = [
-  { id: 'featured', name: 'Featured', blurb: 'Motion graphics and a design template system for CLEAResult.', cases: ['clearesult'] },
+  { id: 'featured', name: 'Featured', blurb: 'Motion graphics for CLEAResult, and a payments app for marinas.', cases: ['clearesult', 'sliptender'] },
   { id: 'web', name: 'Web', blurb: 'Sites designed and built end to end.' },
   { id: 'apps', name: 'Product and Code', blurb: 'Apps I designed and built, with the tech behind each.' },
   { id: 'print', name: 'Print', blurb: 'Books, labels and printed goods.' },
@@ -128,7 +128,7 @@ export const projects = [
     spots: spots({ 1: 'Self-updating podcast feeds', 2: 'Edited by Paul in Sanity', 3: 'Designed for desktop + phone' }),
   },
   {
-    n: 'ST', title: 'SlipTender', disc: 'Product design', year: '2026',
+    n: 'ST', title: 'SlipTender', disc: 'Full-stack web app', year: '2026',
     url: 'https://www.sliptender.com/',   // live site: "Visit …" link in the case title line and the open row
     slug: 'sliptender', section: 'apps',
     tech: ['Next.js', 'Prisma', 'Stripe Connect'],   // tags under the row title in Selected work
