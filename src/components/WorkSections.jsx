@@ -48,13 +48,16 @@ function Row({ p, id, open, onToggle, onView }) {
   return (
     <div className={'wrow' + (open ? ' is-open' : '')}>
       <button type="button" id={'row-' + id} className="wrow__btn" aria-expanded={open} aria-controls={'panel-' + id} onClick={onToggle}>
-        <span className="wrow__thumb">{thumb && <img src={thumb} alt="" loading="lazy" style={focus} />}</span>
-        <span className="wrow__txt">
-          <span className="wrow__title">{p.title}</span>
-          <span className="wrow__disc">{p.disc}</span>
-          {p.tech && <span className="wrow__tech">{p.tech.map((t) => <span key={t}>{t}</span>)}</span>}
+        {/* on hover the card lifts out of the page; the button itself stays put, so the pointer never slips off it */}
+        <span className="wrow__card">
+          <span className="wrow__thumb">{thumb && <img src={thumb} alt="" loading="lazy" style={focus} />}</span>
+          <span className="wrow__txt">
+            <span className="wrow__title">{p.title}</span>
+            <span className="wrow__disc">{p.disc}</span>
+            {p.tech && <span className="wrow__tech">{p.tech.map((t) => <span key={t}>{t}</span>)}</span>}
+          </span>
+          <span className="wrow__ico" aria-hidden="true">↓</span>
         </span>
-        <span className="wrow__ico" aria-hidden="true">↓</span>
       </button>
       <div id={'panel-' + id} role="region" aria-labelledby={'row-' + id} className="wrow__panel">
         <div className="wrow__clip">

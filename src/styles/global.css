@@ -120,8 +120,16 @@ img, video { display: block; max-width: 100%; }
 /* case row: thumbnail · title + discipline · round arrow; opens a panel underneath */
 .wrow { border-bottom: 1px solid var(--soft); }
 .wrow:last-child { border-bottom: 0; }   /* no rule under a section's last row: the next section's rule follows */
-.wrow__btn { width: 100%; display: grid; grid-template-columns: 150px minmax(0, 1fr) 36px; gap: 16px; align-items: center; padding: 10px 0; border: 0; background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer; transition: padding .4s var(--ease); }
-.wrow__btn:hover { padding-left: 12px; }
+.wrow__btn { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+/* the card reaches 12px past the row on both sides, so its content lines up with the page while it's flat */
+.wrow__card { --edge: color-mix(in srgb, var(--ink) 16%, var(--surf));   /* the same grey as the hero bars' edges */
+  display: grid; grid-template-columns: 150px minmax(0, 1fr) 36px; gap: 16px; align-items: center; margin: 0 -12px; padding: 10px 12px; border-radius: var(--rad); transition: transform .3s var(--ease), box-shadow .3s var(--ease), background .2s; }
+/* hover: the card slides up and to the right, and eight stacked 1px shadows fill in its left and bottom sides, rounded corners included */
+@media (hover: hover) {
+  .wrow__btn:hover { z-index: 1; }
+  .wrow__btn:hover .wrow__card { background: var(--bg); transform: translate(8px, -8px);
+    box-shadow: -1px 1px var(--edge), -2px 2px var(--edge), -3px 3px var(--edge), -4px 4px var(--edge), -5px 5px var(--edge), -6px 6px var(--edge), -7px 7px var(--edge), -8px 8px var(--edge); }
+}
 .wrow__thumb { position: relative; width: 100%; aspect-ratio: 3 / 2; border-radius: 6px; overflow: hidden; background: var(--ink); }
 .wrow__thumb img, .wrow__media img, .wrow__media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .wrow__txt { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
@@ -149,13 +157,13 @@ a.wrow__view { text-decoration: none; }   /* the Visit link matches the View cas
 /* on the way back from a case every row folds shut at once, without animating */
 .work.is-snap .wrow__panel, .work.is-snap .wrow__clip, .work.is-snap .wrow__inner, .work.is-snap .wrow__ico { transition: none; }
 @media (max-width: 720px) {
-  .wrow__btn { grid-template-columns: 96px minmax(0, 1fr) 36px; gap: 12px; }
+  .wrow__card { grid-template-columns: 96px minmax(0, 1fr) 36px; gap: 12px; }
   .wrow__tech { gap: 4px; }
   .wrow__tech span { font-size: 11px; padding: 4px 6px; }
   .wsec { padding-bottom: 14px; }   /* stacked: the last row's own 10px padding makes up the rest, matching the top */
 }
 @media (prefers-reduced-motion: reduce) {
-  .wrow__btn, .wrow__ico, .wrow__panel, .wrow__clip, .wrow__inner { transition: none; }
+  .wrow__card, .wrow__ico, .wrow__panel, .wrow__clip, .wrow__inner { transition: none; }
 }
 
 /* ---------- Case study ---------- */
