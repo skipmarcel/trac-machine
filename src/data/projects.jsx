@@ -60,9 +60,10 @@ export const sections = [
 // Cases in the order they appear: by section, then as listed here.
 export const projects = [
   {
-    n: '01', title: 'Forrester Karr Woodworking', disc: 'Web design', year: '2026',
+    n: '01', title: 'Forrester Karr Woodworking', disc: 'Web design and build', year: '2026',
     url: 'https://www.forresterkarr.com/',   // live site: "Visit …" link in the case title line and the open row
     slug: 'forrester-karr', section: 'web',
+    tech: ['React', 'Vite', 'Sanity', 'Lottie', 'After Effects'],   // tags under the row title in Selected work
     summary: 'A showcase site for Forrester Karr, a woodworker focused on fine cabinetry. An animated FK mark opens the site, eight commissions sit in a numbered gallery, and all text and photos are managed in Sanity so Forrester can update his work himself.',   // open row in Selected work
     thumb: '/assets/fk/fk-logo-thumb.jpg',   // row thumbnail: the FK Woodworking logo on black
     rowSrc: '/assets/fk/fk-hero-beams.jpg',   // the open row keeps the beams photo
@@ -71,9 +72,10 @@ export const projects = [
     custom: FKCaseStudy,
   },
   {
-    n: '02', title: 'Mountain View Heritage', disc: 'Web design', year: '2026',
+    n: '02', title: 'Mountain View Heritage', disc: 'Web design and build', year: '2026',
     url: 'https://www.mountainviewheritage.com/',   // live site: "Visit …" link in the case title line and the open row
     slug: 'mountain-view-heritage', section: 'web',
+    tech: ['React', 'Vite', 'Stripe'],   // tags under the row title in Selected work
     summary: 'Mountain View Heritage is a small, family-run farm in Oregon City, OR focused on nose-to-tail practices and whole-hog butchery. We’re working together to create a logo, online presence, and a look that suits the feel of their business.',   // open row in Selected work
     headline: 'Whole hog, whole brand.',
     context: (
@@ -96,18 +98,20 @@ export const projects = [
     spots: spots({ 1: 'Hand-drawn logo', 2: 'Crossfading hero video', 3: 'Complete brand identity' }),
   },
   {
-    n: '03', title: 'Psychic Tiger', disc: 'Web design', year: '2026',
+    n: '03', title: 'Psychic Tiger', disc: 'Web design and build', year: '2026',
     url: 'https://www.psychictiger.com/',   // live site: "Visit …" link in the case title line and the open row
     slug: 'psychic-tiger', section: 'web',
+    tech: ['React', 'Vite', 'Sanity', 'SVG animation'],   // tags under the row title in Selected work
     summary: 'A website for Psychic Tiger, Jordan Burns’s personal training practice in Portland. A line-drawn logo of twin tiger heads and the wordmark draws itself from the centre outward over a crossfading photo hero.',   // open row in Selected work
     hero: { src: '/assets/pt/jordan-117.jpg' },
     spots: [],
     custom: PTCaseStudy,
   },
   {
-    n: '04', title: 'Paul Trammell', disc: 'Web design', year: '2026',
+    n: '04', title: 'Paul Trammell', disc: 'Web design and build', year: '2026',
     url: 'https://www.paultrammell.com/',   // live site: "Visit …" link in the case title line and the open row
     slug: 'paul-trammell', section: 'web',
+    tech: ['React', 'TypeScript', 'Vite', 'Sanity'],   // tags under the row title in Selected work
     summary: 'A new site for Paul Trammell, an author, sailor and podcaster who lives aboard his boat Windflower. Two interview podcasts, a shelf of books and his voyage log now live in one place, and Paul edits it all himself in Sanity.',   // open row in Selected work
     headline: 'Stories from the open water.',
     context: (
