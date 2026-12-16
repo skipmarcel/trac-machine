@@ -271,7 +271,7 @@ export const projects = [
   {
     n: '09', title: 'Elixer Race Team', disc: 'Print', year: '2024',
     slug: 'elixer', section: 'print',
-    thumb: C + 'elixer-thumb.jpg',   // row thumbnail: the C 9.2 Elixer logo over the boat, centred
+    thumb: C + 'elixer-c-thumb.svg',   // row thumbnail: the white C 9.2 mark on near-black
     rowSrc: C + 'tm-case07-hero.jpg',   // the open row keeps the hero photo
     rowAspect: '3207 / 2505',   // the whole photo in the open row
     summary: 'The logo and supporting artwork were printed on t-shirts, beer koozies and hats.',   // open row in Selected work
@@ -356,6 +356,8 @@ export const projects = [
   {
     n: '10', title: 'West Coast Fitness Challenge', disc: 'Multimedia', year: '2024',
     slug: 'west-coast-fitness', section: 'campaign',
+    thumb: C + 'west-coast-fitness-thumb.svg',   // row thumbnail: the blue swirl on dark gray-blue
+    rowSrc: C + 'tm-case08-hero.webp',   // the open row keeps the key art
     summary: 'Approach: I designed one visual system across every format, including the logo, posters, video titles and social templates, so the event looked the same everywhere it appeared.',   // open row in Selected work
     headline: 'Built to move people.',
     context: (
