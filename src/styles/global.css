@@ -85,7 +85,7 @@ img, video { display: block; max-width: 100%; }
 .bar, .bar__turn { flex: none; width: var(--w); height: 100%; transform-style: preserve-3d; }
 /* --near: how close the cursor is, 0 to 1, set by TracBars.jsx. It mixes the bar's aqua into all of it, edges included.
    The shades go light, mid, deep, mid along the row, like a ripple. */
-.bar__turn { --near: 0; --face: color-mix(in srgb, var(--tint) calc(var(--near) * 100%), var(--surf)); }
+.bar__turn { --near: 0; --face: color-mix(in srgb, var(--tint) calc(var(--near) * 100%), var(--surf)); --side: color-mix(in srgb, var(--ink) 16%, var(--face)); }
 .bar { --tint: var(--aqua); }
 .bar:nth-child(4n + 1) { --tint: var(--aqua-light); }
 .bar:nth-child(4n + 3) { --tint: var(--aqua-deep); }
@@ -94,9 +94,13 @@ img, video { display: block; max-width: 100%; }
 .bar__face svg { display: block; width: 100%; height: 100%; }
 .bar__face--logo { transform: translateZ(calc(var(--d) / 2)); }
 .bar__face--name { transform: rotateY(180deg) translateZ(calc(var(--d) / 2)); }
-.bar__edge { left: 50%; right: auto; width: calc(var(--d) - 2px); margin-left: calc(var(--d) / -2 + 1px); background: color-mix(in srgb, var(--ink) 16%, var(--face)); }
+.bar__edge { left: 50%; right: auto; width: calc(var(--d) - 2px); margin-left: calc(var(--d) / -2 + 1px); background: var(--side); }   /* 1px short of each face: touching one shows as a faint line when the bars are closed */
 .bar__edge--right { transform: rotateY(90deg) translateZ(calc(var(--w) / 2 - 1px)); }
 .bar__edge--left { transform: rotateY(-90deg) translateZ(calc(var(--w) / 2 - 1px)); }
+/* a solid core: two panels crossing from corner to corner inside the bar, so the dark room can't show through as a hairline
+   where a face meets an edge. 1.0385 and 15.64deg are the diagonal of a bar whose depth is .28 of its width (--d); 2px short at each end. */
+.bar__turn::before, .bar__turn::after { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: calc(var(--w) * 1.0385 - 4px); margin-left: calc(var(--w) * -.51925 + 2px); background: var(--side); transform: rotateY(15.64deg); }
+.bar__turn::after { transform: rotateY(-15.64deg); }
 
 /* ---------- Buttons ---------- */
 .btn-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
