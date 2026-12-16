@@ -138,7 +138,7 @@ export const projects = [
     rowAspect: '1440 / 900',   // the whole desktop screen in the open row
     headline: 'Take the peak off a hot day.',
     context: (
-      <><L href="https://evenload.vercel.app/">Evenload</L> is a self-initiated project about a real problem: on a hot evening, a city can need more electricity than its grid can safely supply. It suggests which devices to turn down and when, from irrigation pumps to air conditioners. The operator can change the plan, see the result on the chart, and approve it. The utility, its devices and its demand are simulated. The weather can be real: today’s forecast for Austin, Texas, or a past day since 2021.</>
+      <><L href="https://evenload.vercel.app/">Evenload</L> is a self-initiated project about a real problem: on a hot evening, a city can need more electricity than its grid can safely supply. It suggests which devices to turn down and when, from irrigation pumps to air conditioners. The operator can change the plan, see the result on the chart, and approve it. The utility, its devices and its demand are simulated. The weather can be real: today’s forecast for Austin, Texas, or a past day since 2021, with the temperature charted under the demand.</>
     ),
     approach: (
       <>Approach: turning devices off is the easy part. When they all switch back on at once, they catch up together, and the demo day’s 552 MW peak becomes 595 MW. Bringing them back over an hour keeps it to 490 MW, under the 500 MW limit. The server works out every plan again before approving it, and refuses any that go over. Built with a tested Java and Spring Boot API and a React and TypeScript screen, with Claude Code as an AI pair programmer, and packed into one Docker container on Vercel. The <L href="https://github.com/skipmarcel/evenload">code is on GitHub</L>.</>
@@ -147,7 +147,7 @@ export const projects = [
       src: '/assets/ev/ev-thumb.jpg',
       site: { src: 'https://evenload.vercel.app/', title: 'Evenload planning screen' },
     },
-    feature: { src: '/assets/ev/ev-austin.jpg', alt: 'Evenload planning for August 17, 2023 in Austin, when it reached 107°F', aspect: '1440 / 900' },
+    feature: { src: '/assets/ev/ev-austin.jpg', alt: 'Evenload planning for August 17, 2023 in Austin, when it reached 107°F, with the temperature under the demand chart', aspect: '1440 / 1030' },
     d2: { src: '/assets/ev/ev-rebound.jpg', caption: 'Everything back on at once: a new, higher peak' },
     phones: [
       { src: '/assets/ev/ev-phone-1.jpg', alt: 'Evenload’s demand chart on an iPhone' },
