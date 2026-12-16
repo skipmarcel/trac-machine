@@ -189,7 +189,7 @@ export const projects = [
     spots: spots({ 1: 'Anchor logo and brand', 2: 'Tenant pay page, no password', 3: 'Payments through Stripe Connect' }),
   },
   {
-    n: 'PL', title: 'PurpleLine', disc: 'Product design', year: '2026',
+    n: 'PL', title: 'PurpleLine', disc: 'Product design and build', year: '2026',
     url: 'https://www.purplelineco.com/',   // live site: "Visit …" link in the case title line and the open row
     slug: 'purpleline', section: 'apps',
     tech: ['React', 'Next.js', 'Vercel'],   // tags under the row title in Selected work
