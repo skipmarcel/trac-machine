@@ -84,13 +84,13 @@ export const projects = [
       <><L href="https://www.mountainviewheritage.com/">Mountain View Heritage</L> is a small, family-run farm in Oregon City, OR focused on nose-to-tail practices and whole-hog butchery. They focus primarily on providing educational workshops around how to raise and process heritage breed pigs. This is an ongoing project for me. We’re working together to create a logo, online presence, and a look that suits the feel of their business.</>
     ),
     approach: 'Approach: the home page opens on four crossfading clips from the farm kitchen, with the hand-drawn logo I made for them set beside the headline. The class calendar updates daily from PCC’s schedule, and a small shop and event-payment page sell hats, stickers and private events. The site is built in React.',
-    thumb: C + 'mvh-kitchen-crew-thumb.jpg',   // row thumbnail: the crew photo without the logo and tagline
-    rowSrc: C + 'mvh-kitchen-crew.jpg',   // the open row keeps the photo with the logo
+    thumb: C + 'mvh-logo-thumb.jpg',   // row thumbnail: the MVH monogram on the paper from the pig logo
+    rowSrc: C + 'mvh-kitchen-crew.jpg',   // the open row keeps the photo, with the white MVH badge
     hero: {
       src: C + 'mvh-kitchen-crew.jpg',   // the case itself opens on the live site
       site: { src: 'https://www.mountainviewheritage.com/', title: 'Mountain View Heritage home page' },
     },
-    feature: { src: C + 'mvh-kitchen-crew.jpg', alt: 'The Mountain View Heritage crew in leather aprons behind a charcuterie board, with the hand-drawn logo', aspect: '924 / 578' },
+    feature: { src: C + 'mvh-kitchen-crew.jpg', alt: 'The Mountain View Heritage crew in leather aprons behind a charcuterie board, with the white MVH badge', aspect: '924 / 578' },
     d2: { video: A + 'mountain-view-heritage.mp4', fit: 'contain', bg: 'var(--ink)', caption: 'Logo design captured with Procreate time lapse' },
     phones: [
       { src: C + 'mvh-phone-1.jpg', alt: 'Events page on an iPhone' },
