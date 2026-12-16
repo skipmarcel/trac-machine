@@ -306,6 +306,8 @@ export const projects = [
   {
     n: '08', title: 'West Of The Rain', disc: 'Digital', year: '2022',
     slug: 'west-of-the-rain', section: 'brand',
+    thumb: C + 'west-of-the-rain-thumb.svg',   // row thumbnail: the white WR and rope logo on gray
+    rowSrc: C + 'tm-case06-hero.webp',   // the open row keeps the photo
     rowAspect: '4 / 3', rowFocus: '50% 100%',   // the open row frames the whole white WR and rope logo, low in the tall photo
     summary: 'The figure eight knot became his business logo, and launched a whole new look and feel.',   // open row in Selected work
     headline: 'A knot that ties it all together.',
@@ -321,6 +323,8 @@ export const projects = [
   {
     n: '06', title: 'The Athletic Community', disc: 'Apparel', year: '2025',
     slug: 'athletic', section: 'brand',
+    thumb: C + 'athletic-thumb.svg',   // row thumbnail: the lucky horseshoe from the socks, black on white
+    rowSrc: C + 'tm-case04-hero.webp',   // the open row keeps the sock photo
     summary: 'Approach: The Athletic was looking for a tattoo design related line of socks that remained simple enough to embroider.',   // open row in Selected work
     headline: 'The best athletic socks in the game should have the best design in the game.',
     context: (
