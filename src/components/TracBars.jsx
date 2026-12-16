@@ -4,15 +4,16 @@ import { LOGO, NAME } from './tracLogos.js';
 
 /**
  * TracBars: a row of vertical 3D bars, like shutters in front of a dark room. One side forms the TRAC logo, the
- * other the full name. The bars rest closed, drift slowly at random, then flip to the other side, and they swing
- * open under the cursor. Prototype: creative-dev-playground/experiments/trac-bars.
+ * other the full name. The bars rest closed, then each spins slowly its own way until they settle closed on the
+ * other side. They swing open under the cursor, and a click turns them over at once. Prototype: creative-dev-playground/experiments/trac-bars.
  */
 const BARS = { desktop: 20, mobile: 12 };
 const HOLD = { logo: 1.5, name: 3 };   // seconds each side stays closed, so it can be read
-const DRIFT_TIME = 4.5;                // seconds the bars drift before the next flip
-const DRIFT = 60;                      // how far, in degrees, a bar can wander from flat
-const SLOW = [2.5, 5];                 // each drift takes a random time between these, in seconds
-const FLIP = { duration: 1.4, ease: 'power3.inOut' };
+const SPIN_TIME = 9;                   // seconds from the first bar starting to spin until the last one settles
+const SPIN_START = 1.5;                // the bars start at random moments within this many seconds…
+const SPIN_END = 1.5;                  // …and settle at random moments within the last this many
+const TURNS = [180, -180, 540, -540];  // how far a bar spins: half a turn or one and a half, either way. Always ends on the other side
+const FLIP = { duration: 1.4, ease: 'power3.inOut' };   // the quick turn on a click
 const FLIP_SPREAD = 0.95;              // seconds between the first and last bar starting to flip
 const OPEN = 75;                       // how far, in degrees, the bar under the cursor turns
 const RADIUS = 0.16;                   // how far the cursor reaches, as a share of the row's width
@@ -21,6 +22,10 @@ const RADIUS = 0.16;                   // how far the cursor reaches, as a share
 // TRAC logo is inside it (centred). The bars always span the page.
 const W = 1200;
 const SIZE = { desktop: { h: 235, logo: 590 }, mobile: { h: 430, logo: 1192 } };
+// The name: T, R, A and C are solid and the other letters are a halftone. gap = between dots, r = a dot's radius,
+// in the name's own units; phones draw the name smaller, so their dots are bigger to match.
+const DOTS = { desktop: { gap: 3.4, r: 1.35 }, mobile: { gap: 5.4, r: 2.1 } };
+const INITIALS = [0, 5];   // where the initials sit in each half of the name: Tyler Russell, Adams Concepts
 const LOGO_ART = [455.92, 143.15], NAME_ART = [1442.45, 56.18];   // the artboards of the two logos
 // scales an artboard to a width and centres it in the picture
 const centre = ([aw, ah], width, h) => `translate(${(W - width) / 2} ${(h - (ah * width) / aw) / 2}) scale(${width / aw})`;
@@ -35,21 +40,27 @@ function Slice({ id, i, n, h }) {
 }
 
 const paths = (list) => list.map((d, i) => <path key={i} d={d} />);
+const letters = (list) => list.map((d, i) => <path key={i} d={d} fill={INITIALS.includes(i) ? 'currentColor' : 'url(#trac-dots)'} />);
 
-function Pictures({ h, logo }) {
+function Pictures({ h, logo, dots: { gap, r } }) {
   return (
     <svg width="0" height="0" className="bars__art" aria-hidden="true" focusable="false">
+      <defs>
+        <pattern id="trac-dots" width={gap} height={gap} patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <circle cx={gap / 2} cy={gap / 2} r={r} fill="currentColor" />
+        </pattern>
+      </defs>
       <symbol id="trac-logo" viewBox={`0 0 ${W} ${h}`}>
         <g transform={centre(LOGO_ART, logo, h)} fill="none" stroke="currentColor" strokeWidth="2.25" strokeMiterlimit="10">{paths(LOGO)}</g>
       </symbol>
       <symbol id="trac-name" viewBox={`0 0 ${W} ${h}`}>
-        <g transform={centre(NAME_ART, 1192, h)} fill="currentColor">{paths(NAME.first)}{paths(NAME.second)}</g>
+        <g transform={centre(NAME_ART, 1192, h)}>{letters(NAME.first)}{letters(NAME.second)}</g>
       </symbol>
       {/* phones: the name on two lines, almost twice the size */}
       <symbol id="trac-name-stacked" viewBox={`0 0 ${W} ${h}`}>
-        <g transform={`translate(4 98) scale(${1192 / 768})`} fill="currentColor">
-          {paths(NAME.first)}
-          <g transform="translate(-674.45 94)">{paths(NAME.second)}</g>
+        <g transform={`translate(4 98) scale(${1192 / 768})`}>
+          {letters(NAME.first)}
+          <g transform="translate(-674.45 94)">{letters(NAME.second)}</g>
         </g>
       </symbol>
     </svg>
@@ -72,31 +83,43 @@ export default function TracBars({ isMobile }) {
     ro.observe(scene);
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return () => ro.disconnect();   // a still logo
 
-    let angle = 0;        // where the bars are heading: 0 = logo, 180 = name, 360 = logo again…
-    let flipping = null;  // the flip that is running
-    let next = null;      // the next step waiting to start
+    const { random, shuffle, wrap } = gsap.utils;
+    let side = 0;         // the side the bars are on, or heading to: 0 = logo, 180 = name
+    let spinning = false;
+    let moving = null;    // the spin or flip that is running
+    let next = null;      // the spin waiting to start
 
-    const drift = (bar) => gsap.to(bar, {
-      rotationY: angle + gsap.utils.random(-DRIFT, DRIFT),
-      duration: gsap.utils.random(...SLOW), delay: gsap.utils.random(0, 0.8),
-      ease: 'sine.inOut', overwrite: true, onComplete: () => drift(bar),
-    });
-    const flip = () => {
-      next?.kill(); flipping?.kill();
-      angle += 180;
-      flipping = gsap.to(bars, { ...FLIP, rotationY: angle, stagger: { amount: FLIP_SPREAD }, overwrite: true, onComplete: rest });
-    };
-    // The loop: closed → drift → flip to the other side → closed → …
+    // The loop: closed → spin → closed on the other side → …
     const rest = () => {
-      next = gsap.delayedCall(angle % 360 ? HOLD.name : HOLD.logo, () => {
-        bars.forEach(drift);
-        next = gsap.delayedCall(DRIFT_TIME, flip);
+      spinning = false;
+      gsap.set(bars, { rotationY: side });   // the same view, whichever way each bar came round
+      next = gsap.delayedCall(side ? HOLD.name : HOLD.logo, spin);
+    };
+    const spin = () => {
+      const from = side;
+      side = 180 - side;
+      spinning = true;
+      const turn = shuffle(bars.map((_, i) => TURNS[i % TURNS.length]));   // an even mix, dealt out at random
+      moving = gsap.timeline({ onComplete: rest });
+      bars.forEach((bar, i) => {
+        const start = random(0, SPIN_START), end = SPIN_TIME - random(0, SPIN_END);
+        moving.to(bar, { rotationY: from + turn[i], duration: end - start, ease: 'sine.inOut' }, start);
+      });
+    };
+    // A click turns the bars over straight away. During a spin, it hurries them to the side they were heading for.
+    const flip = () => {
+      next?.kill(); moving?.kill();
+      if (!spinning) side = 180 - side;
+      spinning = false;
+      moving = gsap.to(bars, {
+        ...FLIP, stagger: { amount: FLIP_SPREAD }, onComplete: rest,
+        rotationY: (i, bar) => { const now = gsap.getProperty(bar, 'rotationY'); return now + wrap(0, 360, side - now); },
       });
     };
     gsap.set(bars, { rotationY: 0 });
     rest();
 
-    // The cursor opens the bars near it. It turns .bar__turn, inside .bar, so it never fights the flip or the drift.
+    // The cursor opens the bars near it. It turns .bar__turn, inside .bar, so it never fights the spin or the flip.
     const toTurn = turns.map((el) => gsap.quickTo(el, 'rotationY', { duration: 0.6, ease: 'power3.out' }));
     const onMove = (e) => {
       if (e.pointerType === 'touch') return;
@@ -120,7 +143,7 @@ export default function TracBars({ isMobile }) {
       scene.removeEventListener('pointermove', onMove);
       scene.removeEventListener('pointerleave', onLeave);
       scene.removeEventListener('click', flip);
-      next?.kill(); flipping?.kill();
+      next?.kill(); moving?.kill();
       gsap.killTweensOf([...bars, ...turns]);
       gsap.globalTimeline.resume();
     };
@@ -128,7 +151,7 @@ export default function TracBars({ isMobile }) {
 
   return (
     <div ref={ref} className="bars" style={{ '--n': n, '--ratio': h / W }} aria-hidden="true">
-      <Pictures h={h} logo={logo} />
+      <Pictures h={h} logo={logo} dots={isMobile ? DOTS.mobile : DOTS.desktop} />
       <div className="bars__row">
         {Array.from({ length: n }, (_, i) => (
           <div key={`${n}-${i}`} className="bar">
