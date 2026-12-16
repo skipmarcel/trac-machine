@@ -5,6 +5,7 @@ import PTCaseStudy from '../components/PTCaseStudy.jsx';
 import PLCaseStudy from '../components/PLCaseStudy.jsx';
 import TTCaseStudy from '../components/TTCaseStudy.jsx';
 import BKCaseStudy from '../components/BKCaseStudy.jsx';
+import { EVArchitecture, EVAnswers } from '../components/EVGraphics.jsx';
 
 const A = '/assets/';
 const C = '/assets/case/';
@@ -29,6 +30,7 @@ const spots = (labels = {}, pos = {}) =>
   d3b:   optional second 3:4 box beside d3 (d3 + d3b share the right column). Empty src shows a placeholder.
   hero.site: live website as the hero, a non-interactive window { src, title }. Keep hero.src for the row thumbnail.
   feature: optional full-width image between the notes and the text { src, alt, aspect }
+  feature.graphic / d2.graphic: a component to show there in place of an image, full width (e.g. the Evenload diagrams)
   phones: replaces d3 with staggered, overlapping iPhones showing screenshots [{ src, alt }] (1170 x 2532 phone captures)
   pattern: optional extra image { src, alt, aspect, caption }: under the headline on desktop, under d2 on mobile
   art:   optional transparent graphic (e.g. SVG logo) under the Approach paragraph { src, alt }
@@ -147,8 +149,8 @@ export const projects = [
       src: '/assets/ev/ev-thumb.jpg',
       site: { src: 'https://evenload.vercel.app/', title: 'Evenload planning screen' },
     },
-    feature: { src: '/assets/ev/ev-austin.jpg', alt: 'Evenload planning for August 17, 2023 in Austin, when it reached 107°F, with the temperature under the demand chart', aspect: '1440 / 1030' },
-    d2: { src: '/assets/ev/ev-rebound.jpg', caption: 'Everything back on at once: a new, higher peak' },
+    feature: { graphic: EVArchitecture },   // how the screen, the Java API and the weather service fit together
+    d2: { graphic: EVAnswers },   // a refused and an approved plan, with the API's real answers
     phones: [
       { src: '/assets/ev/ev-phone-1.jpg', alt: 'Evenload’s demand chart on an iPhone' },
       { src: '/assets/ev/ev-phone-2.jpg', alt: 'Choosing devices and times on an iPhone' },

@@ -135,11 +135,11 @@ export default function CaseStudy({ p }) {
           </div>
         )}
 
-        {p.feature && (
+        {p.feature && (p.feature.graphic ? <div className="case__graphic" data-reveal="up"><p.feature.graphic /></div> : (
           <div className="media case__feature" data-reveal="clip" data-img="" style={{ aspectRatio: p.feature.aspect }}>
             <img src={p.feature.src} alt={p.feature.alt || ''} loading="lazy" />
           </div>
-        )}
+        ))}
 
         <div className="case__text">
           <div className="case__lead">
@@ -153,9 +153,11 @@ export default function CaseStudy({ p }) {
           </div>
         </div>
 
-        <div className="media case__d2" data-reveal="clip" data-img="" style={{ background: p.d2.bg || 'transparent' }}>
-          <Fill src={p.d2.src} video={p.d2.video} fit={p.d2.fit} /><Caption text={p.d2.caption} />
-        </div>
+        {p.d2.graphic ? <div className="case__graphic" data-reveal="up"><p.d2.graphic /></div> : (
+          <div className="media case__d2" data-reveal="clip" data-img="" style={{ background: p.d2.bg || 'transparent' }}>
+            <Fill src={p.d2.src} video={p.d2.video} fit={p.d2.fit} /><Caption text={p.d2.caption} />
+          </div>
+        )}
         {p.pattern && <Pattern item={p.pattern} where="mob" />}
 
         {p.phones ? (
