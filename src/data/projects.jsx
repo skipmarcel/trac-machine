@@ -47,7 +47,7 @@ const spots = (labels = {}, pos = {}) =>
 // Selected work sections, in page order. A section with no cases is hidden.
 // cases: lists slugs to repeat here from their own section (a featured spot); they open the same case and aren't in ← → twice.
 export const sections = [
-  { id: 'featured', name: 'Featured', blurb: 'Motion graphics for CLEAResult, and a payments app for marinas.', cases: ['clearesult', 'sliptender'] },
+  { id: 'featured', name: 'Featured', blurb: 'Motion graphics for CLEAResult, an energy planner, and a payments app for marinas.', cases: ['clearesult', 'evenload', 'sliptender'] },
   { id: 'web', name: 'Web', blurb: 'Sites designed and built end to end.' },
   { id: 'apps', name: 'Product and Code', blurb: 'Apps I designed and built, with the tech behind each.' },
   { id: 'print', name: 'Print', blurb: 'Books, labels and printed goods.' },
@@ -126,6 +126,35 @@ export const projects = [
       { src: C + 'ptr-phone-3.jpg', alt: 'Books page on an iPhone' },
     ],
     spots: spots({ 1: 'Self-updating podcast feeds', 2: 'Edited by Paul in Sanity', 3: 'Designed for desktop + phone' }),
+  },
+  {
+    n: 'EV', title: 'Evenload', disc: 'Full-stack web app', year: '2026',
+    url: 'https://evenload.vercel.app/', urlLabel: 'Try Evenload',   // the live app, in the case title line and the open row
+    slug: 'evenload', section: 'apps',
+    tech: ['Java', 'Spring Boot', 'React', 'TypeScript', 'Docker'],   // tags under the row title in Selected work
+    summary: 'An energy planner for a utility’s control room. Evenload turns devices down when electricity demand is about to pass the grid’s limit, then brings them back in groups so they don’t cause a new peak. A self-initiated project with simulated demand and real Austin weather.',   // open row in Selected work
+    thumb: '/assets/ev/ev-logo-thumb.jpg',   // row thumbnail: the name under its demand curve
+    rowSrc: '/assets/ev/ev-thumb.jpg',   // the open row shows the desktop screen
+    rowAspect: '1440 / 900',   // the whole desktop screen in the open row
+    headline: 'Take the peak off a hot day.',
+    context: (
+      <><L href="https://evenload.vercel.app/">Evenload</L> is a self-initiated project about a real problem: on a hot evening, a city can need more electricity than its grid can safely supply. It suggests which devices to turn down and when, from irrigation pumps to air conditioners. The operator can change the plan, see the result on the chart, and approve it. The utility, its devices and its demand are simulated. The weather can be real: today’s forecast for Austin, Texas, or a past day since 2021.</>
+    ),
+    approach: (
+      <>Approach: turning devices off is the easy part. When they all switch back on at once, they catch up together, and the demo day’s 552 MW peak becomes 595 MW. Bringing them back over an hour keeps it to 490 MW, under the 500 MW limit. The server works out every plan again before approving it, and refuses any that go over. Built with a tested Java and Spring Boot API and a React and TypeScript screen, with Claude Code as an AI pair programmer, and packed into one Docker container on Vercel. The <L href="https://github.com/skipmarcel/evenload">code is on GitHub</L>.</>
+    ),
+    hero: {
+      src: '/assets/ev/ev-thumb.jpg',
+      site: { src: 'https://evenload.vercel.app/', title: 'Evenload planning screen' },
+    },
+    feature: { src: '/assets/ev/ev-austin.jpg', alt: 'Evenload planning for August 17, 2023 in Austin, when it reached 107°F', aspect: '1440 / 900' },
+    d2: { src: '/assets/ev/ev-rebound.jpg', caption: 'Everything back on at once: a new, higher peak' },
+    phones: [
+      { src: '/assets/ev/ev-phone-1.jpg', alt: 'Evenload’s demand chart on an iPhone' },
+      { src: '/assets/ev/ev-phone-2.jpg', alt: 'Choosing devices and times on an iPhone' },
+      { src: '/assets/ev/ev-phone-3.jpg', alt: 'An approved event on an iPhone' },
+    ],
+    spots: spots({ 1: 'Suggests a plan, a person approves it', 2: 'Brings devices back in groups', 3: 'Real Austin weather' }),
   },
   {
     n: 'ST', title: 'SlipTender', disc: 'Full-stack web app', year: '2026',
