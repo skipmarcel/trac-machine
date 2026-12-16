@@ -237,7 +237,8 @@ export const projects = [
     slug: 'toro-bravo', section: 'print',
     rowAspect: '1200 / 1097',   // the whole cover in the open row
     summary: "I designed the book's look and feel, including the original logo, the outside and inside covers, and aspects of the page design.",   // open row in Selected work
-    thumb: C + 'tm-case02-2.webp',   // row thumbnail
+    thumb: C + 'toro-bravo-thumb.svg',   // row thumbnail: the logo centred on the cover's marigold
+    rowSrc: C + 'tm-case02-2.webp',   // the open row keeps the book cover
     headline: <>TORO BRAVO:<br />STORIES. RECIPES.<br />NO BULL.</>,   // explicit line breaks, one phrase per line
     context: (
       <>I met John Gorham around 2006, a year before he opened Toro Bravo in Portland, Oregon. He became a regular tattoo client and friend, and the bull I tattooed on his left arm became the restaurant's logo and personality for 13 years, until Covid closed it in 2020. I introduced John to my then partner, food writer Liz Crain, and together they wrote the <L href="https://store.mcsweeneys.net/products/toro-bravo-stories-recipes-no-bull?taxon_id=59">Toro Bravo Cookbook</L>, published by <L href="https://store.mcsweeneys.net/">McSweeney's</L> in 2013. I designed the book's look and feel, including the original logo, the outside and inside covers, and aspects of the page design. Between recipe testing at John's house and tattooing everyone involved, it felt more like a big party than a job.</>
@@ -253,7 +254,7 @@ export const projects = [
   {
     n: '05', title: 'Joyful Noise Table Wine', disc: 'Packaging', year: '2025',
     slug: 'joyful-noise', section: 'print',
-    thumb: C + 'joyful-noise-thumb.jpg',   // row thumbnail: the bottles lined up on the bar
+    thumb: C + 'joyful-noise-bottle-thumb.jpg',   // row thumbnail: one bottle on white, cropped in on the label
     rowSrc: C + 'tm-case03-hero.webp',   // the open row keeps the label artwork
     rowAspect: '1200 / 960',   // the whole label in the open row
     summary: 'Approach: the label began as a hand-painted watercolor, echoing the bold lines and limited palette of late 20th-century American traditional tattoo flash.',   // open row in Selected work
@@ -294,8 +295,8 @@ export const projects = [
     ),
     approach: 'Approach: a redesign of the Seaworthy logo, refining the mark while keeping its maritime heritage, then carrying the new identity through type and colour decisions from a business card to a website.',
     thumb: C + 'seaworthy-thumb.jpg',   // row thumbnail: the cowgirl-and-fish logo centred on its green
-    rowSrc: C + 'd1-case-hero.png',   // the open row keeps the hero image
-    hero: { src: C + 'd1-case-hero.png', aspect: '3 / 2' },
+    rowSrc: C + 'd1-case-hero.jpg',   // the open row keeps the hero image
+    hero: { src: C + 'd1-case-hero.jpg', aspect: '3 / 2' },
     d2: { src: C + 'd1-case-2.webp' },
     d3: { src: C + 'd1-case-3.webp' },
     pattern: { src: C + 'tm-case01-invite.jpg', alt: 'Seaworthy open studio party invitation', aspect: '4 / 3' },
