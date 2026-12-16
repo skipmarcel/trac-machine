@@ -5,7 +5,7 @@ import { LOGO, NAME } from './tracLogos.js';
 /**
  * TracBars: a row of vertical 3D bars, like shutters in front of a dark room. One side forms the TRAC logo, the
  * other the full name. The bars rest closed, then each spins slowly its own way until they settle closed on the
- * other side. They swing open under the cursor, and a click turns them over at once. Prototype: creative-dev-playground/experiments/trac-bars.
+ * other side. They swing open and turn aquamarine under the cursor, and a click turns them over at once. Prototype: creative-dev-playground/experiments/trac-bars.
  */
 const BARS = { desktop: 20, mobile: 12 };
 const HOLD = { logo: 1.5, name: 3 };   // seconds each side stays closed, so it can be read
@@ -119,17 +119,21 @@ export default function TracBars({ isMobile }) {
     gsap.set(bars, { rotationY: 0 });
     rest();
 
-    // The cursor opens the bars near it. It turns .bar__turn, inside .bar, so it never fights the spin or the flip.
+    // The cursor opens the bars near it and turns them aquamarine (--near, 0 to 1, mixes the colour in global.css).
+    // It turns .bar__turn, inside .bar, so it never fights the spin or the flip.
     const toTurn = turns.map((el) => gsap.quickTo(el, 'rotationY', { duration: 0.6, ease: 'power3.out' }));
+    const toNear = turns.map((el) => gsap.quickTo(el, '--near', { duration: 0.6, ease: 'power3.out' }));
     const onMove = (e) => {
       if (e.pointerType === 'touch') return;
       const box = row.getBoundingClientRect(), x = (e.clientX - box.left) / box.width;   // 0 = left end, 1 = right end
       toTurn.forEach((turn, i) => {
         const amount = gsap.utils.clamp(0, 1, 1 - Math.abs((i + 0.5) / n - x) / RADIUS);
-        turn(amount * amount * (3 - 2 * amount) * OPEN);   // smoothstep: soft at both ends
+        const near = amount * amount * (3 - 2 * amount);   // smoothstep: soft at both ends
+        turn(near * OPEN);
+        toNear[i](near);
       });
     };
-    const onLeave = () => toTurn.forEach((turn) => turn(0));
+    const onLeave = () => [...toTurn, ...toNear].forEach((to) => to(0));
     scene.addEventListener('pointermove', onMove);
     scene.addEventListener('pointerleave', onLeave);
     scene.addEventListener('click', flip);

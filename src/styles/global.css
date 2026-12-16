@@ -10,6 +10,9 @@
   --soft: rgba(20, 20, 19, .22);
   --bg-glass: rgba(237, 237, 234, .9);
   --acc: #e0561f;
+  --aqua-light: #86ead0;   /* the hero bars under the cursor */
+  --aqua: #45cdbb;
+  --aqua-deep: #22a5b0;
 
   --sans: Nunito, Helvetica, sans-serif;
   --mono: 'Spline Sans Mono', monospace;
@@ -80,12 +83,18 @@ img, video { display: block; max-width: 100%; }
 /* one shared 3D space, so each bar hides its neighbour's edge. Set back half a bar's depth, so closed faces sit at exactly full size (sharp) */
 .bars__row { display: flex; width: var(--row); height: var(--tall); transform: translateZ(calc(var(--d) / -2)); transform-style: preserve-3d; }
 .bar, .bar__turn { flex: none; width: var(--w); height: 100%; transform-style: preserve-3d; }
-.bar__face { position: absolute; inset: 0; background: var(--surf); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+/* --near: how close the cursor is, 0 to 1, set by TracBars.jsx. It mixes the bar's aqua into all of it, edges included.
+   The shades go light, mid, deep, mid along the row, like a ripple. */
+.bar__turn { --near: 0; --face: color-mix(in srgb, var(--tint) calc(var(--near) * 100%), var(--surf)); }
+.bar { --tint: var(--aqua); }
+.bar:nth-child(4n + 1) { --tint: var(--aqua-light); }
+.bar:nth-child(4n + 3) { --tint: var(--aqua-deep); }
+.bar__face { position: absolute; inset: 0; background: var(--face); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 .bar__face--logo, .bar__face--name { inset: 0 -1px; }   /* 1px wider than the bar each side, to cover the seams (a whole pixel keeps the lettering sharp) */
 .bar__face svg { display: block; width: 100%; height: 100%; }
 .bar__face--logo { transform: translateZ(calc(var(--d) / 2)); }
 .bar__face--name { transform: rotateY(180deg) translateZ(calc(var(--d) / 2)); }
-.bar__edge { left: 50%; right: auto; width: calc(var(--d) - 2px); margin-left: calc(var(--d) / -2 + 1px); background: color-mix(in srgb, var(--ink) 16%, var(--surf)); }
+.bar__edge { left: 50%; right: auto; width: calc(var(--d) - 2px); margin-left: calc(var(--d) / -2 + 1px); background: color-mix(in srgb, var(--ink) 16%, var(--face)); }
 .bar__edge--right { transform: rotateY(90deg) translateZ(calc(var(--w) / 2 - 1px)); }
 .bar__edge--left { transform: rotateY(-90deg) translateZ(calc(var(--w) / 2 - 1px)); }
 
