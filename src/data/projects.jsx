@@ -3,6 +3,7 @@
 import FKCaseStudy from '../components/FKCaseStudy.jsx';
 import PTCaseStudy from '../components/PTCaseStudy.jsx';
 import PLCaseStudy from '../components/PLCaseStudy.jsx';
+import PTRowMark from '../components/pt/RowMark.jsx';
 import TTCaseStudy from '../components/TTCaseStudy.jsx';
 import BKCaseStudy from '../components/BKCaseStudy.jsx';
 import { EVArchitecture, EVAnswers } from '../components/EVGraphics.jsx';
@@ -44,6 +45,7 @@ const spots = (labels = {}, pos = {}) =>
   urlLabel: optional text for that link in place of "Visit <domain>" (e.g. 'Play TuneIn')
   rowAspect: shape of the open-row image, e.g. '1200 / 834', so a screen design isn't cropped (defaults to 16:10)
   rowFocus: which part of the row images the crop keeps, as CSS object-position (e.g. '50% 94%' = near the bottom)
+  rowMark: optional component drawn over the open-row image, which fades to white behind it (e.g. the Psychic Tiger logo)
   intro / embed / heroOnly: heading above the hero, an interactive HTML frame below it, and stopping after those
 */
 // Selected work sections, in page order. A section with no cases is hidden.
@@ -103,6 +105,9 @@ export const projects = [
     slug: 'psychic-tiger', section: 'web',
     tech: ['React', 'Vite', 'Sanity', 'SVG animation'],   // tags under the row title in Selected work
     summary: 'A website for Psychic Tiger, Jordan Burns’s personal training practice in Portland. A line-drawn logo of twin tiger heads and the wordmark draws itself from the centre outward over a crossfading photo hero.',   // open row in Selected work
+    thumb: '/assets/pt/pt-logo-thumb.svg',   // row thumbnail: one tiger head from the logo, black lines on white
+    rowSrc: '/assets/pt/jordan-117.jpg',   // the open row keeps the photo
+    rowMark: PTRowMark,   // the logo draws itself over the open row's photo
     hero: { src: '/assets/pt/jordan-117.jpg' },
     spots: [],
     custom: PTCaseStudy,
