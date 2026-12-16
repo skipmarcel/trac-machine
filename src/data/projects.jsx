@@ -123,7 +123,7 @@ export const projects = [
       <><L href="https://www.paultrammell.com/">Paul Trammell</L> writes novels, hosts two long-running interview podcasts, Offshore Sailing and Cruising and Dream Chasers and Eccentrics, and lives aboard Windflower, a 1972 Cartwright 40, sailing the Caribbean. His old site had grown piece by piece over the years, and I redesigned and rebuilt it from scratch.</>
     ),
     approach: 'Approach: nearly 500 episodes get their own pages with show notes, transcripts, topic filters and search, and new episodes publish themselves from his podcast feeds every hour. His books, the Windflower log and a photo guide to Bahamas fish and coral are edited by Paul in Sanity, and the site rebuilds when he hits publish. The site is built in React and hosted on Vercel.',
-    thumb: C + 'ptr-logo-thumb.jpg',   // row thumbnail: Paul's logo on navy
+    thumb: C + 'ptr-boat-thumb.svg',   // row thumbnail: Paul's round sailboat logo on its own dark blue
     rowSrc: C + 'ptr-site.jpg',   // open row: the site on desktop and phone
     hero: {
       src: C + 'ptr-site.jpg',   // the case itself opens on the live site
