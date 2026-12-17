@@ -73,6 +73,11 @@ img, video { display: block; max-width: 100%; }
 .hero { background: var(--surf); position: relative; z-index: 1; padding: clamp(28px, 5vh, 64px) var(--gutter) clamp(16px, 2.5vh, 32px); }
 .hero__intro { margin-top: clamp(16px, 3vh, 32px); text-align: center; }
 .hero__title { margin: 0; font-size: clamp(26px, 2.8vw, 40px); font-weight: 550; line-height: 1.1; letter-spacing: -.03em; text-wrap: balance; }
+/* a tagline word that crumbles into bits (Crumble.jsx). The canvas shows only while they move, over the see-through text */
+.crumble { position: relative; display: inline-block; }
+.crumble canvas { display: none; position: absolute; pointer-events: none; }
+.crumble.is-bits { -webkit-text-fill-color: transparent; }
+.crumble.is-bits canvas { display: block; }
 .hero__lede { margin: 10px 0 0; font-size: clamp(16px, 1.4vw, 20px); line-height: 1.4; color: var(--body); text-wrap: balance; }
 
 /* the bars. --w (one bar's width) is set in whole pixels by TracBars.jsx before the first paint */
