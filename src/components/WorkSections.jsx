@@ -1,7 +1,6 @@
 import { forwardRef, useEffect, useImperativeHandle, useLayoutEffect, useRef, useState } from 'react';
 import { AnimatePresence, LazyMotion, m } from 'motion/react';   // the slim setup; its animation features load separately, just after the page
 const motionFeatures = () => import('../lib/motionFeatures.js').then((r) => r.default);
-import Spinner from './Spinner.jsx';
 import CaseStudy from './CaseStudy.jsx';
 import { sections, projects } from '../data/projects.jsx';
 import { linkBrands } from '../lib/brandLinks.jsx';
@@ -213,12 +212,11 @@ const WorkSections = forwardRef(function WorkSections({ scrollTo, onSwap }, ref)
           <div className="work__head">
             <h2 className="h2" data-head="">Selected work</h2>
           </div>
-          {LIVE.map((s, i) => (
+          {LIVE.map((s) => (
             <div key={s.id} id={s.id} className="wsec">
               <div className="wsec__name">
                 <h3>{s.name}</h3>
                 <p>{linkBrands(s.blurb)}</p>
-                <Spinner index={i} />
               </div>
               <div className="wsec__rows">
                 {casesIn(s).map((p) => {

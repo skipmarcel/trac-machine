@@ -133,23 +133,6 @@ img, video { display: block; max-width: 100%; }
 .wsec__name h3 { margin: 0; font-size: clamp(24px, 2.6vw, 38px); font-weight: 550; font-stretch: 88%; letter-spacing: -.045em; line-height: .92; }
 .wsec__name p { margin: 0; font-size: 15px; line-height: 1.4; color: var(--body); max-width: 28ch; }
 .wsec__rows { flex: 999 1 460px; min-width: 0; }
-/* the wireframe box (Spinner.jsx) that takes up whatever height is left under the name and blurb. Its size follows the
-   space, so it grows when a row is open; with too little space, or stacked on phones, it's left out. */
-.spin { flex: 1 1 0; min-height: 0; container-type: size; cursor: pointer; }
-.spin__view { --w: 78cqw; --d: 34cqw; position: relative; height: 100%; perspective: max(600px, 160cqh); }   /* --w, --d: the box's width and depth. A taller box is seen from further away, so its ends always splay about the same */
-/* --on: 0 hollow, 1 full aqua, set by Spinner.jsx from the speed */
-.spin__box { --on: 0; position: absolute; left: calc(50% - var(--w) / 2); width: var(--w); top: min(44px, 16cqh); bottom: min(36px, 13cqh); transform-style: preserve-3d; }
-.spin__box i { position: absolute; top: 0; bottom: 0; left: 50%; width: var(--side); margin-left: calc(var(--side) / -2); border: 1.5px solid var(--ink); background: color-mix(in srgb, var(--tint) calc(var(--on) * 100%), transparent); }
-.spin__box i:nth-child(1) { --side: var(--w); --tint: var(--aqua); transform: translateZ(calc(var(--d) / 2)); }
-.spin__box i:nth-child(2) { --side: var(--d); --tint: var(--aqua-deep); transform: rotateY(90deg) translateZ(calc(var(--w) / 2)); }
-.spin__box i:nth-child(3) { --side: var(--w); --tint: var(--aqua-light); transform: rotateY(180deg) translateZ(calc(var(--d) / 2)); }
-.spin__box i:nth-child(4) { --side: var(--d); --tint: var(--aqua-deep); transform: rotateY(-90deg) translateZ(calc(var(--w) / 2)); }
-/* the top and bottom, outlines only: they keep the short edges solid when a side is seen edge-on */
-.spin__box b { position: absolute; left: 0; width: 100%; height: var(--d); border: 1.5px solid var(--ink); transform: rotateX(90deg); }
-.spin__box b:nth-child(5) { top: calc(var(--d) / -2); }
-.spin__box b:nth-child(6) { bottom: calc(var(--d) / -2); }
-@container (max-height: 110px) { .spin__view { display: none; } }
-@media (max-width: 720px) { .spin { display: none; } }
 /* case row: thumbnail · title + discipline · round arrow; opens a panel underneath */
 .wrow { border-bottom: 1px solid var(--soft); }
 .wrow:last-child { border-bottom: 0; }   /* no rule under a section's last row: the next section's rule follows */
