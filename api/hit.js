@@ -3,7 +3,7 @@
 // visitor's approximate location to every request as headers, which this saves to Upstash Redis for /api/visits:
 // x-vercel-ip-country (e.g. US), x-vercel-ip-country-region (e.g. OR), x-vercel-ip-city (URL-encoded).
 import { pipeline, storeReady, K, RECENT_MAX } from './_store.js';
-import { flagOf, isOwner } from './_visitor.js';
+import { flagOf, isDeployShot, isOwner } from './_visitor.js';
 
 const PATH = /^\/(case\/[a-z0-9-]{1,60}|work-with-trac\/?)?$/;   // only this site's own pages
 const clean = (v, max = 80) => (typeof v === 'string' ? v.replace(/[|\n\r]/g, ' ').trim().slice(0, max) : '');
@@ -40,6 +40,7 @@ export async function POST(request) {
   const sw = Number.isFinite(body.sw) ? Math.round(body.sw) : 0;   // screen width in CSS pixels
 
   const visit = { t: Date.now(), path, city, region, country, ref: clean(ref, 200), ua, wd, sw };
+  if (isDeployShot(visit)) return new Response(null, { status: 204 });   // Vercel's own preview picture
   const cmds = [];
   // The location totals count only likely people; every visit still goes in the recent list.
   if (!flagOf(visit)) {

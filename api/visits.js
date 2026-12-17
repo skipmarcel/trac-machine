@@ -4,7 +4,7 @@
 // right key it answers 404, so the page stays hidden. Opening it also marks the browser as Tyler's (OWNER_COOKIE),
 // so that browser's visits to the site stop being recorded.
 import { pipeline, storeReady, K } from './_store.js';
-import { browserOf, flagOf, OWNER_COOKIE } from './_visitor.js';
+import { browserOf, flagOf, isDeployShot, OWNER_COOKIE } from './_visitor.js';
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 // HGETALL comes back as [field, value, field, value, …]
@@ -26,12 +26,13 @@ export async function GET(request) {
   const [regions, cities, recent] = await pipeline([
     ['HGETALL', K.regions],
     ['HGETALL', K.cities],
-    ['LRANGE', K.recent, '0', '99'],
+    ['LRANGE', K.recent, '0', '299'],   // more than the 100 shown, since some are left out below
   ]);
 
   const regionRows = pairs(regions).map(([k, n]) => [k.replace('-', ' · '), n]);
   const cityRows = pairs(cities).map(([k, n]) => { const [city, region, country] = k.split('|'); return [city, region, country, n]; });
-  const visits = (recent || []).map((s) => JSON.parse(s)).map((v) => ({ ...v, flag: flagOf(v) }));
+  const visits = (recent || []).map((s) => JSON.parse(s)).filter((v) => !isDeployShot(v)).slice(0, 100)
+    .map((v) => ({ ...v, flag: flagOf(v) }));
   const people = visits.filter((v) => !v.flag).length;
   const recentRows = visits.map((v) => {
     const who = v.ua === undefined ? '—' : [browserOf(v.ua), v.sw ? `${v.sw}px` : ''].filter(Boolean).join(' · ');
@@ -61,7 +62,7 @@ export async function GET(request) {
 </style></head><body>
 <h1>Visits by location</h1>
 <p>Page and case views on the live site. Locations are approximate (from the visitor's network).</p>
-<p>The location totals count only likely people (from Dec 8, 2026 on; earlier totals include some bots). Greyed rows below are likely bots or link scanners: <b>Bot</b> means the browser said it was automated, <b>Data center</b> means the visit came from a town known for server farms.</p>
+<p>The location totals count only likely people (from Dec 8, 2026 on; earlier totals include some bots). Greyed rows below are likely bots or link scanners: <b>Bot</b> means the browser said it was automated, <b>Data center</b> means the visit came from a town known for server farms. Vercel’s own visits after each update to the site are left out.</p>
 <p>Visits from this browser aren’t recorded, because you’ve opened this page in it. To leave out your phone or another browser, open this page there once.</p>
 <h2>States and regions</h2>${table(['Region', 'Page views'], regionRows)}
 <h2>Cities</h2>${table(['City', 'Region', 'Country', 'Page views'], cityRows)}

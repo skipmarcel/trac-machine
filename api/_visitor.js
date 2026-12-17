@@ -53,3 +53,8 @@ export function flagOf(v) {
   if (DATA_CENTER_TOWNS.has(`${v.city}|${v.region}`)) return 'Data center';
   return '';
 }
+
+// Vercel opens the homepage in an automated browser after every push, to take the dashboard's preview picture: always from
+// San Jose, in an 800px Chrome on Linux. /api/hit skips these, and /api/visits leaves out the ones recorded before.
+export const isDeployShot = (v) => v.path === '/' && v.sw === 800 && v.city === 'San Jose' && v.region === 'CA'
+  && browserOf(v.ua) === 'Chrome · Linux' && flagOf(v) === 'Bot';
