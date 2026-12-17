@@ -46,11 +46,13 @@ img, video { display: block; max-width: 100%; }
 /* ---------- Header ---------- */
 .header { position: sticky; top: 0; z-index: 50; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid var(--ink); color: var(--ink); background: var(--bg-glass); }
 .header a { text-decoration: none; }
-.header__grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); padding: 11px var(--gutter); align-items: baseline; gap: 0 12px; }
-.header__brand { font-weight: 600; letter-spacing: -.01em; grid-column: span 2; white-space: nowrap; }
+.header__grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); padding: 12px var(--gutter); align-items: center; gap: 0 12px; }
+.header__brand { grid-column: span 2; justify-self: start; display: block; }
+.header__brand svg { display: block; height: 42px; width: auto; fill: none; stroke: currentColor; stroke-width: 1.25px; stroke-linejoin: round; }
+.header__brand path { vector-effect: non-scaling-stroke; }   /* the line stays the same weight at any logo size */
 .header__links { grid-column: 3 / -1; display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 4px 28px; }
 .header__gh { display: inline-flex; align-self: center; }   /* the GitHub mark, last in the nav; turns the accent colour on hover like the other links */
-.header__bar { display: flex; justify-content: space-between; align-items: center; padding: 4px 16px; }
+.header__bar { display: flex; justify-content: space-between; align-items: center; padding: 9px 16px; }
 .menu-btn { display: inline-flex; align-items: center; justify-content: flex-end; min-height: 44px; min-width: 44px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
 /* hamburger: three bars that fold into an X while the menu is open */
 .burger { position: relative; width: 22px; height: 14px; }
@@ -192,7 +194,7 @@ a.wrow__view { text-decoration: none; }   /* the Visit link matches the View cas
 @media (max-width: 720px) { .case__visit { grid-column: 1 / -1; justify-self: start; } }   /* its own line under the title */
 /* case view: sticky bar under the site header, and the footer under the case */
 .case { padding-top: 0; }
-.case__bar { position: sticky; top: var(--hdr-h, 45px); z-index: 5; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; padding: 10px 0; margin-bottom: var(--gap3); background: var(--bg-glass); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid var(--ink); }
+.case__bar { position: sticky; top: var(--hdr-h, 67px); z-index: 5; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; padding: 10px 0; margin-bottom: var(--gap3); background: var(--bg-glass); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid var(--ink); }
 .case__back { display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 18px 0 14px; border-radius: 999px; border: 1px solid var(--ink); background: var(--ink); color: var(--bg); font: inherit; font-size: 16px; font-weight: 500; cursor: pointer; transition: background .25s, color .25s, border-color .25s; }
 .case__back span { font-size: 18px; }
 .case__back:hover { background: var(--acc); border-color: var(--acc); color: #fff; }

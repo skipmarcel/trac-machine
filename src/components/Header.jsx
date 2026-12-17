@@ -1,5 +1,7 @@
-const LINKS = [['#work', 'Work'], ['#about', 'About'], ['#contact', 'Contact']];
 import { GITHUB } from '../config.js';
+import { LOGO } from './tracLogos.js';
+
+const LINKS = [['#work', 'Work'], ['#about', 'About'], ['#contact', 'Contact']];
 
 const WWT = '/work-with-trac/';
 const ext = { target: '_blank', rel: 'noopener noreferrer' };
@@ -10,6 +12,15 @@ const GitHubMark = () => (
   </svg>
 );
 
+// The outline TRAC logo from the hero, as the home button
+const Brand = ({ href }) => (
+  <a href={href} className="header__brand" aria-label="Trac Machine, home">
+    <svg viewBox="-2 -2 459.92 147.15" aria-hidden="true" focusable="false">
+      {LOGO.map((d, i) => <path key={i} d={d} />)}
+    </svg>
+  </a>
+);
+
 // home: on the portfolio page the section links are in-page anchors; elsewhere they point back to /.
 export default function Header({ isMobile, menuOpen, setMenuOpen, home = true }) {
   const base = home ? '' : '/';
@@ -17,7 +28,7 @@ export default function Header({ isMobile, menuOpen, setMenuOpen, home = true })
     return (
       <header className={'header' + (menuOpen ? ' is-open' : '')}>
         <div className="header__bar">
-          <a href={base + '#top'} className="header__brand">TRAC MACHINE</a>
+          <Brand href={base + '#top'} />
           <button className="menu-btn" aria-expanded={menuOpen} aria-label={menuOpen ? 'Close menu' : 'Open menu'} onClick={() => setMenuOpen(!menuOpen)}>
             <span className="burger" aria-hidden="true"><i /><i /><i /></span>
           </button>
@@ -35,7 +46,7 @@ export default function Header({ isMobile, menuOpen, setMenuOpen, home = true })
   return (
     <header className="header">
       <div className="header__grid">
-        <a href={base + '#top'} className="header__brand">TRAC MACHINE</a>
+        <Brand href={base + '#top'} />
         <nav className="header__links">
           {LINKS.map(([href, label]) => <a key={href} href={base + href} data-nav="">{label}</a>)}
           <a href={WWT} data-nav="">Work With TRAC</a>
