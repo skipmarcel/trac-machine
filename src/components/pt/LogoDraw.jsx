@@ -69,7 +69,7 @@ export default function LogoDraw({
   const vbH = part === 'letters' ? 47 : LOGO_VB.h;
   const vbW = maxX - minX;
   const sw = (stroke * vbW) / width;
-  const start = (x) => (x / LOGO_VB.w) * sweep;
+  const start = (x) => (x / maxX) * sweep;
   return (
     <svg viewBox={minX + ' ' + minY + ' ' + vbW + ' ' + vbH} style={svgStyle} role="img" aria-label="Psychic Tiger">
       {part !== 'letters' && tiger.map(([id, x, d]) => path(id, d, start(x), sw))}

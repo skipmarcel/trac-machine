@@ -53,6 +53,7 @@ function Phone({ width, height, pad, radius, innerRadius, island, src, title, fr
 export default function PTCaseStudy() {
   const wrap = useRef(null);
   const [w, setW] = useState(1200);
+  const [still] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches);
   const [run, setRun] = useState(0);   // bump to remount + replay the logo draw
 
   useEffect(() => {
@@ -128,7 +129,7 @@ export default function PTCaseStudy() {
         <div style={{ position: 'absolute', left: 80, top: 190, width: 560, height: 560, background: '#000', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
           <img src={A + 'jordan-117.jpg'} alt="" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: '70% 30%', opacity: .35, filter: 'grayscale(1)' }} />
           <div style={{ position: 'relative', width: 480 }}>
-            <LogoDraw key={run} width={480} part="twin" color="#ffffff" stroke={1.2} />
+            <LogoDraw key={run} width={480} part="twin" color="#ffffff" stroke={1.2} animate={!still} />
           </div>
           <div style={{ position: 'absolute', left: 24, bottom: 20, fontFamily: mono, fontSize: 12, letterSpacing: '.08em', textTransform: 'uppercase', color: '#d0d0d0' }}>Animated mark · draws centre out</div>
         </div>
@@ -136,9 +137,12 @@ export default function PTCaseStudy() {
           <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
             <div style={label}>Wordmark</div>
             <LogoDraw width={440} part="letters" color="#201e1d" stroke={1} animate={false} />
-            <LogoDraw width={200} part="tiger" color="#201e1d" stroke={1} animate={false} />
           </div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+          {/* Mirrored to face the photo, jaw hanging beside Type; redraws in step with the mark on the photo */}
+          <div style={{ position: 'absolute', right: 0, top: 118 }}>
+            <LogoDraw key={run} width={370} part="tiger" color="#201e1d" stroke={3.2} animate={!still} style={{ transform: 'scaleX(-1)' }} />
+          </div>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 14, marginTop: 'auto', marginBottom: 32 }}>
             <div style={label}>Type</div>
             <div style={{ fontFamily: "'Saira', sans-serif", fontWeight: 700, fontSize: 46, lineHeight: 1, textTransform: 'uppercase' }}>Saira</div>
             <div style={{ fontFamily: "'Archivo', sans-serif", fontSize: 22 }}>Archivo</div>
