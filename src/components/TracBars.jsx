@@ -138,7 +138,7 @@ export default function TracBars({ isMobile }) {
     scene.addEventListener('pointerleave', onLeave);
     scene.addEventListener('click', flip);
 
-    // Off screen, everything stops. This is the only GSAP on the page, so its whole clock can be paused.
+    // Off screen, everything stops. These are the only GSAP tweens on the page, so the whole timeline can be paused (Spinner.jsx runs on the ticker instead).
     const io = new IntersectionObserver(([e]) => (e.isIntersecting ? gsap.globalTimeline.resume() : gsap.globalTimeline.pause()));
     io.observe(scene);
 
