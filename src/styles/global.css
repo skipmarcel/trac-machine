@@ -98,8 +98,9 @@ img, video { display: block; max-width: 100%; }
 .bar__edge--right { transform: rotateY(90deg) translateZ(calc(var(--w) / 2 - 1px)); }
 .bar__edge--left { transform: rotateY(-90deg) translateZ(calc(var(--w) / 2 - 1px)); }
 /* a solid core: two panels crossing from corner to corner inside the bar, so the dark room can't show through as a hairline
-   where a face meets an edge. 1.0385 and 15.64deg are the diagonal of a bar whose depth is .28 of its width (--d); 2px short at each end. */
-.bar__turn::before, .bar__turn::after { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: calc(var(--w) * 1.0385 - 4px); margin-left: calc(var(--w) * -.51925 + 2px); background: var(--side); transform: rotateY(15.64deg); }
+   where a face meets an edge. 1.0385 and 15.64deg are the diagonal of a bar whose depth is .28 of its width (--d); 2px short at each end,
+   and at the top and bottom, where it would peek out as a faint line in a zoomed browser. */
+.bar__turn::before, .bar__turn::after { content: ""; position: absolute; top: 2px; bottom: 2px; left: 50%; width: calc(var(--w) * 1.0385 - 4px); margin-left: calc(var(--w) * -.51925 + 2px); background: var(--side); transform: rotateY(15.64deg); }
 .bar__turn::after { transform: rotateY(-15.64deg); }
 
 /* ---------- Buttons ---------- */
