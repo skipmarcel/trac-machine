@@ -70,7 +70,7 @@ img, video { display: block; max-width: 100%; }
 
 /* ---------- Hero ---------- */
 /* the same grey as Selected work, so the two run together, with the TRAC bars (TracBars.jsx) and the intro. The closed bars match it. */
-.hero { background: var(--surf); position: relative; z-index: 1; padding: clamp(28px, 5vh, 64px) var(--gutter) clamp(16px, 2.5vh, 32px); }
+.hero { background: var(--surf); position: relative; z-index: 1; padding: clamp(28px, 5vh, 64px) var(--gutter) clamp(16px, 2.5vh, 32px); overflow-x: clip; }   /* clip: the bars can run a pixel or two past the window */
 .hero__intro { margin-top: clamp(16px, 3vh, 32px); text-align: center; }
 .hero__title { margin: 0; font-size: clamp(26px, 2.8vw, 40px); font-weight: 550; line-height: 1.1; letter-spacing: -.03em; text-wrap: balance; }
 /* a tagline word that crumbles into bits (Crumble.jsx). The canvas shows only while they move, over the see-through text */
@@ -83,7 +83,7 @@ img, video { display: block; max-width: 100%; }
 /* the bars. --w (one bar's width) is set in whole pixels by TracBars.jsx before the first paint */
 .bars { --w: 0px; --d: calc(var(--w) * .28); --row: calc(var(--w) * var(--n)); --tall: calc(var(--row) * var(--ratio));   /* --d: a bar's thin edge */
   perspective: calc(var(--row) * 1.5); perspective-origin: calc(var(--row) / 2) calc(var(--tall) / 2);
-  position: relative; color: var(--ink); cursor: pointer; }
+  position: relative; width: var(--row); margin-left: calc(50% - var(--row) / 2); color: var(--ink); cursor: pointer; }   /* the full width of the window, past the hero's padding */
 .bars__art { position: absolute; }
 /* the dark room behind them: as wide as the closed bars and a touch shorter, so it only shows through the gaps */
 .bars::before { content: ""; position: absolute; left: 1px; top: calc(var(--w) * .07 + 1px); width: calc(var(--row) - 2px); height: calc(var(--tall) - var(--w) * .14 - 2px); background: var(--ink); }
