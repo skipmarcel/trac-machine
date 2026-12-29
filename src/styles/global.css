@@ -295,6 +295,7 @@ a.wrow__view { text-decoration: none; }   /* the Visit link matches the View cas
 @media (min-width: 721px) {
   /* Mountain View Heritage: time lapse stacked above the phones, like mobile, in a centred column */
   .case--mountain-view-heritage .case__d2, .case--mountain-view-heritage .case__phones { grid-column: 2 / span 4; }
+  .case--dog-ear .case__d2, .case--dog-ear .case__phones { grid-column: 2 / span 4; }   /* Dog-ear: same stacked screen + phones */
   .case--sliptender .case__d2, .case--sliptender .case__phones { grid-column: 2 / span 4; }   /* SlipTender: same stacked video + phones */
   .case--evenload .case__phones { grid-column: 2 / span 4; margin-top: var(--gap3); }   /* Evenload: same centred phones, under the API graphic */
 }

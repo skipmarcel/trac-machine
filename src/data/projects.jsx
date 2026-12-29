@@ -139,6 +139,34 @@ export const projects = [
     spots: spots({ 1: 'Self-updating podcast feeds', 2: 'Edited by Paul in Sanity', 3: 'Designed for desktop + phone' }),
   },
   {
+    n: 'DE', title: 'Dog-ear', disc: 'AI reading app', year: '2026',
+    url: 'https://dog-ear-iota.vercel.app/', urlLabel: 'Try Dog-ear',   // the live app, in the case title line and the open row
+    slug: 'dog-ear', section: 'apps',
+    tech: ['React', 'TypeScript', 'Claude API'],   // tags under the row title in Selected work
+    summary: 'An e-book reader you can ask about the page you’re on. Dog-ear sends the AI only that page, never what comes next, and shows you the exact text it used.',   // open row in Selected work
+    thumb: '/assets/de/de-logo-thumb.jpg',   // row thumbnail: the name on a page with its corner folded down
+    rowSrc: '/assets/de/de-thumb.jpg',   // the open row shows the desktop screen
+    rowAspect: '1440 / 900',   // the whole desktop screen in the open row
+    headline: 'Ask about the page, not the ending.',
+    context: (
+      <><L href="https://dog-ear-iota.vercel.app/">Dog-ear</L> is a self-initiated project: a web reader for EPUB books that answers questions about only the page in front of you. It opens on my own photos of an old copy of Two Years Before the Mast, then the book itself. Ask what an old word means or who someone is, and the answer appears in the margin beside the page.</>
+    ),
+    approach: (
+      <>Approach: an e-book has no fixed pages, so the browser lays out the text and the app finds which words landed on the screen. The server then cuts exactly that passage from its own copy of the book, so nothing from later pages is ever sent. The AI may still know a famous book, so it’s also told to answer as if it has read only this page. Tests compare what’s on screen with what’s sent, on all 953 laptop-size pages. Built with React, TypeScript and the Claude API, with Claude Code as my coding agent. The <L href="https://github.com/skipmarcel/dog-ear">code is on GitHub</L>.</>
+    ),
+    hero: {
+      src: '/assets/de/de-thumb.jpg',
+      site: { src: 'https://dog-ear-iota.vercel.app/', title: 'Dog-ear, open on the book’s cover' },
+    },
+    d2: { src: '/assets/de/de-wide.jpg' },   // an answer, with the text it used open under it
+    phones: [
+      { src: '/assets/de/de-phone-1.jpg', alt: 'The book’s cover in Dog-ear on an iPhone' },
+      { src: '/assets/de/de-phone-2.jpg', alt: 'Reading Chapter I on an iPhone' },
+      { src: '/assets/de/de-phone-3.jpg', alt: 'An answer about the page on an iPhone' },
+    ],
+    spots: spots({ 1: 'Answers from this page only', 2: 'Shows the text it used', 3: 'Keeps your place on any screen' }),
+  },
+  {
     n: 'EV', title: 'Evenload', disc: 'Full-stack web app', year: '2026',
     url: 'https://evenload.vercel.app/', urlLabel: 'Try Evenload',   // the live app, in the case title line and the open row
     slug: 'evenload', section: 'apps',
