@@ -69,8 +69,8 @@ export default function WorkWithTrac() {
       <Header isMobile={isMobile} menuOpen={menuOpen} setMenuOpen={setMenuOpen} home={false} />
       <main id="top" className="section wwt">
         <div className="wwt__head">
-          <span className="wwt__label">Payments</span>
-          <h1 className="wwt__title" data-head="">Work With TRAC</h1>
+          <span className="wwt__label">Trac Machine</span>
+          <h1 className="wwt__title" data-head="">Client payments</h1>
           <p className="wwt__lede">Book a project, start a monthly retainer, or pay an invoice.</p>
         </div>
 

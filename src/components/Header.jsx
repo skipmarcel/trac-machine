@@ -3,7 +3,6 @@ import { LOGO } from './tracLogos.js';
 
 const LINKS = [['#work', 'Work'], ['#about', 'About'], ['#contact', 'Contact']];
 
-const WWT = '/work-with-trac/';
 const ext = { target: '_blank', rel: 'noopener noreferrer' };
 // GitHub's mark, drawn in currentColor so it follows the header's link colours
 const GitHubMark = () => (
@@ -36,7 +35,6 @@ export default function Header({ isMobile, menuOpen, setMenuOpen, home = true })
         {menuOpen && (
           <nav className="mobile-nav">
             {LINKS.map(([href, label]) => <a key={href} href={base + href}>{label} <span>→</span></a>)}
-            <a href={WWT}>Work With TRAC <span>→</span></a>
             <a href={GITHUB} {...ext}>GitHub <span>↗</span></a>
           </nav>
         )}
@@ -49,7 +47,6 @@ export default function Header({ isMobile, menuOpen, setMenuOpen, home = true })
         <Brand href={base + '#top'} />
         <nav className="header__links">
           {LINKS.map(([href, label]) => <a key={href} href={base + href} data-nav="">{label}</a>)}
-          <a href={WWT} data-nav="">Work With TRAC</a>
           <a href={GITHUB} {...ext} className="header__gh" aria-label="GitHub" title="GitHub"><GitHubMark /></a>
         </nav>
       </div>

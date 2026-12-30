@@ -52,6 +52,15 @@ export default function App() {
   };
   const scrollToId = (id) => scrollToEl(rootRef.current.querySelector('#' + id));
 
+  // Opened on a section link (/#about, or a nav link on the payments page): the browser looks for the section before
+  // React has drawn it, so go there once it exists. A case link (?case=) does its own scrolling.
+  useLayoutEffect(() => {
+    const id = location.hash.slice(1);
+    if (!['work', 'about', 'contact'].includes(id) || new URLSearchParams(location.search).has('case')) return;
+    const raf = requestAnimationFrame(() => scrollToEl(document.getElementById(id), 0, true));
+    return () => cancelAnimationFrame(raf);
+  }, []);
+
   // Smooth-scroll in-page anchors with the sticky-header offset.
   const onRootClick = (e) => {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey) return;

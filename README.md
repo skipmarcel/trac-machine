@@ -57,7 +57,9 @@ src/
 - **Graphic under the Approach text (e.g. Seaworthy fish logo):** `art: { src, alt }` in `projects.jsx`; size via `.case__art` in `global.css`.
 - **Motion:** switch effects with the `MOTION` values in `src/config.js` (options listed inline).
 
-## Work With TRAC (payments)
+## Client payments
+
+Linked from the footer as "Client payments" (`Contact.jsx`). The address stays `/work-with-trac/`, so links already sent to clients keep working.
 
 `/work-with-trac/` is a second Vite page (`work-with-trac/index.html` → `src/work.jsx` → `components/WorkWithTrac.jsx`). Its buttons POST to `api/checkout.js`, a Vercel serverless function that creates a Stripe Checkout session and sends the visitor to Stripe's hosted payment page. The site never sees card details.
 
