@@ -39,6 +39,7 @@ const spots = (labels = {}, pos = {}) =>
   section: 'web' | 'apps' | 'print' | 'brand' | 'campaign' (see sections above); n is only a React key
   summary: short text in the open row (row headline is headline, else intro.heading, else title)
   thumb: row thumbnail and open-row image (defaults to hero.src)
+  shot: optional screenshot for the row thumbnail, used instead of thumb (900 x 600, in /assets/shots)
   rowSrc: optional open-row image when it should differ from the thumbnail (defaults to thumb)
   tech: optional list of tools, shown as small tags under the row title, e.g. ['React', 'TypeScript']
   url: optional live site; adds a "Visit <domain> ↗" link to the case title line and the open row
@@ -49,9 +50,9 @@ const spots = (labels = {}, pos = {}) =>
   intro / embed / heroOnly: heading above the hero, an interactive HTML frame below it, and stopping after those
 */
 // Selected work sections, in page order. A section with no cases is hidden.
-// cases: lists slugs to repeat here from their own section (a featured spot); they open the same case and aren't in ← → twice.
+// cases: lists slugs to show here instead of in their own section (a featured spot), with larger thumbnails.
 export const sections = [
-  { id: 'featured', name: 'Featured', blurb: 'Motion graphics for CLEAResult, an energy planner, and a payments app for marinas.', cases: ['clearesult', 'evenload', 'sliptender'] },
+  { id: 'featured', name: 'Featured', blurb: 'Two client websites and a payments app for marinas, designed and built by me.', cases: ['forrester-karr', 'psychic-tiger', 'sliptender'] },
   { id: 'web', name: 'Web', blurb: 'Sites designed and built end to end.' },
   { id: 'apps', name: 'Product and Code', blurb: 'Apps I designed and built, with the tech behind each.' },
   { id: 'print', name: 'Print', blurb: 'Books, labels and printed goods.' },
@@ -65,6 +66,7 @@ export const projects = [
     n: '01', title: 'Forrester Karr Woodworking', disc: 'Web design and build', year: '2026',
     url: 'https://www.forresterkarr.com/',   // live site: "Visit …" link in the case title line and the open row
     slug: 'forrester-karr', section: 'web',
+    shot: '/assets/shots/forrester-karr.jpg',   // row thumbnail: the live home page
     tech: ['React', 'Vite', 'Sanity', 'Lottie', 'After Effects'],   // tags under the row title in Selected work
     summary: 'A showcase site for Forrester Karr, a woodworker focused on fine cabinetry. An animated FK mark opens the site, eight commissions sit in a numbered gallery, and all text and photos are managed in Sanity so Forrester can update his work himself.',   // open row in Selected work
     thumb: '/assets/fk/fk-logo-thumb.jpg',   // row thumbnail: the FK Woodworking logo on black
@@ -77,6 +79,7 @@ export const projects = [
     n: '02', title: 'Mountain View Heritage', disc: 'Web design and build', year: '2026',
     url: 'https://www.mountainviewheritage.com/',   // live site: "Visit …" link in the case title line and the open row
     slug: 'mountain-view-heritage', section: 'web',
+    shot: '/assets/shots/mountain-view-heritage.jpg',   // row thumbnail: the live home page
     tech: ['React', 'Vite', 'Stripe'],   // tags under the row title in Selected work
     summary: 'Mountain View Heritage is a small, family-run farm in Oregon City, OR focused on nose-to-tail practices and whole-hog butchery. We’re working together to create a logo, online presence, and a look that suits the feel of their business.',   // open row in Selected work
     headline: 'Whole hog, whole brand.',
@@ -103,6 +106,7 @@ export const projects = [
     n: '03', title: 'Psychic Tiger', disc: 'Web design and build', year: '2026',
     url: 'https://www.psychictiger.com/',   // live site: "Visit …" link in the case title line and the open row
     slug: 'psychic-tiger', section: 'web',
+    shot: '/assets/shots/psychic-tiger.jpg',   // row thumbnail: the live home page
     tech: ['React', 'Vite', 'Sanity', 'SVG animation'],   // tags under the row title in Selected work
     summary: 'A website for Psychic Tiger, Jordan Burns’s personal training practice in Portland. A line-drawn logo of twin tiger heads and the wordmark draws itself from the centre outward over a crossfading photo hero.',   // open row in Selected work
     thumb: '/assets/pt/pt-logo-thumb.svg',   // row thumbnail: one tiger head from the logo, black lines on white
@@ -116,6 +120,7 @@ export const projects = [
     n: '04', title: 'Paul Trammell', disc: 'Web design and build', year: '2026',
     url: 'https://www.paultrammell.com/',   // live site: "Visit …" link in the case title line and the open row
     slug: 'paul-trammell', section: 'web',
+    shot: '/assets/shots/paul-trammell.jpg',   // row thumbnail: the live home page
     tech: ['React', 'TypeScript', 'Vite', 'Sanity'],   // tags under the row title in Selected work
     summary: 'A new site for Paul Trammell, an author, sailor and podcaster who lives aboard his boat Windflower. Two interview podcasts, a shelf of books and his voyage log now live in one place, and Paul edits it all himself in Sanity.',   // open row in Selected work
     headline: 'Stories from the open water.',
@@ -199,6 +204,7 @@ export const projects = [
     n: 'ST', title: 'SlipTender', disc: 'Full-stack web app', year: '2026',
     url: 'https://www.sliptender.com/',   // live site: "Visit …" link in the case title line and the open row
     slug: 'sliptender', section: 'apps',
+    shot: '/assets/shots/sliptender.jpg',   // row thumbnail: the live home page
     tech: ['Next.js', 'Prisma', 'Stripe Connect'],   // tags under the row title in Selected work
     summary: 'Slip-fee billing for marinas. SlipTender bills slip tenants, takes their payments, adds late fees and shows who’s behind, beside the system a marina already uses.',   // open row in Selected work
     thumb: '/assets/st/sliptender-logo-thumb.svg',   // row thumbnail: the anchor logo on SlipTender navy
@@ -365,7 +371,7 @@ export const projects = [
     spots: spots(),
   },
   {
-    n: 'CR', title: 'CLEAResult', disc: 'Motion graphics',
+    n: 'CR', title: 'CLEAResult', disc: 'Motion graphics, self-initiated concept',
     slug: 'clearesult', section: 'campaign',
     tech: ['Illustrator', 'Photoshop', 'Media Encoder', 'Claude Design', 'Claude Code'],   // tags under the row title in Selected work
     summary: 'An animated reel built from the CLEAResult logo and public data, plus a design template that non-designers can use to make on-brand media.',   // open row in Selected work

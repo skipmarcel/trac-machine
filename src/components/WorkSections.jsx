@@ -30,27 +30,30 @@ const PANE_MOTION = {
   case: { hidden: { x: '104%', opacity: 0 }, opacity: { duration: 0.3, ease: 'easeOut' } },
 };
 
-// A section lists its own cases, or (with `cases`) repeats cases from other sections as a featured spot.
+// A section's own cases, or (with `cases`) the ones picked for a featured spot.
 const casesIn = (s) => (s.cases ? s.cases.map((slug) => projects.find((p) => p.slug === slug)).filter(Boolean) : projects.filter((p) => p.section === s.id));
 const LIVE = sections.filter((s) => casesIn(s).length);   // empty sections stay hidden
 const ORDER = LIVE.filter((s) => !s.cases).flatMap(casesIn);   // reading order, for ← → in the case view (each case once)
 const indexOf = (slug) => ORDER.findIndex((p) => p.slug === slug);
+// The rows a section shows: a featured case has its row in the featured spot only, so each case is listed once.
+const FEATURED = sections.flatMap((s) => s.cases || []);
+const rowsIn = (s) => (s.cases ? casesIn(s) : casesIn(s).filter((p) => !FEATURED.includes(p.slug)));
 const sectionName = (id) => sections.find((s) => s.id === id).name;
 const thumbOf = (p) => p.thumb || p.hero.src;
 const rowHeadline = (p) => p.headline || (p.intro && p.intro.heading) || p.title;
 const caseInUrl = () => new URLSearchParams(location.search).get('case');
 const caseUrl = (slug) => location.pathname + '?case=' + encodeURIComponent(slug);
 
-// id: the row's key, the case slug, or section-slug for a featured repeat, so ids stay unique on the page.
+// id: the row's key, the case slug.
 function Row({ p, id, open, onToggle, onView }) {
-  const thumb = thumbOf(p), reel = p.heroOnly && p.hero.video;
+  const thumb = thumbOf(p), small = p.shot || thumb, reel = p.heroOnly && p.hero.video;
   const focus = p.rowFocus ? { objectPosition: p.rowFocus } : undefined;   // which part of the image the crop keeps
   return (
     <div className={'wrow' + (open ? ' is-open' : '')}>
       <button type="button" id={'row-' + id} className="wrow__btn" aria-expanded={open} aria-controls={'panel-' + id} onClick={onToggle}>
         {/* on hover the card lifts out of the page; the button itself stays put, so the pointer never slips off it */}
         <span className="wrow__card">
-          <span className="wrow__thumb">{thumb && <img src={thumb} alt="" loading="lazy" style={focus} />}</span>
+          <span className="wrow__thumb">{small && <img src={small} alt="" loading="lazy" style={p.shot ? undefined : focus} />}</span>
           <span className="wrow__txt">
             <span className="wrow__title">{p.title}</span>
             <span className="wrow__disc">{p.disc}</span>
@@ -212,15 +215,15 @@ const WorkSections = forwardRef(function WorkSections({ scrollTo, onSwap }, ref)
           <div className="work__head">
             <h2 className="h2" data-head="">Selected work</h2>
           </div>
-          {LIVE.map((s) => (
-            <div key={s.id} id={s.id} className="wsec">
+          {LIVE.filter((s) => rowsIn(s).length).map((s) => (
+            <div key={s.id} id={s.id} className={'wsec' + (s.cases ? ' wsec--featured' : '')}>
               <div className="wsec__name">
                 <h3>{s.name}</h3>
                 <p>{linkBrands(s.blurb)}</p>
               </div>
               <div className="wsec__rows">
-                {casesIn(s).map((p) => {
-                  const id = s.cases ? s.id + '-' + p.slug : p.slug;
+                {rowsIn(s).map((p) => {
+                  const id = p.slug;
                   return (
                     <Row key={id} p={p} id={id} open={!!open[id]}
                       onToggle={() => setOpen((o) => ({ ...o, [id]: !o[id] }))}

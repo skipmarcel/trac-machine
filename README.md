@@ -47,6 +47,7 @@ src/
 - **Case copy, headlines, links, images:** `src/data/projects.jsx`. Each project is one object. Inline links use the `<L href>` helper.
 - **Add a case:** add an object to `projects` with a unique `slug`, a `section` (`web`, `apps`, `print`, `brand` or `campaign`) and a short `summary` for its open row, and put its images in `public/assets/case/`. Its row, the case view and ← → order update automatically. A section shows once it has a case.
 - **Sections:** names, blurbs and order are in `sections` in `projects.jsx`. Cases appear in each section in the order they're listed in `projects`.
+- **Featured:** the `cases` list on the `featured` section picks which cases sit at the top. Each is listed there instead of in its own section. `shot` on a project is the screenshot its row shows (in `public/assets/shots/`).
 - **Per-case layout tweaks:** `.case--<slug>` in `global.css` (e.g. `.case--toro-bravo`).
 - **Design notes (bar under each hero image):** `spots({ 1: 'Label' })` on a project sets the numbered notes; `.case__notes` / `.note` in `global.css` style the bar. The x/y positions are left over from the old on-image hotspots and are no longer used. Cases 04 and 07 still use the default placeholder labels.
 - **Colours, spacing, radius:** CSS variables at the top of `global.css`. A gray "Mist" theme is noted there.

@@ -8,7 +8,7 @@ export default function Hero({ isMobile }) {
       <TracBars isMobile={isMobile} />
       <div className="hero__intro" data-reveal="up" data-delay="200">
         <h1 className="hero__title"><Crumble>design</Crumble> - <Crumble>build</Crumble> - <Crumble>repeat</Crumble></h1>
-        <p className="hero__lede">Frontend designer and developer. Websites and web apps, from logo to working&nbsp;code.</p>
+        <p className="hero__lede">Tyler Russell Adams<br />Graphic Design | Web Design | Frontend Dev</p>
       </div>
     </section>
   );
