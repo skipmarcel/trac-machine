@@ -59,7 +59,7 @@ src/
 
 ## Client payments
 
-Linked from the footer as "Client payments" (`Contact.jsx`). The address stays `/work-with-trac/`, so links already sent to clients keep working.
+Linked from the bottom of the contact card as "Client payments" (`Contact.jsx`). The address stays `/work-with-trac/`, so links already sent to clients keep working.
 
 `/work-with-trac/` is a second Vite page (`work-with-trac/index.html` → `src/work.jsx` → `components/WorkWithTrac.jsx`). Its buttons POST to `api/checkout.js`, a Vercel serverless function that creates a Stripe Checkout session and sends the visitor to Stripe's hosted payment page. The site never sees card details.
 

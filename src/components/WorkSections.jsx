@@ -72,6 +72,7 @@ function Row({ p, id, open, onToggle, onView }) {
               {reel ? (open && <video src={p.hero.video} autoPlay muted loop playsInline preload="metadata" disablePictureInPicture />)
                 : (p.rowSrc || thumb) && <img src={p.rowSrc || thumb} alt="" loading="lazy" style={focus} />}
               {p.rowVideo && open && !reduceMotion() && <LoopVideo sources={p.rowVideo} />}
+              {p.rowTitle && <p className="wrow__over">{p.rowTitle}</p>}
               {p.rowMark && open && <p.rowMark still={reduceMotion()} />}
             </div>
             <div className="wrow__body">

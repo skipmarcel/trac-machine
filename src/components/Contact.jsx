@@ -77,9 +77,9 @@ export default function Contact() {
         <div className="contact__links">
           <ContactForm />
         </div>
+        {/* for existing clients, so it stays out of the main nav */}
+        <div className="contact__foot"><a href="/work-with-trac/" className="contact__pay">Client payments</a></div>
       </div>
-      {/* for existing clients, so it stays out of the main nav */}
-      <a href="/work-with-trac/" className="contact__pay">Client payments</a>
     </footer>
   );
 }

@@ -49,6 +49,7 @@ const spots = (labels = {}, pos = {}) =>
   rowFocus: which part of the row images the crop keeps, as CSS object-position (e.g. '50% 94%' = near the bottom)
   rowMark: optional component drawn over the open-row image, which fades back behind it (the Forrester Karr and Psychic Tiger logos)
   rowVideo: optional looping video over the open-row image, as [[url, type], ...]; rowSrc shows until it plays, and with reduced motion
+  rowTitle: optional title in white over the bottom of the open-row image or video
   rowMarkBg: what the image fades towards behind a rowMark (defaults to dark)
   intro / embed / heroOnly: heading above the hero, an interactive HTML frame below it, and stopping after those
 */
@@ -136,6 +137,7 @@ export const projects = [
     thumb: C + 'ptr-boat-thumb.svg',   // row thumbnail: Paul's round sailboat logo on its own dark blue
     rowSrc: '/assets/ptr/paul-hero-roll-poster.jpg',   // open row: the first photo, until the video plays
     rowVideo: [['/assets/ptr/paul-hero-roll.webm', 'video/webm'], ['/assets/ptr/paul-hero-roll.mp4', 'video/mp4']],   // the photo roll from the site's opening page
+    rowTitle: 'Offshore Sailing and Cruising with Paul Trammell',   // over the bottom of the video
     hero: {
       src: C + 'ptr-site.jpg',   // the case itself opens on the live site
       site: { src: 'https://www.paultrammell.com/', title: 'Paul Trammell home page' },
