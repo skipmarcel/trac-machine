@@ -10,29 +10,31 @@ export default function About() {
         </figure>
         <div className="about__text">
           <p className="about__body" data-reveal="up">
-            <strong>I'm a freelance designer and software engineer </strong>with
-            a background that spans graphic design, web development, and
-            business ownership. I enjoy working at the intersection of visual
-            design and technology, bringing creative ideas to life through
-            thoughtful design and functional, well-built software.
+            <strong>I’m a graphic designer and frontend developer in Portland,
+            Oregon.</strong> I can take a project from the first logo sketch to
+            a finished website.
           </p>
           <p className="about__body" data-reveal="up" data-delay="80">
-            With over 15 years of entrepreneurship behind me, including owning
-            and operating my own tattoo business, I've developed a strong
-            foundation in business management, client relationships, creative
-            problem-solving, and project ownership. Running a business taught me
-            how to wear many hats, manage competing priorities, and take a
-            project from an initial idea through execution.
+            I studied graphic design at Platt College in San Diego, then
+            designed CD and DVD packaging and managed prepress at Bullseye Disc.
+            That job taught me to care about the details, because you can’t fix
+            a mistake once it’s printed.
           </p>
           <p className="about__body" data-reveal="up" data-delay="160">
-            My work combines visual communication and technical problem-solving,
-            from branding and digital design to frontend development and
-            full-stack applications. I'm always interested in exploring new
-            tools, technologies, and ways to build better digital experiences.
+            In 2010 I opened my own tattoo shop and ran it for 15 years. I drew
+            custom work for clients, managed the business, and learned how to
+            listen, take feedback and deliver work people keep for life.
           </p>
           <p className="about__body" data-reveal="up" data-delay="240">
-            I enjoy being creative, solving problems, and working with people
-            who value good ideas, thoughtful design, and solid execution.
+            I later trained in web and mobile development at Epicodus. Now I
+            design and build websites for clients including a woodworker, a
+            personal trainer, a family farm and an author, along with apps of
+            my own.
+          </p>
+          <p className="about__body" data-reveal="up" data-delay="320">
+            <strong>I’m looking for remote work anywhere in the US, full-time or
+            contract.</strong> I’m also open to hybrid roles in the San
+            Francisco Bay Area.
           </p>
         </div>
       </div>
