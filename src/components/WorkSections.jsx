@@ -2,6 +2,7 @@ import { forwardRef, useEffect, useImperativeHandle, useLayoutEffect, useRef, us
 import { AnimatePresence, LazyMotion, m } from 'motion/react';   // the slim setup; its animation features load separately, just after the page
 const motionFeatures = () => import('../lib/motionFeatures.js').then((r) => r.default);
 import CaseStudy from './CaseStudy.jsx';
+import LoopVideo from './LoopVideo.jsx';
 import { sections, projects } from '../data/projects.jsx';
 import { linkBrands } from '../lib/brandLinks.jsx';
 import { visitLabel, ext } from '../lib/siteLink.js';
@@ -38,6 +39,7 @@ const indexOf = (slug) => ORDER.findIndex((p) => p.slug === slug);
 // The rows a section shows: a featured case has its row in the featured spot only, so each case is listed once.
 const FEATURED = sections.flatMap((s) => s.cases || []);
 const rowsIn = (s) => (s.cases ? casesIn(s) : casesIn(s).filter((p) => !FEATURED.includes(p.slug)));
+const START_OPEN = Object.fromEntries(FEATURED.map((slug) => [slug, true]));   // the featured rows start open
 const sectionName = (id) => sections.find((s) => s.id === id).name;
 const thumbOf = (p) => p.thumb || p.hero.src;
 const rowHeadline = (p) => p.headline || (p.intro && p.intro.heading) || p.title;
@@ -65,10 +67,11 @@ function Row({ p, id, open, onToggle, onView }) {
       <div id={'panel-' + id} role="region" aria-labelledby={'row-' + id} className="wrow__panel">
         <div className="wrow__clip">
           <div className="wrow__inner">
-            <div className={'wrow__media' + (p.rowMark ? ' wrow__media--mark' : '')} style={p.rowAspect ? { aspectRatio: p.rowAspect, background: 'transparent' } : undefined}>
+            <div className={'wrow__media' + (p.rowMark ? ' wrow__media--mark' : '')} style={p.rowAspect ? { aspectRatio: p.rowAspect, background: 'transparent' } : p.rowMarkBg ? { background: p.rowMarkBg } : undefined}>
               {/* the reel only loads once its row is opened */}
               {reel ? (open && <video src={p.hero.video} autoPlay muted loop playsInline preload="metadata" disablePictureInPicture />)
                 : (p.rowSrc || thumb) && <img src={p.rowSrc || thumb} alt="" loading="lazy" style={focus} />}
+              {p.rowVideo && open && !reduceMotion() && <LoopVideo sources={p.rowVideo} />}
               {p.rowMark && open && <p.rowMark still={reduceMotion()} />}
             </div>
             <div className="wrow__body">
@@ -89,7 +92,7 @@ function Row({ p, id, open, onToggle, onView }) {
 // scrollTo(el): scrolls el to just under the sticky header. onSwap: re-runs the motion scripts after the view changes.
 const WorkSections = forwardRef(function WorkSections({ scrollTo, onSwap }, ref) {
   const start = indexOf(caseInUrl());
-  const [open, setOpen] = useState({});
+  const [open, setOpen] = useState(START_OPEN);
   const [view, setView] = useState(start >= 0 ? 'case' : 'list');
   const [cur, setCur] = useState(Math.max(start, 0));
   const [settled, setSettled] = useState(true);   // false while the panes slide; both stay visible until it ends
@@ -128,10 +131,10 @@ const WorkSections = forwardRef(function WorkSections({ scrollTo, onSwap }, ref)
     requestAnimationFrame(() => scrollTo(track.current));
   };
 
-  // Every row folds away again. snap skips the fold so the scroll lands on the right row; transitions return after the slide.
+  // Rows go back to how the page starts: featured open, the rest folded. snap skips the fold so the scroll lands on the right row; transitions return after the slide.
   const back = ({ to } = {}) => {
     const from = ORDER[live.current.cur].slug;
-    setOpen({});
+    setOpen(START_OPEN);
     setSnap(true);
     // land on the row the case was opened from, if it's still the case on screen; otherwise its own row
     const rowId = fromRow.current && fromRow.current.slug === from ? fromRow.current.id : 'row-' + from;

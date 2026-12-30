@@ -1,30 +1,35 @@
 import { useEffect, useState } from 'react';
 import { LOGO_PARTS, LOGO_VB } from './logoPaths.js';
 
+const HOLD = 2.5, FADE = 0.6;   // loop: seconds the finished logo stays, then takes to fade
+
 /**
  * Line-drawn Psychic Tiger logo.
  * part: 'twin' (tiger | letters | mirrored tiger, draws from centre outward),
  *       'letters' (letters only), 'tiger', or 'all' (draws left to right).
  * animate=false renders it fully drawn.
+ * loop: once drawn it holds, fades out and draws again. paused: stops the loop; it starts over when unpaused.
  */
 export default function LogoDraw({
   width = 640, color = '#fff', stroke = 2, fill = false, animate = true,
-  duration = 4.5, delay = 0.3, part = 'all', style,
+  duration = 4.5, delay = 0.3, part = 'all', loop = false, paused = false, style,
 }) {
   const [T, setT] = useState(animate ? 0 : 999);
 
   useEffect(() => {
-    if (!animate) return;
+    if (!animate || paused) return;
     let raf, t0;
     const tick = (now) => {
       if (t0 == null) t0 = now;
       const t = (now - t0) / 1000 - delay;
-      setT(t);
-      if (t < duration + 1.5) raf = requestAnimationFrame(tick);
+      // while a loop holds, T stands still, so nothing re-renders
+      setT(loop && t > duration && t < duration + HOLD ? duration : t);
+      if (loop && t >= duration + HOLD + FADE) t0 = now;
+      if (loop || t < duration + 1.5) raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [animate, delay, duration]);
+  }, [animate, loop, paused, delay, duration]);
 
   const ease = (x) => -(Math.cos(Math.PI * Math.min(1, Math.max(0, x))) - 1) / 2;
   const tiger = LOGO_PARTS.filter(([, x]) => x < 180);
@@ -42,6 +47,7 @@ export default function LogoDraw({
     );
   };
   const svgStyle = { display: 'block', width, maxWidth: '100%', height: 'auto', overflow: 'visible', ...style };
+  if (loop && animate) svgStyle.opacity = 1 - Math.min(1, Math.max(0, (T - duration - HOLD) / FADE));
 
   if (part === 'twin') {
     const TW = 172, G = 26, K = 112 / 47;

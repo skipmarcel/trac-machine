@@ -172,8 +172,9 @@ img, video { display: block; max-width: 100%; }
 .wrow.is-open .wrow__inner { opacity: 1; transform: none; }
 .wrow__media { flex: 3 1 340px; min-width: 0; position: relative; aspect-ratio: 16 / 10; border-radius: var(--rad); overflow: hidden; background: var(--ink); }
 /* a logo drawn over the photo (rowMark in projects.jsx), with the photo faded back behind it */
-.wrow__media--mark { background: #fff; }
+.wrow__media--mark { isolation: isolate; }
 .wrow__media--mark img { opacity: .4; }
+.wrow__media .fk-mark { object-fit: contain; transform: scale(1.3); mix-blend-mode: screen; pointer-events: none; }   /* white on black video: screen drops the black */
 .pt-mark { position: absolute; inset: 0; display: grid; align-items: center; padding: 0 6%; }
 .wrow__body { flex: 2 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
 .wrow__head { margin: 0; font-size: clamp(24px, 2.6vw, 38px); font-weight: 500; letter-spacing: -.035em; line-height: 1; text-wrap: balance; }
@@ -181,7 +182,7 @@ img, video { display: block; max-width: 100%; }
 .wrow__view { display: inline-flex; align-items: center; gap: 10px; font: inherit; font-size: 16px; font-weight: 500; padding: 10px 16px; border-radius: var(--rad); border: 1px solid var(--ink); background: transparent; color: var(--ink); cursor: pointer; transition: background .25s, color .25s, border-color .25s; }
 .wrow__view:hover { background: var(--ink); color: var(--bg); }
 a.wrow__view { text-decoration: none; }   /* the Visit link matches the View case button */
-/* on the way back from a case every row folds shut at once, without animating */
+/* on the way back from a case the rows reset at once, without animating */
 .work.is-snap .wrow__panel, .work.is-snap .wrow__clip, .work.is-snap .wrow__inner, .work.is-snap .wrow__ico { transition: none; }
 @media (max-width: 720px) {
   .wrow__card { grid-template-columns: 96px minmax(0, 1fr) 36px; gap: 12px; }

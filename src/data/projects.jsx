@@ -3,6 +3,7 @@
 import FKCaseStudy from '../components/FKCaseStudy.jsx';
 import PTCaseStudy from '../components/PTCaseStudy.jsx';
 import PLCaseStudy from '../components/PLCaseStudy.jsx';
+import FKRowMark from '../components/fk/RowMark.jsx';
 import PTRowMark from '../components/pt/RowMark.jsx';
 import TTCaseStudy from '../components/TTCaseStudy.jsx';
 import BKCaseStudy from '../components/BKCaseStudy.jsx';
@@ -46,13 +47,15 @@ const spots = (labels = {}, pos = {}) =>
   urlLabel: optional text for that link in place of "Visit <domain>" (e.g. 'Play TuneIn')
   rowAspect: shape of the open-row image, e.g. '1200 / 834', so a screen design isn't cropped (defaults to 16:10)
   rowFocus: which part of the row images the crop keeps, as CSS object-position (e.g. '50% 94%' = near the bottom)
-  rowMark: optional component drawn over the open-row image, which fades to white behind it (e.g. the Psychic Tiger logo)
+  rowMark: optional component drawn over the open-row image, which fades back behind it (the Forrester Karr and Psychic Tiger logos)
+  rowVideo: optional looping video over the open-row image, as [[url, type], ...]; rowSrc shows until it plays, and with reduced motion
+  rowMarkBg: what the image fades towards behind a rowMark (defaults to dark)
   intro / embed / heroOnly: heading above the hero, an interactive HTML frame below it, and stopping after those
 */
 // Selected work sections, in page order. A section with no cases is hidden.
 // cases: lists slugs to show here instead of in their own section (a featured spot), with larger thumbnails.
 export const sections = [
-  { id: 'featured', name: 'Featured', blurb: 'Two client websites and a payments app for marinas, designed and built by me.', cases: ['forrester-karr', 'psychic-tiger', 'sliptender'] },
+  { id: 'featured', name: 'Featured', blurb: 'Three client websites, designed and built by me.', cases: ['forrester-karr', 'psychic-tiger', 'paul-trammell'] },
   { id: 'web', name: 'Web', blurb: 'Sites designed and built end to end.' },
   { id: 'apps', name: 'Product and Code', blurb: 'Apps I designed and built, with the tech behind each.' },
   { id: 'print', name: 'Print', blurb: 'Books, labels and printed goods.' },
@@ -71,6 +74,7 @@ export const projects = [
     summary: 'A showcase site for Forrester Karr, a woodworker focused on fine cabinetry. An animated FK mark opens the site, eight commissions sit in a numbered gallery, and all text and photos are managed in Sanity so Forrester can update his work himself.',   // open row in Selected work
     thumb: '/assets/fk/fk-logo-thumb.jpg',   // row thumbnail: the FK Woodworking logo on black
     rowSrc: '/assets/fk/fk-hero-beams.jpg',   // the open row keeps the beams photo
+    rowMark: FKRowMark,   // the animated logo loops over the open row's photo
     hero: { src: '/assets/fk/fk-hero-beams.jpg' },
     spots: [],
     custom: FKCaseStudy,
@@ -111,6 +115,7 @@ export const projects = [
     summary: 'A website for Psychic Tiger, Jordan Burns’s personal training practice in Portland. A line-drawn logo of twin tiger heads and the wordmark draws itself from the centre outward over a crossfading photo hero.',   // open row in Selected work
     thumb: '/assets/pt/pt-logo-thumb.svg',   // row thumbnail: one tiger head from the logo, black lines on white
     rowSrc: '/assets/pt/jordan-117.jpg',   // the open row keeps the photo
+    rowMarkBg: '#fff',
     rowMark: PTRowMark,   // the logo draws itself over the open row's photo
     hero: { src: '/assets/pt/jordan-117.jpg' },
     spots: [],
@@ -129,7 +134,8 @@ export const projects = [
     ),
     approach: 'Approach: nearly 500 episodes get their own pages with show notes, transcripts, topic filters and search, and new episodes publish themselves from his podcast feeds every hour. His books, the Windflower log and a photo guide to Bahamas fish and coral are edited by Paul in Sanity, and the site rebuilds when he hits publish. The site is built in React and hosted on Vercel.',
     thumb: C + 'ptr-boat-thumb.svg',   // row thumbnail: Paul's round sailboat logo on its own dark blue
-    rowSrc: C + 'ptr-site.jpg',   // open row: the site on desktop and phone
+    rowSrc: '/assets/ptr/paul-hero-roll-poster.jpg',   // open row: the first photo, until the video plays
+    rowVideo: [['/assets/ptr/paul-hero-roll.webm', 'video/webm'], ['/assets/ptr/paul-hero-roll.mp4', 'video/mp4']],   // the photo roll from the site's opening page
     hero: {
       src: C + 'ptr-site.jpg',   // the case itself opens on the live site
       site: { src: 'https://www.paultrammell.com/', title: 'Paul Trammell home page' },
